@@ -1,0 +1,23 @@
+# Auxiliares de compilação LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lot
+*.lof
+*.loq
+*.lgr
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+# Biblatex / Biber
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*-blx.bib
+# Sistema
+Thumbs.db
+.DS_Store
+.vscode/

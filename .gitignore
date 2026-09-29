@@ -1,0 +1,11 @@
+# modelo oficial da UNISINOS: fica só no computador
+modelo_unisinos/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistema
+Thumbs.db
+.DS_Store

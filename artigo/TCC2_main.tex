@@ -1,0 +1,1066 @@
+%=======================================================================
+% TCC II — Artigo
+% Análise do Algoritmo QAOA para Resolução do Problema do Caixeiro Viajante
+% Autor : Patrick Borges Wendling
+% Curso : Bacharelado em Ciência da Computação - UNISINOS
+% Ano   : 2026
+%
+% Compilação (mesma cadeia do TCC I):
+%   pdfLaTeX -> biber -> pdfLaTeX -> pdfLaTeX
+%   ou simplesmente: latexmk TCC2_main.tex   (usa o .latexmkrc desta pasta)
+%
+% Arquivos necessários na mesma pasta:
+%   UNISINOSartigo.cls (classe oficial, sem alterações)
+%   referencias.bib    (cópia do TCC I + entradas novas no final)
+%   images/
+%
+% Limite de páginas do regulamento: mínimo 25, máximo 30 (sem contar
+% capa, folha de rosto, apêndices e anexos).
+%=======================================================================
+\documentclass[english,brazilian]{UNISINOSartigo}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{braket}
+\usepackage{array}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{quantikz}
+\usepackage{placeins}
+\usepackage{colortbl}
+\newsavebox{\figbox}  % mede a largura de figuras TikZ e quadros p/ alinhar a fonte
+
+% ── Floats personalizados (quadro e gráfico) ──────────────────────────────────
+% A classe de artigo não define quadros nem gráficos. São criados com o
+% newfloat (sem o pacote float, pelo mesmo motivo adotado no TCC I).
+\usepackage{newfloat}
+\DeclareFloatingEnvironment[fileext=loq, listname={Lista de Quadros}, name=Quadro]{quadro}
+\DeclareFloatingEnvironment[fileext=lgr, listname={Lista de Gr\'aficos}, name=Gr\'afico]{grafico}
+
+% ── Citações ABNT via biblatex/biber (mesma configuração do TCC I) ────────────
+\usepackage{csquotes}
+\usepackage[
+  backend=biber,
+  style=abnt,
+  citestyle=abnt
+]{biblatex}
+\addbibresource{referencias.bib}
+\urlstyle{same}
+% \citeonline não existe em versões antigas do biblatex-abnt (TL2022/Debian)
+\providecommand{\citeonline}[1]{\textcite{#1}}
+% Título "REFERÊNCIAS" centralizado e em negrito, como no modelo da UNISINOS
+\defbibheading{unisinos}[\refname]{%
+  \clearpage
+  \begin{center}\textbf{\MakeUppercase{#1}}\end{center}
+  \vspace{1ex}}
+
+% ── Hiperlinks ────────────────────────────────────────────────────────────────
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Análise do Algoritmo QAOA para Resolução do Problema do Caixeiro Viajante},
+  pdfauthor={Patrick Borges Wendling}
+}
+
+% ── Ajustes sobre a classe de artigo ──────────────────────────────────────────
+\makeatletter
+% Fonte alinhada à esquerda do objeto (a classe de artigo centraliza a
+% linha "Fonte" na largura da página; o TCC I alinha à borda do objeto).
+\DeclareRobustCommand{\fonte}[1]{%
+  \vskip.2\abovecaptionskip%
+  \parbox{\linewidth}{\footnotesize\fontename: #1}%
+}
+\makeatother
+% A classe redefine \emph como negrito; mantém-se itálico, pois realces em
+% negrito não são usados no corpo do texto.
+\let\emph\textit
+% Equações: no artigo não há Lista de Equações. O comando é mantido (sem
+% efeito) para que os trechos vindos do TCC I compilem sem alteração.
+\newcommand{\myequations}[1]{}
+
+% ── Alinhamentos de colunas em tabelas e quadros ─────────────────────────────
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+% ── Comandos recorrentes (idênticos ao TCC I) ────────────────────────────────
+\newcommand{\qubit}{\textit{qubit}\xspace}
+\newcommand{\qubits}{\textit{qubits}\xspace}
+\newcommand{\mixer}{\textit{mixer}\xspace}
+\newcommand{\mixers}{\textit{mixers}\xspace}
+\newcommand{\software}{\textit{software}\xspace}
+\newcommand{\hardware}{\textit{hardware}\xspace}
+\newcommand{\NP}{\ensuremath{\mathcal{NP}}\xspace}
+\newcommand{\Pp}{\ensuremath{\mathcal{P}}\xspace}
+\newcommand{\NISQ}{NISQ\xspace}
+
+% ── Marcador de trechos pendentes ─────────────────────────────────────────────
+% Aparece em cinza no PDF. Para a versão de entrega, trocar \pendentetrue
+% por \pendentefalse: todos os marcadores somem de uma vez.
+\newif\ifpendente
+\pendentetrue
+\newcommand{\pendente}[1]{\ifpendente{\color{gray}\small[#1]}\fi}
+
+%=======================================================================
+% Dados do trabalho
+%=======================================================================
+\autor{Wendling}{Patrick Borges}
+\titulo{Análise do Algoritmo QAOA para Resolução do Problema do Caixeiro Viajante}
+\orientador[Prof.]{Müller}{Gilberto Irajá}
+\local{São Leopoldo}
+\ano{2026}
+\unidade{Unidade Acadêmica de Graduação}
+\curso{Curso de Bacharelado em Ciência da Computação}
+\natureza{%
+Artigo apresentado como requisito parcial para obtenção do título de
+Bacharel em Ciência da Computação, pelo Curso de Ciência da Computação da
+Universidade do Vale do Rio dos Sinos (UNISINOS)}
+
+%=======================================================================
+\begin{document}
+\capa
+\folhaderosto
+
+\tituloArtigo{Análise do Algoritmo QAOA para Resolução do Problema do Caixeiro Viajante}{}
+\vspace{-2ex}
+\noindent\parbox[t]{\textwidth}{\centering\textbf{\MakeUppercase{Analysis of the QAOA Algorithm for Solving the Travelling Salesman Problem}}}\par
+\vspace{4.5ex}
+\autorArtigo{Patrick Borges Wendling\footnote{Graduando em Ciência da Computação pela UNISINOS. E-mail: patrick.bw9@gmail.com}}
+\autorArtigo{Gilberto Irajá Müller\footnote{Professor orientador do Curso de Ciência da Computação da UNISINOS. E-mail: \href{mailto:irajamuller@gmail.com}{irajamuller@gmail.com}}}
+\vspace{2ex}
+
+%=======================================================================
+% Resumo (100 a 250 palavras). Revisar ao final, com os resultados.
+%=======================================================================
+\begin{abstract}
+A Computação Quântica tem sido investigada como alternativa para
+problemas de otimização combinatória classificados como \NP-difíceis,
+entre eles o Problema do Caixeiro Viajante (TSP). Para os processadores
+da era NISQ, um dos algoritmos mais estudados é o \textit{Quantum
+Approximate Optimization Algorithm} (QAOA), que alterna um circuito
+quântico parametrizado com um otimizador clássico. Aplicado ao TSP, o
+QAOA esbarra em limitações ligadas ao estado inicial, ao operador de
+mistura e ao tratamento das restrições por penalidades, o que motivou
+variações como o GM-QAOA, o XY-QAOA e o WS-QAOA. Este trabalho analisa
+o QAOA aplicado ao TSP em duas frentes: uma revisão bibliográfica que
+sistematiza essas variações e uma avaliação experimental, por simulação
+em \textit{Qiskit}, de uma implementação de referência do algoritmo e
+das evoluções construídas sobre ela. Os experimentos usam instâncias de
+três e quatro cidades e comparam as configurações quanto à taxa de
+amostras válidas, à razão de aproximação, à probabilidade de medir a
+rota ótima e ao tempo de execução, tendo como referência a solução
+exata obtida por força bruta.
+\pendente{lembrar de colocar aqui 1 ou 2 frases dos resultados quando tiver tudo rodado. depois contar as palavras de novo, não pode passar de 250!}
+
+\palavraschave{Computação Quântica. QAOA. Problema do Caixeiro Viajante. Otimização Combinatória.}
+\end{abstract}
+
+\begin{otherlanguage}{english}
+\begin{abstract}
+Quantum Computing has been investigated as an alternative for
+combinatorial optimization problems classified as \NP-hard, among them
+the Travelling Salesman Problem (TSP). For processors of the Noisy
+Intermediate-Scale Quantum (NISQ) era, one of the most studied
+algorithms is the Quantum Approximate Optimization Algorithm (QAOA),
+which alternates a parameterized quantum circuit with a classical
+optimizer. When applied to the TSP, QAOA faces limitations related to
+the initial state, the mixing operator and the handling of constraints
+through penalties, which motivated variations such as GM-QAOA, XY-QAOA
+and WS-QAOA. This work analyzes QAOA applied to the TSP on two fronts:
+a literature review that systematizes these variations and an
+experimental evaluation, through simulation in Qiskit, of a reference
+implementation of the algorithm and of the evolutions built upon it.
+The experiments use instances with three and four cities and compare
+the configurations in terms of the rate of valid samples, the
+approximation ratio, the probability of measuring the optimal route and
+the execution time, using the exact brute-force solution as reference.
+\pendente{traduzir a parte dos resultados do resumo e colocar aqui também}
+
+\palavraschave{Quantum Computing. QAOA. Travelling Salesman Problem. Combinatorial Optimization.}
+\end{abstract}
+\end{otherlanguage}
+
+%=======================================================================
+%                           1 INTRODUÇÃO
+% Origem: Cap. 1 do TCC I (Contexto, Motivação, Objetivos, Justificativa
+% e Organização), condensado em uma única seção.
+%=======================================================================
+\section{Introdução}
+\label{sec:introducao}
+
+A Computação Quântica é um paradigma de processamento de informação
+fundamentado nos princípios da Mecânica Quântica, no qual fenômenos
+como superposição e emaranhamento são usados para representar e
+manipular dados de forma diferente da computação clássica
+\cite{nielsen2010quantum}. Proposta no início da década de 1980
+\cite{manin1980computable,benioff1980computer,feynman1982simulating},
+a área passou de formulações teóricas a processadores com centenas de
+\qubits capazes de demonstrar vantagem quântica em tarefas específicas
+\cite{arute2019quantum,zhong2020quantum}. Uma das aplicações de maior
+expectativa é a otimização combinatória, que busca o elemento de melhor
+valor em um conjunto finito, porém muito grande, de configurações
+discretas sujeitas a restrições \cite{papadimitriou1982combinatorial}.
+Muitos desses problemas são \NP-difíceis, ou seja, não se conhece
+algoritmo determinístico polinomial que encontre a solução ótima em
+todos os casos \cite{garey1979computers}. Entre eles está o Problema do
+Caixeiro Viajante (TSP, \textit{Travelling Salesman Problem}), um dos 21
+problemas que \citeonline{karp1972reducibility} mostrou serem
+mutuamente redutíveis em tempo polinomial, com aplicação direta em
+logística e roteamento e uso frequente como \textit{benchmark} de novas
+técnicas \cite{dantzig1954solution,lucas2014ising}.
+
+Os processadores atuais pertencem à era NISQ (\textit{Noisy
+Intermediate-Scale Quantum}): têm dezenas a centenas de \qubits, taxas
+de erro ainda significativas e nenhuma correção de erros completa
+\cite{preskill2018quantum}. Para esse cenário, \citeonline{farhi2014qaoa}
+propuseram o \textit{Quantum Approximate Optimization Algorithm} (QAOA),
+algoritmo híbrido em que um circuito quântico raso prepara estados
+candidatos e um otimizador clássico ajusta seus parâmetros. Aplicado ao
+TSP, o QAOA esbarra em três limitações estruturais. A superposição
+uniforme usada como estado inicial não carrega informação sobre o
+problema; o operador de mistura, ao inverter \qubits de forma
+independente, leva o sistema para fora do subespaço de rotas válidas; e
+as restrições, incorporadas ao Hamiltoniano como penalidades, tornam a
+paisagem de otimização mais difícil de percorrer
+\cite{bartschi2020grover,wang2020xy,egger2021warmstart}. Essas
+limitações motivaram diversas variações do algoritmo, publicadas em
+geral de forma isolada e comparadas apenas com a formulação de 2014.
+
+Este trabalho é norteado pela seguinte questão de pesquisa: quais
+técnicas permitem a resolução do TSP por meio do QAOA? O objetivo geral
+é analisar o QAOA aplicado ao TSP, identificando suas características,
+as principais evoluções propostas pela literatura e o impacto dessas
+variações sobre a qualidade das soluções. Os objetivos específicos são:
+\begin{alineas}
+  \item identificar e analisar, por revisão bibliográfica sistemática,
+  as variações do QAOA propostas para o TSP e as limitações que cada
+  uma busca superar;
+  \item validar uma implementação de referência do QAOA para o TSP,
+  confrontando-a com a formulação teórica do algoritmo e do problema;
+  \item avaliar quantitativamente, por simulação no \textit{Qiskit}, o
+  efeito das variações e dos parâmetros do algoritmo sobre a viabilidade
+  e a qualidade das rotas obtidas.
+\end{alineas}
+
+A relevância do tema vem da interseção entre um algoritmo variacional
+com garantia de convergência assintótica \cite{farhi2014qaoa} e um
+problema com restrições rígidas, como a exigência de visitar cada cidade
+exatamente uma vez, combinação que expõe limitações ausentes em
+problemas sem restrições. O texto está organizado da seguinte forma: a
+Seção~\ref{sec:fundamentacao} reúne os conceitos de Computação Quântica,
+do QAOA e do TSP; a Seção~\ref{sec:trabalhos} analisa os trabalhos
+relacionados; a Seção~\ref{sec:metodos} descreve os materiais e métodos
+da etapa experimental; e as seções seguintes apresentam e discutem os
+resultados.
+\pendente{depois que fechar as seções 5, 6 e 7 voltar aqui e arrumar esse parágrafo com o nome certo de cada uma}
+
+%=======================================================================
+%                     2 FUNDAMENTAÇÃO TEÓRICA
+% Origem: Cap. 2 do TCC I, condensado. Foram mantidos os conceitos e
+% equações usados na implementação; saíram o breve histórico (resumido
+% na Introdução), as arquiteturas físicas, a Esfera de Bloch, os quadros
+% de portas e de estados de Bell, a figura do laço híbrido, a figura do
+% TSP e o detalhamento das classes de complexidade.
+%=======================================================================
+\section{Fundamentação Teórica}
+\label{sec:fundamentacao}
+
+\subsection{Computação Quântica}
+\label{sec:cq}
+
+O estado de um \qubit é um vetor unitário em um espaço de Hilbert
+complexo bidimensional. Na notação de Dirac, esse estado é escrito como
+\begin{equation}
+\ket{\psi} = \alpha\,\ket{0} + \beta\,\ket{1}, \quad
+\alpha,\beta \in \mathbb{C}, \quad |\alpha|^2 + |\beta|^2 = 1,
+\label{eq:qubit}
+\end{equation}
+\myequations{Combinação linear do estado de um \qubit}%
+em que $\ket{0}$ e $\ket{1}$ formam a base computacional e $\alpha$ e
+$\beta$ são amplitudes de probabilidade: uma medição produz $0$ com
+probabilidade $|\alpha|^2$ ou $1$ com probabilidade $|\beta|^2$
+\cite{nielsen2010quantum}. Antes da medição, o \qubit permanece em
+superposição, e essa indeterminação é intrínseca à Mecânica Quântica.
+Um registro de $n$ \qubits pode estar em uma superposição sobre as $2^n$
+\textit{strings} binárias,
+\begin{equation}
+\ket{\psi} = \sum_{z \in \{0,1\}^n} \alpha_z \, \ket{z}, \quad
+\sum_{z} |\alpha_z|^2 = 1,
+\label{eq:superposicao-n}
+\end{equation}
+\myequations{Superposição de um registro de $n$ \qubits}%
+e essa escala exponencial é tanto a origem do potencial da área quanto o
+motivo pelo qual a simulação clássica de circuitos se torna inviável à
+medida que o número de \qubits cresce. Dois ou mais \qubits estão
+emaranhados quando o estado conjunto não pode ser escrito como produto
+dos estados individuais, como no estado de Bell
+$(\ket{00}+\ket{11})/\sqrt{2}$, em que o resultado da medição de um
+\qubit determina o do outro \cite{nielsen2010quantum,aspect1982experimental}.
+Já a interferência faz com que amplitudes de caminhos que levam ao mesmo
+estado se somem ou se cancelem; no QAOA, esse efeito concentra a
+probabilidade nas soluções de menor custo \cite{farhi2014qaoa}.
+
+No modelo de circuitos, a computação é feita por portas quânticas,
+operadores unitários ($U^\dagger U = I$) que preservam a norma do estado
+\cite{nielsen2010quantum}. Das matrizes de Pauli $\sigma^x$, $\sigma^y$
+e $\sigma^z$ derivam as rotações $R_x(\theta)$, $R_y(\theta)$ e
+$R_z(\theta)$ em torno dos eixos da esfera de Bloch. A porta de Hadamard
+leva $\ket{0}$ a $\ket{+} = (\ket{0}+\ket{1})/\sqrt{2}$ e, aplicada a
+todo o registro, produz a superposição uniforme sobre as $2^n$
+\textit{strings}. A porta CNOT inverte um \qubit-alvo quando o controle
+está em $\ket{1}$ e, junto com as rotações de um \qubit, forma um
+conjunto universal; por isso, um operador como
+$e^{-i\theta\,\sigma^z_i\sigma^z_j}$ pode ser implementado pela sequência
+CNOT, $R_z(2\theta)$, CNOT \cite{nielsen2010quantum}. O circuito é
+executado muitas vezes (\textit{shots}) para estimar a distribuição de
+saída, e sua profundidade é crítica na era \NISQ, pois circuitos mais
+profundos acumulam mais erros de decoerência \cite{preskill2018quantum}.
+
+\subsection{Algoritmo QAOA}
+\label{sec:qaoa}
+
+O QAOA deriva do \textit{Quantum Adiabatic Algorithm} (QAA), no qual o
+problema é codificado em um Hamiltoniano, operador que descreve a
+energia do sistema, cujo estado de menor energia corresponde à solução
+ótima. O QAA evolui lentamente o sistema a partir do estado fundamental
+de um Hamiltoniano simples, o que exige tempos de coerência pouco
+realistas em \hardware \NISQ. O QAOA aproxima essa evolução por $p$
+camadas discretas, cada uma com dois ângulos, totalizando $2p$
+parâmetros ajustados por um otimizador clássico, o que o coloca na
+classe dos algoritmos variacionais quânticos
+\cite{farhi2014qaoa,preskill2018quantum}.
+
+Para aplicar o algoritmo, a função objetivo precisa ser escrita como um
+Hamiltoniano diagonal na base computacional. O modelo de Ising usa
+variáveis $s_i \in \{-1,+1\}$, e a formulação QUBO (\textit{Quadratic
+Unconstrained Binary Optimization}) usa variáveis $x_i \in \{0,1\}$:
+\begin{equation}
+H_{\text{Ising}} = -\sum_{i<j} J_{ij}\,s_i\,s_j - \sum_i h_i\,s_i,
+\qquad
+\min_{x \in \{0,1\}^n} \; x^T Q\, x + c^T x,
+\label{eq:ising-qubo}
+\end{equation}
+\myequations{Modelo de Ising e formulação QUBO}%
+em que $J_{ij}$ são as interações entre spins, $h_i$ os campos externos,
+$Q$ uma matriz simétrica e $c$ um vetor de termos lineares. As duas
+formas são equivalentes pela substituição $x_i = (1 - s_i)/2$, e no
+circuito cada $s_i$ é trocado pelo operador $\sigma^z_i$.
+\citeonline{lucas2014ising} mostrou que os 21 problemas \NP-completos de
+Karp admitem essa formulação.
+
+Dado um problema sobre \textit{strings} $z \in \{0,1\}^n$ com custo
+$C(z)$, o Hamiltoniano de custo $\hat{C}$ satisfaz
+$\hat{C}\ket{z} = C(z)\ket{z}$. Como ele apenas descreve o problema, o
+QAOA acrescenta o Hamiltoniano de mistura (\mixer)
+$\hat{B} = \sum_{j} \sigma_j^x$, e os dois dão origem aos operadores
+\begin{equation}
+U(\hat{C}, \gamma) = e^{-i\gamma\hat{C}},
+\qquad
+U(\hat{B}, \beta) = e^{-i\beta\hat{B}}
+                  = \prod_{j=1}^{n} e^{-i\beta\sigma_j^x},
+\label{eq:operadores-qaoa}
+\end{equation}
+\myequations{Operadores unitários do QAOA}%
+em que cada fator $e^{-i\beta\sigma_j^x}$ é uma rotação $R_x(2\beta)$ do
+\qubit $j$. Partindo da superposição uniforme
+$\ket{s} = H^{\otimes n}\ket{0}^{\otimes n}$, o estado de profundidade
+$p$ é
+\begin{equation}
+\ket{\boldsymbol{\gamma}, \boldsymbol{\beta}} = U(\hat{B},\beta_p)\,U(\hat{C},\gamma_p)
+                     \cdots
+                     U(\hat{B},\beta_1)\,U(\hat{C},\gamma_1)\,\ket{s},
+\label{eq:estado-qaoa}
+\end{equation}
+\myequations{Estado QAOA de profundidade $p$}%
+cuja estrutura é apresentada na Figura~\ref{fig:circuito-qaoa}.
+
+\begin{figure}[htb!]
+    \caption{Estrutura do circuito QAOA de profundidade $p$}
+    \label{fig:circuito-qaoa}
+    \centering
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/circuito_qaoa.png}
+        \fonte{Adaptado de \citeonline{farhi2014qaoa}.}
+    \end{minipage}
+\end{figure}
+\FloatBarrier
+
+Após a camada de portas de Hadamard, cada uma das $p$ camadas aplica o
+operador de custo e, em seguida, o \mixer. O operador de custo atua como
+separador de fase: multiplica cada componente $\ket{z}$ por
+$e^{-i\gamma C(z)}$ sem alterar probabilidade alguma, apenas marcando os
+estados conforme o custo. O \mixer combina amplitudes de estados que
+diferem por inversões de bits e converte essas fases em diferenças de
+probabilidade, favorecendo as \textit{strings} de menor custo
+\cite{farhi2014qaoa}. Nenhum dos dois é útil sozinho, e $p$ regula o
+compromisso entre a qualidade da aproximação e a profundidade do
+circuito. Ao final, o registro é medido repetidas vezes para estimar o
+valor esperado do custo, e o otimizador busca os ângulos que o otimizam:
+\begin{equation}
+F_p(\boldsymbol{\gamma},\boldsymbol{\beta}) = \braket{\boldsymbol{\gamma},\boldsymbol{\beta}|\,\hat{C}\,|\boldsymbol{\gamma},\boldsymbol{\beta}},
+\qquad
+M_p = \max_{\boldsymbol{\gamma},\boldsymbol{\beta}} F_p(\boldsymbol{\gamma},\boldsymbol{\beta}).
+\label{eq:fp}
+\end{equation}
+\myequations{Valor esperado do custo e seu ótimo no nível $p$}%
+A formulação de \citeonline{farhi2014qaoa} maximiza $F_p$; em problemas
+de minimização, como o TSP, busca-se o menor valor esperado de
+$\hat{C}$. Os ângulos variam em $\gamma_i \in [0, 2\pi)$ e
+$\beta_i \in [0, \pi)$ e são ajustados por métodos como COBYLA ou
+Nelder-Mead, em um laço no qual o processador quântico avalia o
+circuito e o otimizador propõe novos ângulos até a convergência. Como a
+paisagem é não convexa, o resultado depende do otimizador e do ponto de
+partida \cite{farhi2014qaoa}.
+
+O principal resultado teórico do algoritmo é a convergência
+assintótica, $\lim_{p \to \infty} M_p = \max_{z} C(z)$, herdada da
+conexão com o algoritmo adiabático; para o MaxCut em grafos
+3-regulares, os autores mostraram ainda uma razão de aproximação de pelo
+menos $0{,}6924$ já em $p=1$ \cite{farhi2014qaoa}. As limitações também
+são conhecidas: com $p$ pequeno, as aproximações tendem a ser fracas;
+com $p$ grande, o circuito fica mais sujeito a ruído
+\cite{preskill2018quantum}; e a otimização dos ângulos enfrenta mínimos
+locais e \textit{barren plateaus}, regiões em que os gradientes se
+tornam exponencialmente pequenos com o número de \qubits
+\cite{mcclean2018barren}. Para o TSP, pesa sobretudo o fato de o \mixer
+$\hat{B}$ não preservar o subespaço de soluções viáveis, pois, ao
+inverter bits individualmente, gera estados que não são rotas.
+
+\subsection{Problema do Caixeiro Viajante}
+\label{sec:tsp}
+
+Dado um conjunto de $n$ cidades e as distâncias entre cada par, o TSP
+busca a rota mais curta que visita cada cidade exatamente uma vez e
+retorna à origem, isto é, o ciclo Hamiltoniano de peso mínimo em um
+grafo completo com pesos $W_{uv} \geq 0$ nas arestas. Resolvido de forma
+exata para 49 cidades já em 1954 por \citeonline{dantzig1954solution},
+o problema tem versão de decisão \NP-completa e versão de otimização
+\NP-difícil, de modo que, a menos que $\Pp = \NP$, não há algoritmo
+polinomial que o resolva em todos os casos \cite{garey1979computers}. A
+força bruta enumera as $(n-1)!/2$ rotas distintas, mais de
+$6 \times 10^{16}$ para $n = 20$, e a programação dinâmica de Held-Karp
+reduz o custo para $\mathcal{O}(n^2 \cdot 2^n)$, ainda exponencial
+\cite{held1962dynamic}. Por isso, instâncias grandes são tratadas por
+heurísticas, que não garantem o ótimo.
+
+Para o QAOA, a codificação de \citeonline{lucas2014ising} usa $n^2$
+variáveis binárias $x_{v,i}$, com $x_{v,i} = 1$ quando a cidade $v$
+ocupa a posição $i$ da rota, e impõe que cada cidade apareça em
+exatamente uma posição e que cada posição contenha exatamente uma
+cidade. O Hamiltoniano resultante é
+\begin{equation}
+H_{\text{TSP}} = A\sum_v\!\left(1-\sum_i x_{v,i}\right)^2
+               + A\sum_i\!\left(1-\sum_v x_{v,i}\right)^2
+               + B\sum_{(u,v)} W_{uv}\sum_j x_{u,j}\,x_{v,(j+1)\bmod n},
+\label{eq:htsp}
+\end{equation}
+\myequations{Hamiltoniano do TSP na formulação de Ising}%
+em que os dois primeiros termos penalizam violações das restrições, o
+terceiro soma o custo da rota e o índice $(j+1)\bmod n$ fecha o ciclo.
+Para que o estado de menor energia seja sempre uma rota válida, basta
+que as constantes satisfaçam $0 < B \max(W_{uv}) < A$
+\cite{lucas2014ising}. A codificação completa usa $n^2$ \qubits,
+reduzidos a $(n-1)^2$ quando se fixa a cidade de partida; ainda assim,
+dez cidades exigem 81 \qubits, e apenas $n!$ das $2^{n^2}$
+\textit{strings} são rotas válidas. Com o \mixer padrão, que não respeita
+as restrições de \textit{one-hot encoding}, a maior parte das medições
+cai fora desse pequeno subconjunto, limitação que orienta as variações
+analisadas na seção seguinte.
+%=======================================================================
+%                      3 TRABALHOS RELACIONADOS
+% Origem: Cap. 3 do TCC I, transposto integralmente. Mudaram apenas as
+% referências internas ("capítulo" -> "seção") e a frase de abertura.
+%=======================================================================
+\section{Trabalhos Relacionados}
+\label{sec:trabalhos}
+
+A aplicação do QAOA ao TSP enfrenta as limitações discutidas na
+Seção~\ref{sec:fundamentacao}. Nesta seção, são analisados trabalhos que
+propõem variações do QAOA voltadas a superá-las. Inicialmente,
+descreve-se o processo de pesquisa bibliográfica que orientou a seleção
+dos trabalhos; em seguida, analisam-se as contribuições selecionadas e
+sintetiza-se uma comparação entre elas.
+
+\subsection{Processo de Pesquisa}
+\label{sec:processo-pesquisa}
+
+A seleção dos trabalhos analisados nesta seção seguiu um processo de
+pesquisa bibliográfica estruturado, com o objetivo de identificar as
+principais variações do QAOA propostas para a resolução do TSP. A busca
+foi conduzida em três bases de dados reconhecidas nas áreas de
+Computação Quântica e Ciência da Computação: o
+arXiv\footnote{\url{https://arxiv.org}}, repositório de \textit{preprints}
+amplamente utilizado para a divulgação rápida de resultados em física e
+computação; a IEEE Xplore\footnote{\url{https://ieeexplore.ieee.org}},
+que reúne publicações de conferências e periódicos das áreas de
+engenharia e computação; e a
+ScienceDirect\footnote{\url{https://www.sciencedirect.com}}, que indexa
+periódicos científicos revisados por pares de ampla cobertura.
+
+Dois termos de busca foram empregados de modo a cobrir aspectos
+complementares do tema. O primeiro, \textit{``QAOA AND TSP''}, combina o
+algoritmo e o problema de interesse por meio do operador booleano
+\textit{AND}, recuperando especificamente os trabalhos que aplicam o QAOA
+ao TSP. O segundo, \textit{``QAOA AND mixer''}, foi utilizado para
+capturar a literatura sobre variações dos operadores de mistura no QAOA,
+tema central nas abordagens analisadas na
+Seção~\ref{sec:analise-trabalhos}. Ambos os termos foram aplicados de
+forma idêntica nas três bases, com os resultados apresentados na
+Tabela~\ref{tab:busca}.
+
+\begin{table}[htb!]
+\caption{Trabalhos encontrados por base de dados e termo de busca}
+\label{tab:busca}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{lcc}
+\hline
+\textbf{Base de dados} & \textbf{QAOA AND TSP} & \textbf{QAOA AND mixer} \\ \hline
+arXiv          & 21  & 108 \\
+IEEE Xplore    & 13  & 33  \\
+ScienceDirect  & 39  & 61  \\ \hline
+\textbf{Total} & \textbf{73} & \textbf{202} \\ \hline
+\end{tabular}}%
+\medskip
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\medskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{table}
+\FloatBarrier
+
+Sobre esse conjunto inicial, aplicaram-se critérios de inclusão e
+exclusão para a triagem. Foram incluídos os trabalhos que abordassem
+explicitamente o QAOA ou uma de suas variações aplicada ao TSP ou a
+problemas correlatos de roteamento, que apresentassem fundamentação
+teórica ou resultados experimentais relevantes e que estivessem
+disponíveis em texto completo. Foram excluídos trabalhos duplicados entre
+as bases, sem revisão por pares (à exceção de \textit{preprints}
+seminais amplamente citados) ou sem relação direta com a formulação
+quântica do problema.
+
+O volume de resultados para \textit{``QAOA AND TSP''} (73 ao todo) é
+relativamente reduzido, o que reflete o caráter recente e específico do
+tema: o QAOA foi proposto apenas em 2014 \cite{farhi2014qaoa} e a
+interseção com o TSP constitui uma frente de pesquisa emergente, com
+produção concentrada nos últimos anos. Essa escassez não representa uma
+deficiência da busca, mas evidencia a originalidade de sistematizar as
+contribuições já existentes. Para \textit{``QAOA AND mixer''}, o volume
+maior (202 resultados) reflete que o desenvolvimento de operadores de
+mistura alternativos é uma linha de pesquisa mais ativa, não restrita ao
+TSP. Em ambos os casos, optou-se pelo operador \textit{AND}; o uso de
+\textit{OR} ou termos isolados ampliaria os resultados para volumes
+inviáveis de triagem sem ganho de especificidade.
+
+A partir da triagem, foram selecionados os trabalhos que melhor
+representavam as distintas estratégias de adaptação do QAOA ao TSP,
+priorizando aqueles com maior impacto na evolução do algoritmo, medido
+pela relevância das contribuições e pelo número de citações. Esse
+critério resultou na seleção de seis trabalhos, analisados na
+Seção~\ref{sec:analise-trabalhos}, que abrangem variações no operador de
+mistura (GM-QAOA e XY-QAOA), no estado inicial (WS-QAOA) e na
+codificação do problema.
+
+\subsection{Análise dos Trabalhos Selecionados}
+\label{sec:analise-trabalhos}
+
+\subsubsection{GM-QAOA --- Grover Mixers}
+\label{sec:gm-qaoa}
+
+O QAOA utiliza o \mixer padrão $\hat{B} = \sum_j \sigma_j^x$, que não
+preserva o subespaço de soluções viáveis para problemas com restrições,
+como o TSP. \citeonline{bartschi2020grover} propuseram o GM-QAOA
+(\textit{Grover-Mixer QAOA}), que substitui o \mixer padrão por um
+\mixer baseado no algoritmo de Grover.
+
+Seja $F \subseteq \{0,1\}^n$ o conjunto de soluções viáveis e
+$\ket{F}$ a superposição uniforme sobre esse conjunto:
+\begin{equation}
+\ket{F} = \frac{1}{\sqrt{|F|}} \sum_{z \in F} \ket{z}.
+\label{eq:estado-f}
+\end{equation}
+\myequations{Superposição uniforme sobre soluções viáveis}
+
+O \mixer de Grover é definido como
+\begin{equation}
+U_M(\beta) = e^{-i\beta\,\ket{F}\!\bra{F}}
+           = I - (1 - e^{-i\beta})\,\ket{F}\!\bra{F},
+\label{eq:grover-mixer}
+\end{equation}
+\myequations{Mixer de Grover}%
+que corresponde a uma reflexão generalizada em torno do estado $\ket{F}$.
+Para $\beta = \pi$, o operador realiza uma reflexão completa,
+equivalente ao passo de difusão do algoritmo de Grover
+\cite{bartschi2020grover}.
+
+Para implementar $U_M(\beta)$ em um circuito quântico, é necessário um
+oráculo de preparação de estado $U_S$ tal que $U_S\ket{0} = \ket{F}$:
+\begin{equation}
+U_M(\beta) = U_S \left(I - (1-e^{-i\beta})\,\ket{0}\!\bra{0}\right) U_S^\dagger.
+\label{eq:grover-impl}
+\end{equation}
+\myequations{Implementação do \mixer de Grover via oráculo de preparação}
+
+No caso do TSP com $n$ cidades, o conjunto $F$ contém todas as $n!$
+matrizes de permutação (rotas válidas). A preparação de $U_S$ requer
+$\mathcal{O}(n^3)$ portas e profundidade $\mathcal{O}(n^2)$
+\cite{bartschi2020grover}.
+
+As vantagens do GM-QAOA incluem: viabilidade garantida de todas as
+medições (somente rotas válidas são produzidas), eliminação dos termos
+de penalidade no Hamiltoniano de custo e isotropia (soluções de igual
+custo recebem igual probabilidade). A principal desvantagem é a
+complexidade do oráculo $U_S$, que se torna proibitiva para instâncias
+grandes em \hardware ruidoso.
+
+\subsubsection{XY-QAOA --- Mixers de Interação XY}
+\label{sec:xy-qaoa}
+
+\citeonline{wang2020xy} propuseram uma abordagem alternativa para
+preservar a viabilidade das soluções: utilizar Hamiltonianos de
+interação XY como operadores de mistura. O Hamiltoniano XY para um
+subconjunto de \qubits $V$ é definido como
+\begin{equation}
+\hat{H}_{XY,V} = \frac{1}{2} \sum_{(u,v) \in E_V}
+\left(\sigma_u^x\,\sigma_v^x + \sigma_u^y\,\sigma_v^y\right).
+\label{eq:xy-mixer}
+\end{equation}
+\myequations{Hamiltoniano XY para mistura com preservação de viabilidade}
+
+A ação desse operador sobre dois \qubits é
+$\frac{1}{2}(\sigma^x\sigma^x + \sigma^y\sigma^y) =
+\ket{01}\!\bra{10} + \ket{10}\!\bra{01}$, ou seja, ele realiza
+trocas entre os estados $\ket{01}$ e $\ket{10}$ sem alterar
+$\ket{00}$ e $\ket{11}$. Essa propriedade conserva o número de
+excitações (número de \qubits no estado $\ket{1}$), garantindo que o
+\mixer permanece dentro do subespaço de codificação \textit{one-hot}
+\cite{wang2020xy}.
+
+Para o TSP com codificação \textit{one-hot}, o estado inicial natural é
+o estado W generalizado, que representa a superposição uniforme
+sobre todos os estados com exatamente um \qubit em $\ket{1}$ por grupo:
+\begin{equation}
+\ket{W_1^{(n)}} = \frac{1}{\sqrt{n}} \sum_{j=1}^{n} \ket{e_j}.
+\label{eq:estado-w}
+\end{equation}
+\myequations{Estado W generalizado para codificação \textit{one-hot}}
+
+Dois grafos de mistura são estudados: o \textit{mixer} em anel, que
+liga apenas \qubits vizinhos em um ciclo, e o \textit{mixer} de grafo
+completo, que liga todos os pares. Aplicados de forma exata (\mixer
+simultâneo), o anel pode ser implementado com profundidade
+$\mathcal{O}(\log n)$, por meio da \textit{Fermionic Fast Fourier
+Transform} (FFFT), e o grafo completo com profundidade $\mathcal{O}(n)$
+\cite{wang2020xy}. Os autores também consideram \mixers particionados,
+em que a exponencial de cada par é aplicada em sequência: trata-se de
+uma aproximação de primeira ordem da versão simultânea que continua
+preservando o subespaço \textit{one-hot}. Nos resultados numéricos de
+\citeonline{wang2020xy}, o \mixer simultâneo de grafo completo supera o
+de anel em qualidade da solução.
+
+A principal vantagem do XY-QAOA em relação ao GM-QAOA é a implementação
+mais eficiente: profundidade entre $\mathcal{O}(\log n)$ (anel) e
+$\mathcal{O}(n)$ (grafo completo) por camada, contra $\mathcal{O}(n^3)$
+portas do GM-QAOA. A desvantagem é que a conservação do número de excitações
+preserva as restrições \textit{one-hot} por grupo (linhas ou colunas),
+mas pode não preservar simultaneamente todas as restrições do TSP sem
+mecanismos adicionais.
+
+\subsubsection{WS-QAOA --- Warm-Start QAOA}
+\label{sec:ws-qaoa}
+
+Enquanto o GM-QAOA e o XY-QAOA modificam o operador de mistura,
+\citeonline{egger2021warmstart} propuseram uma abordagem diferente:
+modificar o estado inicial do QAOA utilizando informações de
+uma relaxação contínua do problema.
+
+No WS-QAOA, resolve-se a relaxação contínua do problema de otimização
+(permitindo $x_i \in [0,1]$ em vez de $x_i \in \{0,1\}$), obtendo-se
+uma solução fracionária $c^* = (c_1^*, \ldots, c_n^*)$. Cada valor
+$c_i^*$ é codificado em um ângulo de rotação
+\begin{equation}
+\theta_i = 2\arcsin\!\left(\sqrt{c_i^*}\right),
+\label{eq:ws-theta}
+\end{equation}
+\myequations{Ângulo de rotação a partir da relaxação contínua (WS-QAOA)}%
+e o estado inicial é preparado como
+\begin{equation}
+\ket{\phi^*} = \bigotimes_{i=1}^{n} R_Y(\theta_i)\ket{0},
+\label{eq:ws-estado}
+\end{equation}
+\myequations{Estado inicial do WS-QAOA}%
+em que $R_Y(\theta)\ket{0} = \cos(\theta/2)\ket{0} +
+\sin(\theta/2)\ket{1}$ \cite{egger2021warmstart}.
+
+O \mixer do WS-QAOA também é modificado: em vez do \mixer padrão
+$\hat{B} = \sum_j \sigma_j^x$ (cujo estado fundamental é $\ket{+}^{\otimes n}$),
+utiliza-se um \mixer cujo estado fundamental é $\ket{\phi^*}$. Um
+parâmetro de regularização $\varepsilon \in [0, 0{,}5]$ controla a
+interpolação entre o WS-QAOA ($\varepsilon = 0$) e o QAOA padrão
+($\varepsilon = 0{,}5$), por meio da transformação
+$\tilde{c}_i^* = (1-2\varepsilon)\,c_i^* + \varepsilon$
+\cite{egger2021warmstart}.
+
+A principal vantagem do WS-QAOA é a convergência mais rápida: o estado
+inicial $\ket{\phi^*}$ já está próximo da solução ótima, de modo que
+menos camadas $p$ são necessárias para atingir a mesma qualidade do QAOA
+padrão. A principal limitação é que, para problemas com restrições como
+o TSP, o estado inicial $\ket{\phi^*}$ pode não corresponder a uma
+solução viável, uma vez que a relaxação contínua não garante
+integralidade.
+
+\subsubsection{Codificações Alternativas para o TSP}
+\label{sec:codificacoes}
+
+Além das variações nos \mixers e no estado inicial, alguns trabalhos
+propõem codificações alternativas do TSP que reduzem o número de \qubits
+ou modificam a forma como as restrições são tratadas.
+
+\citeonline{ruan2020qaoa} propuseram uma codificação por arestas, na
+qual cada \qubit corresponde a uma aresta do grafo, em vez de a um par
+(cidade, posição). Essa codificação reduz o número de \qubits de
+$(n-1)^2$ para $n(n-1)/2$, uma redução de aproximadamente 50\%. Além
+disso, as restrições do TSP são codificadas diretamente no Hamiltoniano
+de mistura $H_B$, eliminando os termos de penalidade no Hamiltoniano de
+custo. Em testes com 5 cidades e profundidade $p=4$, a abordagem
+encontrou a rota ótima com a maior probabilidade de medição entre todos
+os estados \cite{ruan2020qaoa}.
+
+\citeonline{gong2022hamilton} abordaram o problema do caminho
+Hamiltoniano (variação do TSP sem retorno à origem) e propuseram um
+Hamiltoniano melhorado $H_p$ que incorpora a restrição de número de
+arestas diretamente na função de custo: $H_p = \sum_{i,j} w_{ij}\,
+x_{ij} + \left(\sum_{i,j} x_{ij} - n\right)^2$. Essa formulação
+reduziu os mínimos locais na paisagem de otimização e atingiu uma
+probabilidade de $99{,}59\%$ de encontrar a solução ótima em instâncias
+pequenas \cite{gong2022hamilton}.
+
+\subsection{Análise Comparativa}
+\label{sec:comparativa}
+
+O Quadro~\ref{quad:comparacao} sintetiza as principais características
+das variações do QAOA discutidas nesta seção.
+
+\begin{quadro}[htb!]
+\caption{Comparativo entre as variações do QAOA aplicadas ao TSP}
+\label{quad:comparacao}
+\centering
+\scriptsize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.6}%
+\begin{tabular}{|L{1.4cm}|C{0.7cm}|L{1.9cm}|L{1.7cm}|L{1.6cm}|C{1.4cm}|L{3.1cm}|}
+\hline
+\textbf{Variante} & \textbf{Ano} & \textbf{Mixer} & \textbf{Estado inicial}
+& \textbf{Viabilidade} & \textbf{Compl. por camada}
+& \textbf{Principal contribuição} \\ \hline
+QAOA
+& 2014
+& $\hat{B}=\sum\sigma_j^x$
+& $\ket{+}^{\otimes n}$
+& Não preservada
+& $\mathcal{O}(n)$
+& Formulação original do algoritmo híbrido variacional. \\ \hline
+GM-QAOA
+& 2020
+& Reflexão de Grover $\ket{F}\!\bra{F}$
+& $\ket{F}$ (viáveis)
+& Garantida
+& $\mathcal{O}(n^3)$
+& Garante viabilidade transferindo a complexidade para a preparação do estado. \\ \hline
+XY-QAOA
+& 2020
+& $\sigma^x\sigma^x + \sigma^y\sigma^y$
+& Estado W (\textit{one-hot})
+& Preservada (por grupo)
+& $\mathcal{O}(\log n)$ a $\mathcal{O}(n)$
+& Preserva o subespaço viável conservando o número de excitações, com \mixer eficiente. \\ \hline
+WS-QAOA
+& 2021
+& Adaptado a $c^*$
+& $\ket{\phi^*}$ (relaxação)
+& Não garantida
+& $\mathcal{O}(n)$
+& Acelera a convergência usando a relaxação contínua como estado inicial. \\ \hline
+Ruan \textit{et al.}
+& 2020
+& Restrições em $H_B$
+& Superposição viável
+& Garantida
+& $\mathcal{O}(n^4)$
+& Codificação por arestas reduz em cerca de 50\% o número de \qubits. \\ \hline
+Gong \textit{et al.}
+& 2022
+& Padrão ($\sum\sigma^x$)
+& $\ket{+}^{\otimes n}$
+& Melhorada ($H_p$)
+& $\mathcal{O}(n)$
+& Hamiltoniano melhorado reduz os mínimos locais no caminho Hamiltoniano. \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
+
+A análise revela que cada variação aborda uma limitação diferente do
+QAOA. O GM-QAOA e o XY-QAOA concentram-se no problema da viabilidade
+das soluções, substituindo o \mixer padrão por operadores que preservam
+o subespaço de soluções válidas: o primeiro por meio de uma reflexão
+de Grover sobre todas as permutações, e o segundo por conservação do
+número de excitações via interação XY. O WS-QAOA, por sua vez, atua
+sobre o ponto de partida do algoritmo, inicializando o circuito com
+informações obtidas de uma relaxação contínua. As codificações
+alternativas de \citeonline{ruan2020qaoa} e \citeonline{gong2022hamilton}
+abordam a representação do problema, propondo formas mais eficientes de
+expressar o TSP em termos de \qubits e Hamiltonianos.
+
+Conforme sintetizado no Quadro~\ref{quad:comparacao}, nenhuma das
+variações resolve isoladamente todos os desafios: o GM-QAOA garante
+viabilidade, mas com custo computacional elevado ($\mathcal{O}(n^3)$
+portas) \cite{bartschi2020grover}; o XY-QAOA é mais eficiente
+(profundidade entre $\mathcal{O}(\log n)$ e $\mathcal{O}(n)$), mas pode
+não preservar todas as
+restrições simultaneamente \cite{wang2020xy}; o WS-QAOA converge mais
+rapidamente, mas não garante viabilidade para problemas com restrições
+\cite{egger2021warmstart}. Essas observações
+indicam que a combinação de técnicas complementares constitui um
+caminho fértil e fundamentam a proposta deste trabalho: analisar
+comparativamente tais variações e identificar o conjunto de técnicas
+mais adequado à resolução do TSP por meio do QAOA.
+
+%=======================================================================
+%                     4 MATERIAIS E MÉTODOS
+% Origem: Cap. 4 do TCC I (enquadramento metodológico), atualizado para
+% a etapa experimental (implementação de referência, plano de
+% experimentos e métricas).
+%=======================================================================
+\section{Materiais e Métodos}
+\label{sec:metodos}
+
+A pesquisa é de natureza aplicada, pois se volta a um problema concreto,
+a resolução do TSP por meio do QAOA, sem pretensão de produzir
+generalizações de validade universal \cite{gil2008metodos,prodanov2013metodologia}.
+A abordagem é mista \cite{creswell2021pesquisa}: a dimensão qualitativa
+corresponde à revisão bibliográfica descrita na
+Seção~\ref{sec:processo-pesquisa}, que fundamentou a análise das
+variações, e a dimensão quantitativa corresponde aos experimentos em
+simulação, nos quais variáveis como o número de cidades, a variação do
+algoritmo e seus parâmetros são manipuladas de forma controlada
+\cite{gil2008metodos}. O Quadro~\ref{quad:metodologia} resume esse
+enquadramento.
+
+\begin{quadro}[htb!]
+\caption{Síntese do enquadramento metodológico da pesquisa}
+\label{quad:metodologia}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.4}%
+\begin{tabular}{|L{4.2cm}|L{9.2cm}|}
+\hline
+\textbf{Dimensão} & \textbf{Classificação} \\ \hline
+Natureza & Aplicada \\ \hline
+Abordagem & Mista (qualitativa e quantitativa) \\ \hline
+Objetivos & Exploratória e experimental \\ \hline
+Procedimentos & Pesquisa bibliográfica e experimental \\ \hline
+Técnica de coleta de dados & Levantamento bibliográfico sistemático e extração de métricas dos experimentos em simulação \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Adaptado de \citeonline{gil2008metodos} e \citeonline{creswell2021pesquisa}.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
+
+O caráter exploratório decorre da ausência de uma sistematização
+consolidada sobre o QAOA aplicado ao TSP, lacuna tratada pela revisão
+bibliográfica. O caráter experimental aparece na etapa prática, descrita
+a seguir, em que cada alteração do algoritmo é medida contra uma mesma
+implementação de referência e contra a solução exata do problema.
+
+\subsection{Ambiente de Simulação}
+\label{sec:ambiente}
+
+Os circuitos são construídos e simulados no \textit{Qiskit}, versão~2,
+\textit{framework} de código aberto mantido pela IBM
+\cite{javadi2024qiskit}. Durante a otimização, o valor esperado da
+Equação~\ref{eq:fp} é calculado pela primitiva
+\textit{StatevectorEstimator}, que opera sobre o vetor de estado e,
+portanto, fornece o valor exato, sem ruído de amostragem. Encerrada a
+otimização, o circuito com os ângulos finais é amostrado pela primitiva
+\textit{StatevectorSampler}, com número fixo de \textit{shots}, e são
+essas amostras que alimentam as métricas de qualidade. A otimização
+clássica usa o método COBYLA \cite{powell1994cobyla}, disponível na
+biblioteca SciPy \cite{virtanen2020scipy}, um otimizador livre de
+gradiente adequado à paisagem não convexa do QAOA. Todos os
+experimentos correspondem, assim, a um cenário ideal, sem ruído de
+\hardware, o que permite isolar o comportamento do algoritmo.
+\pendente{pôr as versões certinhas do Python, do Qiskit e do SciPy e a config do meu PC (processador e memória), senão o tempo não serve pra comparar nada}
+
+\subsection{Implementação de Referência}
+\label{sec:referencia}
+
+A base experimental é uma implementação de referência do QAOA para o
+TSP, organizada em uma classe que monta o Hamiltoniano,
+constrói o circuito, executa o laço de otimização e processa as
+medições. Essa implementação não é alterada: as evoluções propostas
+neste trabalho são desenvolvidas em arquivos separados e comparadas com
+ela sob as mesmas entradas e sementes.
+
+A codificação segue \citeonline{lucas2014ising} na forma completa, com
+$n^2$ \qubits e sem fixar a cidade de partida, de modo que o \qubit de
+índice $i \cdot n + t$ indica se a cidade $i$ ocupa a posição $t$. O
+Hamiltoniano da Equação~\ref{eq:htsp} é montado com $B = 1$ e
+$A = 1{,}5 \cdot \max(W_{uv})$, o que atende à condição
+$B \max(W_{uv}) < A$, e convertido em operadores de Pauli pela
+substituição $x = (1 - \sigma^z)/2$. No circuito, cada termo linear
+$c\,\sigma^z_k$ vira uma rotação $R_z(2\gamma c)$ e cada termo
+quadrático $c\,\sigma^z_k\sigma^z_l$ vira a sequência CNOT,
+$R_z(2\gamma c)$, CNOT, conforme a Seção~\ref{sec:cq}.
+
+A implementação oferece duas configurações de estado inicial e de
+\mixer. A primeira combina a superposição uniforme
+$\ket{s}$ com o \mixer $\hat{B} = \sum_j \sigma^x_j$ e corresponde ao
+QAOA de \citeonline{farhi2014qaoa}, descrito na Seção~\ref{sec:qaoa}. A segunda prepara, em cada posição $t$ da
+rota, um estado de Dicke com uma única excitação \cite{bartschi2019dicke},
+equivalente ao estado W da Equação~\ref{eq:estado-w}, e aplica o \mixer
+XY de grafo completo na forma particionada \cite{wang2020xy}: para cada
+par de \qubits de uma mesma posição, as portas $R_{xx}(2\beta)$ e
+$R_{yy}(2\beta)$, que juntas resultam em
+$e^{-i\beta(\sigma^x\sigma^x + \sigma^y\sigma^y)}$. Como a
+Equação~\ref{eq:xy-mixer} inclui o fator $1/2$, o $\beta$ do código
+corresponde à metade do ângulo dessa equação, o que muda apenas a escala
+do parâmetro otimizado. Essa configuração corresponde, portanto, ao
+XY-QAOA descrito na Seção~\ref{sec:xy-qaoa}. Nessa segunda configuração,
+o estado permanece sempre no subespaço com uma cidade por posição, que
+contém $n^n$ \textit{strings}, das quais $n!$ são rotas válidas. A
+restrição de que cada cidade apareça uma única vez continua dependente
+das penalidades, exatamente a limitação do XY-QAOA apontada no
+Quadro~\ref{quad:comparacao}.
+
+Cada \textit{string} medida é convertida em uma matriz $n \times n$
+(cidade por posição), considerada válida quando todas as linhas e
+colunas têm exatamente um valor $1$. Como rotações e inversões de uma
+mesma sequência representam o mesmo ciclo, as rotas válidas são
+reduzidas a uma forma canônica antes da contagem, o que evita que um
+mesmo percurso seja contado até $2n$ vezes.
+\pendente{se eu for usar a correção do termo linear das restrições no Hamiltoniano, explicar aqui o que mudou no código e por quê}
+
+\subsection{Instâncias e Protocolo Experimental}
+\label{sec:protocolo}
+
+São utilizadas duas instâncias simétricas, com três e quatro cidades,
+cujas matrizes de distância são
+\begin{equation}
+W_3 = \begin{pmatrix} 0&2&3\\ 2&0&7\\ 3&7&0 \end{pmatrix},
+\qquad
+W_4 = \begin{pmatrix} 0&2&3&4\\ 2&0&7&5\\ 3&7&0&6\\ 4&5&6&0 \end{pmatrix}.
+\label{eq:instancias}
+\end{equation}
+\myequations{Matrizes de distância das instâncias experimentais}%
+A Tabela~\ref{tab:instancias} reúne as características de cada uma.
+
+\begin{table}[htb!]
+\caption{Características das instâncias experimentais}
+\label{tab:instancias}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{lccccc}
+\hline
+\textbf{Instância} & \textbf{Cidades} & \textbf{\textit{Qubits}}
+& \textbf{Rotas distintas} & \textbf{Custo ótimo}
+& \textbf{\textit{Strings} válidas} \\ \hline
+$W_3$ & 3 & 9  & 1 & 12 & 6 de 512 (1,17\%) \\
+$W_4$ & 4 & 16 & 3 (custos 16, 19 e 19) & 16 & 24 de 65.536 (0,037\%) \\ \hline
+\end{tabular}}%
+\medskip
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\medskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{table}
+\FloatBarrier
+
+A instância $W_3$ tem um único ciclo, de modo que toda rota válida tem
+o custo ótimo. Ela não diferencia as configurações quanto à qualidade,
+mas é útil para medir viabilidade e, por ser rápida, para varreduras
+longas. Já $W_4$ tem três rotas distintas com custos diferentes
+e é a principal para avaliar qualidade. A última coluna mostra a
+fração de \textit{strings} que são rotas válidas, isto é, a
+probabilidade de acerto de um sorteio uniforme, que serve de referência
+mínima para a viabilidade. Casos com cinco cidades exigiriam
+25 \qubits e mais de 33 milhões de amplitudes no vetor de estado, o que
+torna a simulação exata impraticável no ambiente disponível.
+
+As métricas registradas em cada execução são: a taxa de amostras
+válidas, fração dos \textit{shots} que correspondem a rotas válidas; o
+custo da melhor rota válida encontrada; a razão de aproximação, dada
+pela razão entre esse custo e o ótimo obtido por força bruta, cujo
+valor ideal é~$1$; a probabilidade de medir a rota ótima; o número de
+rotas distintas amostradas; e o tempo do laço de otimização. Os fatores
+investigados são a profundidade $p$, o par estado inicial e \mixer, o
+valor da penalidade $A$, o otimizador clássico e seu número de
+iterações, a inicialização dos ângulos e o número de \textit{shots}.
+Adota-se uma configuração base e varia-se um fator por vez, mantendo os
+demais fixos. Como os ângulos iniciais são sorteados, cada configuração
+é executada com um conjunto fixo de sementes, no mínimo cinco, e os
+resultados são reportados por média e desvio-padrão.
+\pendente{fechar quais sementes vou usar (e quantas), os valores de cada fator e qual vai ser a config base. ver também se o $W_5$ entra ou não; se não entrar, deixar explicado aqui}
+
+%=======================================================================
+%              5 RESULTADOS / 6 DISCUSSÃO / 7 CONSIDERAÇÕES FINAIS
+% Seções a desenvolver com os experimentos (cerca de 15 a 18 páginas).
+%=======================================================================
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Validação da Implementação de Referência}
+\label{sec:validacao}
+
+\pendente{trazer pra cá a conferência do Hamiltoniano com o custo clássico (os 512 estados do $W_3$), o teste do Dicke + XY ficando no subespaço e o tempo por avaliação no $W_3$ e no $W_4$. já rodei isso, só falta passar os números}
+
+\subsection{Configuração Base: QAOA e XY-QAOA}
+\label{sec:res-base}
+
+\pendente{comparar Hadamard + X com Dicke + XY no $W_3$ e no $W_4$ (amostras válidas, razão de aproximação, P(ótimo) e tempo). fazer o gráfico de convergência com o histórico de energia que o código já salva}
+
+\subsection{Evoluções da Implementação}
+\label{sec:res-evolucoes}
+
+\pendente{uma subseção pra cada fator ($p$, penalidade $A$, otimizador, inicialização dos ângulos, shots). sempre comparar com a base usando as mesmas sementes, com média e desvio padrão. não esquecer de salvar tudo que rodar!}
+
+\section{Discussão}
+\label{sec:discussao}
+
+\pendente{ligar os resultados com as limitações da Seção~\ref{sec:qaoa} e com o Quadro~\ref{quad:comparacao}: o que bateu com a literatura e o que não bateu}
+
+\section{Considerações Finais}
+\label{sec:conclusao}
+
+\pendente{responder a pergunta de pesquisa direto, sem enrolar. depois limitações (só simulação sem ruído, instâncias pequenas) e trabalhos futuros (GM-QAOA, WS-QAOA, codificação por arestas, testar em hardware real)}
+
+%=======================================================================
+% Nota de uso de Inteligência Artificial
+%=======================================================================
+\vspace{1.5em}
+\noindent{\footnotesize $\blacktriangleright$\ \textbf{Uso de Inteligência Artificial:} de acordo com o guia de uso de Inteligência Artificial adotado pela UNISINOS \cite{sampaio2024diretrizes}, este trabalho utilizou ferramentas de LLM na revisão ortográfica e gramatical do texto, na condensação de seções redigidas previamente pelo autor, na geração e correção de código \LaTeX{} e Python e no apoio à organização e formatação de referências bibliográficas. Após o uso dessas ferramentas, o autor revisou e editou o conteúdo em conformidade com o método científico, assumindo total responsabilidade pelo conteúdo da publicação.}
+\pendente{reler essa nota antes de entregar pra ver se ainda tá certa}
+
+%=======================================================================
+% Referências
+%=======================================================================
+\printbibliography[heading=unisinos, title={Refer\^encias}]
+
+\end{document}
