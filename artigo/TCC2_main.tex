@@ -32,6 +32,10 @@
 \usepackage{placeins}
 \usepackage{colortbl}
 \newsavebox{\figbox}  % mede a largura de figuras TikZ e quadros p/ alinhar a fonte
+% Saveboxes com o símbolo de circuito de cada porta (Quadro de portas)
+\newsavebox{\gateI}\newsavebox{\gateX}\newsavebox{\gateY}\newsavebox{\gateZ}
+\newsavebox{\gateH}\newsavebox{\gateS}\newsavebox{\gateT}
+\newsavebox{\gateCN}\newsavebox{\gateTof}
 
 % ── Floats personalizados (quadro e gráfico) ──────────────────────────────────
 % A classe de artigo não define quadros nem gráficos. São criados com o
@@ -194,72 +198,180 @@ the execution time, using the exact brute-force solution as reference.
 \section{Introdução}
 \label{sec:introducao}
 
-A Computação Quântica é um paradigma de processamento de informação
-fundamentado nos princípios da Mecânica Quântica, no qual fenômenos
-como superposição e emaranhamento são usados para representar e
-manipular dados de forma diferente da computação clássica
-\cite{nielsen2010quantum}. Proposta no início da década de 1980
+A Computação Quântica constitui um paradigma de processamento de informação
+fundamentado nos princípios da Mecânica Quântica. Nesse paradigma,
+fenômenos como superposição e emaranhamento são explorados para
+representar e manipular dados de maneira fundamentalmente diferente
+daquela empregada pela computação clássica convencional
+\cite{nielsen2010quantum}. Enquanto o bit clássico armazena um único
+valor discreto, $0$ ou $1$, a unidade fundamental de informação quântica,
+o \qubit, pode existir em uma combinação linear de ambos os
+estados, ampliando de forma exponencial o espaço de
+estados possíveis a um processador quântico. Essa propriedade,
+aliada ao emaranhamento e à interferência, possibilita algoritmos
+capazes de resolver determinadas classes de problemas com eficiência
+inalcançável por meios clássicos
+\cite{nielsen2010quantum,preskill2018quantum}.
+
+A ideia de utilizar as leis da física quântica para fins computacionais
+remonta ao início da década de 1980
 \cite{manin1980computable,benioff1980computer,feynman1982simulating},
-a área passou de formulações teóricas a processadores com centenas de
-\qubits capazes de demonstrar vantagem quântica em tarefas específicas
-\cite{arute2019quantum,zhong2020quantum}. Uma das aplicações de maior
-expectativa é a otimização combinatória, que busca o elemento de melhor
-valor em um conjunto finito, porém muito grande, de configurações
-discretas sujeitas a restrições \cite{papadimitriou1982combinatorial}.
-Muitos desses problemas são \NP-difíceis, ou seja, não se conhece
-algoritmo determinístico polinomial que encontre a solução ótima em
-todos os casos \cite{garey1979computers}. Entre eles está o Problema do
-Caixeiro Viajante (TSP, \textit{Travelling Salesman Problem}), um dos 21
-problemas que \citeonline{karp1972reducibility} mostrou serem
-mutuamente redutíveis em tempo polinomial, com aplicação direta em
-logística e roteamento e uso frequente como \textit{benchmark} de novas
-técnicas \cite{dantzig1954solution,lucas2014ising}.
+e desde então a área evoluiu de formulações teóricas abstratas a
+processadores com centenas de \qubits capazes de demonstrar vantagem
+computacional sobre sistemas clássicos em tarefas específicas
+\cite{arute2019quantum,zhong2020quantum}.
 
-Os processadores atuais pertencem à era NISQ (\textit{Noisy
-Intermediate-Scale Quantum}): têm dezenas a centenas de \qubits, taxas
-de erro ainda significativas e nenhuma correção de erros completa
-\cite{preskill2018quantum}. Para esse cenário, \citeonline{farhi2014qaoa}
-propuseram o \textit{Quantum Approximate Optimization Algorithm} (QAOA),
-algoritmo híbrido em que um circuito quântico raso prepara estados
-candidatos e um otimizador clássico ajusta seus parâmetros. Aplicado ao
-TSP, o QAOA esbarra em três limitações estruturais. A superposição
-uniforme usada como estado inicial não carrega informação sobre o
-problema; o operador de mistura, ao inverter \qubits de forma
-independente, leva o sistema para fora do subespaço de rotas válidas; e
-as restrições, incorporadas ao Hamiltoniano como penalidades, tornam a
-paisagem de otimização mais difícil de percorrer
-\cite{bartschi2020grover,wang2020xy,egger2021warmstart}. Essas
-limitações motivaram diversas variações do algoritmo, publicadas em
-geral de forma isolada e comparadas apenas com a formulação de 2014.
 
-Este trabalho é norteado pela seguinte questão de pesquisa: quais
-técnicas permitem a resolução do TSP por meio do QAOA? O objetivo geral
-é analisar o QAOA aplicado ao TSP, identificando suas características,
-as principais evoluções propostas pela literatura e o impacto dessas
-variações sobre a qualidade das soluções. Os objetivos específicos são:
+No plano econômico e estratégico, a Computação Quântica vem
+recebendo atenção crescente de governos e da indústria. Relatórios de
+consultorias globais indicam que o investimento acumulado em tecnologias
+quânticas atingiu volumes históricos, com expectativa de que aplicações
+comercialmente relevantes comecem a emergir na próxima década
+\cite{mckinsey2025quantum}. Setores como logística, farmacêutica,
+finanças e segurança da informação são frequentemente citados como os
+de maior potencial de impacto. Compreender os algoritmos quânticos
+executáveis no \hardware disponível atualmente, em particular os
+projetados para a era NISQ (\textit{Noisy Intermediate-Scale Quantum}),
+torna-se uma competência estratégica tanto para a pesquisa acadêmica
+quanto para a indústria.
+
+Uma das áreas em que a Computação Quântica desperta maior expectativa
+é a otimização combinatória. \citeonline{papadimitriou1982combinatorial}
+definem um problema de otimização combinatória como a busca pelo
+elemento de melhor valor em um conjunto finito e estruturado de
+configurações discretas, sujeito a restrições que delimitam o espaço de
+soluções viáveis. A dificuldade central reside no tamanho desse espaço:
+embora finito, ele cresce tipicamente de forma exponencial ou fatorial
+com o tamanho da entrada, tornando a busca computacionalmente
+inviável para problemas de médio e grande porte. Problemas de
+escalonamento de tarefas, roteamento de veículos, projeto de redes de
+comunicação, alocação de recursos e escalonamento em manufatura são
+representantes clássicos dessa classe, com ampla relevância em
+aplicações industriais e científicas
+\cite{papadimitriou1982combinatorial,garey1979computers}.
+
+Muitos desses problemas pertencem à classe \NP-difícil, para a qual
+não se conhece nenhum algoritmo determinístico polinomial capaz
+de encontrar a solução ótima para todos os casos do problema
+\cite{garey1979computers}. A classe \NP é composta por problemas cujas
+soluções candidatas podem ser verificadas em tempo polinomial por
+uma máquina de Turing determinística, mas para os quais a busca pela
+solução ótima pode exigir tempo exponencial. \citeonline{karp1972reducibility}
+consolidou essa perspectiva ao demonstrar que 21 problemas combinatórios
+fundamentais (entre eles o TSP, o problema de coloração de grafos e o
+empacotamento de conjuntos) são mutuamente redutíveis em tempo
+polinomial, o que implica que um algoritmo eficiente para qualquer um
+deles resolveria eficientemente todos os demais. Essa interconexão
+profunda justifica o interesse permanente da área de computação em buscar
+abordagens distintas das clássicas para tratar problemas
+\NP-difíceis.
+
+A dificuldade computacional dos problemas \NP-difíceis é precisamente o
+que torna a Computação Quântica uma alternativa promissora. A capacidade
+de um processador quântico de explorar superposições de estados e de
+utilizar interferência para amplificar soluções de alta
+qualidade oferece, ao menos em tese, um mecanismo diferente daquele
+disponível em computadores clássicos para navegar em paisagens de
+otimização. Dentre os algoritmos quânticos projetados para
+operar na era \NISQ, o \textit{Quantum Approximate Optimization
+Algorithm} (QAOA), proposto por \citeonline{farhi2014qaoa}, destaca-se
+como um dos mais promissores para essa finalidade
+\cite{farhi2014qaoa,preskill2018quantum}.
+
+Dos problemas de otimização combinatória mencionados, um dos mais
+conhecidos e amplamente estudados na literatura é o Problema do Caixeiro
+Viajante (TSP, \textit{Travelling Salesman Problem}), pertencente à
+classe \NP-difícil. O TSP possui vasta aplicação prática em logística,
+roteamento de veículos, sequenciamento de tarefas industriais e até
+planejamento de missões espaciais
+\cite{dantzig1954solution,lucas2014ising}. A investigação de abordagens
+quânticas para o TSP, em particular via QAOA, representa um campo de
+pesquisa ativo e de grande relevância, pois permite avaliar
+concretamente a capacidade de algoritmos quânticos de abordar problemas
+de otimização do mundo real.
+
+\section{Motivação}
+
+Embora o QAOA tenha sido proposto como um \textit{framework} genérico
+para problemas de otimização combinatória, sua aplicação ao TSP esbarra
+em limitações estruturais que comprometem seu desempenho. A primeira diz
+respeito ao estado inicial: a superposição uniforme adotada pelo
+algoritmo não incorpora qualquer informação sobre a estrutura do
+problema, partindo de um ponto neutro em relação às soluções viáveis. A
+segunda refere-se ao operador de mistura, que, ao inverter \qubits de
+forma independente, conduz o sistema para fora do subespaço de rotas
+válidas. A terceira decorre do tratamento das restrições por
+penalidades, que, ao incorporá-las como termos adicionais no
+Hamiltoniano de custo, amplia a complexidade da paisagem de otimização e
+dificulta o ajuste dos parâmetros variacionais
+\cite{bartschi2020grover,wang2020xy,egger2021warmstart}. Tais limitações
+motivaram, nos últimos anos, o desenvolvimento de variações do
+QAOA, cada qual voltada a superar um ou mais desses obstáculos.
+
+A literatura sobre QAOA aplicado ao TSP cresceu significativamente, mas
+se encontra fragmentada em propostas pontuais. Cada publicação tipicamente
+apresenta uma variação isolada, comparando-se principalmente com o QAOA
+na sua forma original, sem oferecer um panorama integrado das diversas
+abordagens disponíveis. Justifica-se, portanto, uma análise que reúna
+essas contribuições em torno de uma mesma aplicação, o TSP, avaliando os
+\textit{trade-offs} associados a cada escolha de operador de mistura e de
+estado inicial.
+
+De forma a contribuir com a área de Computação Quântica e com base no
+contexto apresentado, este trabalho é norteado pela seguinte questão de
+pesquisa: \textbf{quais técnicas permitem a resolução do TSP por meio do QAOA?}
+Para respondê-la, apresentam-se, a seguir, os objetivos deste trabalho.
+
+\section{Objetivos}
+
+\subsection{Objetivo Geral}
+Este trabalho tem como objetivo analisar o algoritmo QAOA aplicado ao TSP, de forma a obter o 
+melhor conjunto de técnicas que permita sua solução eficiente, identificando suas características, 
+as principais evoluções propostas pela literatura e o impacto dessas variações na qualidade da formulação
+quântica do TSP.
+
+\subsection{Objetivos Específicos}
+
 \begin{alineas}
-  \item identificar e analisar, por revisão bibliográfica sistemática,
-  as variações do QAOA propostas para o TSP e as limitações que cada
-  uma busca superar;
-  \item validar uma implementação de referência do QAOA para o TSP,
-  confrontando-a com a formulação teórica do algoritmo e do problema;
-  \item avaliar quantitativamente, por simulação no \textit{Qiskit}, o
-  efeito das variações e dos parâmetros do algoritmo sobre a viabilidade
-  e a qualidade das rotas obtidas.
+    \item Identificar e analisar, por meio de revisão bibliográfica
+    sistemática, as principais variações do QAOA propostas na literatura
+    para a resolução do TSP, descrevendo os fundamentos de cada
+    abordagem, suas contribuições em relação ao QAOA e as limitações
+    que cada variação busca superar;
+    \item Analisar quantitativamente as variações do QAOA identificadas,
+    por meio de simulação computacional utilizando o \textit{framework}
+    \textit{Qiskit}, de forma a comparar o desempenho das diferentes
+    técnicas na resolução do TSP.
 \end{alineas}
 
-A relevância do tema vem da interseção entre um algoritmo variacional
-com garantia de convergência assintótica \cite{farhi2014qaoa} e um
-problema com restrições rígidas, como a exigência de visitar cada cidade
-exatamente uma vez, combinação que expõe limitações ausentes em
-problemas sem restrições. O texto está organizado da seguinte forma: a
-Seção~\ref{sec:fundamentacao} reúne os conceitos de Computação Quântica,
-do QAOA e do TSP; a Seção~\ref{sec:trabalhos} analisa os trabalhos
-relacionados; a Seção~\ref{sec:metodos} descreve os materiais e métodos
-da etapa experimental; e as seções seguintes apresentam e discutem os
-resultados.
-\pendente{depois que fechar as seções 5, 6 e 7 voltar aqui e arrumar esse parágrafo com o nome certo de cada uma}
+\section{Justificativa}
 
+O QAOA é atualmente um dos algoritmos quânticos mais estudados por
+reunir três características desejáveis: (i) híbrido,
+combinando processamento quântico com otimização clássica; (ii)
+genérico, aplicável a uma família ampla de problemas de otimização
+combinatória; e (iii) teoricamente fundamentado, com garantia de que,
+à medida que o número de camadas $p$ do circuito variacional cresce, o
+valor esperado da função de custo converge para o ótimo global do
+problema \cite{farhi2014qaoa}. Por sua vez, o TSP é um dos problemas de
+otimização combinatória mais investigados desde a década de 1950,
+servindo como \textit{benchmark} clássico para a avaliação de novas
+técnicas de resolução \cite{dantzig1954solution,karp1972reducibility}.
+
+A interseção entre QAOA e TSP configura, portanto, um campo de
+investigação duplamente relevante: de um lado, permite avaliar
+a capacidade de algoritmos quânticos variacionais para
+abordar problemas \NP-difíceis de interesse prático; de outro, expõe
+limitações específicas que emergem quando um algoritmo concebido para
+problemas genéricos é aplicado a um problema com restrições estruturais
+rígidas, como a exigência de que a rota visite cada cidade exatamente
+uma vez. A sistematização dessas limitações e das respostas propostas na
+literatura preenche uma lacuna e contribui para orientar investigações
+futuras sobre algoritmos quânticos aplicados à otimização.
+
+\section{Organização}
+
+GILBERTO: REESCREVER....
 %=======================================================================
 %                     2 FUNDAMENTAÇÃO TEÓRICA
 % Origem: Cap. 2 do TCC I, condensado. Foram mantidos os conceitos e
@@ -274,56 +386,453 @@ resultados.
 \subsection{Computação Quântica}
 \label{sec:cq}
 
-O estado de um \qubit é um vetor unitário em um espaço de Hilbert
-complexo bidimensional. Na notação de Dirac, esse estado é escrito como
+As raízes da Computação Quântica remontam ao início da década de 1980.
+Em 1980, \citeonline{manin1980computable} sugeriu, de forma pioneira, a
+ideia de computadores quânticos ao argumentar que determinados problemas
+matemáticos envolvendo fenômenos quânticos poderiam demandar máquinas
+que operassem segundo princípios quânticos. No mesmo ano,
+\citeonline{benioff1980computer} formalizou o primeiro modelo quântico
+de uma máquina de Turing, demonstrando a viabilidade teórica de um
+computador regido pelas leis da Mecânica Quântica. Em 1982,
+\citeonline{feynman1982simulating} fortaleceu essa perspectiva ao
+argumentar que a simulação eficiente de sistemas quânticos em
+computadores clássicos parece exigir recursos exponenciais, sendo
+natural construir simuladores que operassem segundo as mesmas leis
+quânticas. Sua síntese, hoje célebre, resume o argumento:
+\textit{``Nature isn't classical, dammit, and if you want to make a
+simulation of nature, you'd better make it quantum mechanical''}
+\cite{feynman1982simulating}. Poucos anos depois,
+\citeonline{deutsch1985quantum}
+formalizou o conceito de máquina de Turing quântica universal,
+demonstrando que um computador quântico poderia, em princípio, realizar
+qualquer computação que uma máquina de Turing clássica realiza, porém
+com possíveis ganhos de eficiência.
+
+Nos anos 1990, uma série de resultados teóricos transformaram a
+Computação Quântica de curiosidade conceitual em campo de pesquisa de
+alta prioridade. \citeonline{bernstein1993quantum} lançaram as bases da teoria de
+complexidade quântica ao formalizar a classe BQP
+(\textit{Bounded-error Quantum Polynomial time}), que reúne os problemas
+solúveis de forma eficiente por um computador quântico. Por meio do
+problema que leva seus nomes, o problema de Bernstein-Vazirani, os
+autores demonstraram uma separação entre o desempenho quântico e o
+clássico em modelos de consulta a oráculos, evidenciando que
+computadores quânticos podem superar os clássicos nessa classe de
+tarefas. Em seguida, \citeonline{simon1994power} demonstrou
+uma separação exponencial entre a Computação Quântica e a clássica para um
+problema específico de periodicidade, resultado que inspirou
+diretamente o trabalho de Shor. \citeonline{shor1994algorithms} propôs
+um algoritmo quântico capaz de fatorar números inteiros em tempo
+polinomial, tarefa para a qual não se conhece algoritmo clássico
+eficiente e cuja dificuldade fundamenta os sistemas criptográficos
+modernos como o RSA. Em 1996, \citeonline{grover1996fast} propôs um
+algoritmo de busca em bases de dados não estruturadas com aceleração
+quadrática em relação à busca clássica exaustiva, consolidando a
+percepção de que a Computação Quântica possui vantagens intrínsecas
+para determinadas classes de problemas.
+
+No início do século XXI, a construção de processadores quânticos com
+poucos \qubits tornou-se viável experimentalmente. O número de \qubits
+disponíveis cresceu progressivamente: de unidades isoladas na década de
+2000, para dezenas no início da década de 2010 e para centenas na
+segunda metade da década de 2010. \citeonline{preskill2018quantum}
+cunhou o termo \NISQ para designar a era atual da Computação Quântica,
+caracterizada por processadores com dezenas a algumas centenas de
+\qubits que operam com taxas de erro ainda significativas e sem correção
+de erros quântica completa. Em 2019, \citeonline{arute2019quantum}
+demonstraram a execução de uma tarefa computacional em um processador de
+53~\qubits supercondutores, denominado Sycamore, em aproximadamente
+200~segundos, tarefa que, segundo os autores, demandaria cerca de
+10.000~anos no supercomputador clássico mais potente disponível à época,
+marco denominado vantagem quântica. Em 2020, \citeonline{zhong2020quantum}
+demonstraram vantagem quântica utilizando um processador fotônico
+denominado Jiuzhang, capaz de realizar amostragem de bósons gaussianos
+em escala inacessível a computadores clássicos, consolidando o fenômeno
+em múltiplas plataformas físicas. Mais recentemente, em 2026,
+\citeonline{zhong2026jiuzhang} apresentaram o Jiuzhang~4.0, processador
+fotônico capaz de manipular até 3.050~fótons e de produzir uma amostra
+em 25,6~microssegundos, tarefa cuja simulação clássica demandaria mais
+de $10^{42}$~anos, ampliando ainda mais a margem de vantagem quântica
+anteriormente estabelecida.
+
+Nesse cenário, algoritmos variacionais e híbridos, que utilizam o
+processador quântico apenas para preparar estados e executar circuitos
+de profundidade moderada, delegando a otimização dos parâmetros a um
+computador clássico, emergiram como a classe de algoritmos mais
+promissora para obter resultados úteis no \hardware disponível. O QAOA
+é um dos representantes mais proeminentes dessa classe
+\cite{farhi2014qaoa}.
+
+\subsection{Propriedades da Computação Quântica}
+\subsubsection{O \qubit e a Superposição Quântica}
+
+O \qubit é a menor unidade de informação de um computador quântico. O seu estado é descrito por um vetor unitário em um espaço de
+Hilbert complexo bidimensional, $\mathcal{H} = \mathbb{C}^2$. Na notação
+de Dirac, amplamente utilizada para representar estados quânticos, esse
+estado é escrito como
 \begin{equation}
 \ket{\psi} = \alpha\,\ket{0} + \beta\,\ket{1}, \quad
 \alpha,\beta \in \mathbb{C}, \quad |\alpha|^2 + |\beta|^2 = 1,
 \label{eq:qubit}
 \end{equation}
 \myequations{Combinação linear do estado de um \qubit}%
-em que $\ket{0}$ e $\ket{1}$ formam a base computacional e $\alpha$ e
-$\beta$ são amplitudes de probabilidade: uma medição produz $0$ com
-probabilidade $|\alpha|^2$ ou $1$ com probabilidade $|\beta|^2$
-\cite{nielsen2010quantum}. Antes da medição, o \qubit permanece em
-superposição, e essa indeterminação é intrínseca à Mecânica Quântica.
-Um registro de $n$ \qubits pode estar em uma superposição sobre as $2^n$
-\textit{strings} binárias,
+em que $\ket{0}$ e $\ket{1}$ são os vetores da base computacional,
+análogos aos valores $0$ e $1$ do bit clássico, e $\alpha$ e $\beta$
+são coeficientes complexos denominados amplitudes de probabilidade
+\cite{nielsen2010quantum}. A restrição $|\alpha|^2 + |\beta|^2 = 1$
+garante que as probabilidades de medição somem~$1$.
+
+Ao se realizar uma medição na base computacional, o resultado obtido é o
+valor clássico $0$, com probabilidade $|\alpha|^2$, deixando o sistema no
+estado $\ket{0}$; ou o valor $1$, com probabilidade $|\beta|^2$,
+deixando-o no estado $\ket{1}$. Antes da medição, o \qubit não assume
+nenhum desses valores: permanece em superposição, isto é, em uma
+combinação de $\ket{0}$ e $\ket{1}$ que retém, ao mesmo tempo,
+informação sobre as duas possibilidades. A superposição é a primeira das
+propriedades fundamentais da Computação Quântica. Tal comportamento difere
+radicalmente da incerteza clássica: não se trata de mera ignorância
+acerca de um valor que já estaria definido, mas de uma indeterminação
+intrínseca à Mecânica Quântica, na qual o \qubit não assume um valor
+concreto antes do instante da medição \cite{nielsen2010quantum}.
+
+Quando a superposição é estendida para sistemas de $n$ \qubits, o
+efeito é exponencial. O estado de um registro de $n$ \qubits está em um
+espaço de Hilbert de dimensão $2^n$, e uma superposição geral pode ser
+escrita como
 \begin{equation}
 \ket{\psi} = \sum_{z \in \{0,1\}^n} \alpha_z \, \ket{z}, \quad
-\sum_{z} |\alpha_z|^2 = 1,
+\sum_{z} |\alpha_z|^2 = 1.
 \label{eq:superposicao-n}
 \end{equation}
 \myequations{Superposição de um registro de $n$ \qubits}%
-e essa escala exponencial é tanto a origem do potencial da área quanto o
-motivo pelo qual a simulação clássica de circuitos se torna inviável à
-medida que o número de \qubits cresce. Dois ou mais \qubits estão
-emaranhados quando o estado conjunto não pode ser escrito como produto
-dos estados individuais, como no estado de Bell
-$(\ket{00}+\ket{11})/\sqrt{2}$, em que o resultado da medição de um
-\qubit determina o do outro \cite{nielsen2010quantum,aspect1982experimental}.
-Já a interferência faz com que amplitudes de caminhos que levam ao mesmo
-estado se somem ou se cancelem; no QAOA, esse efeito concentra a
-probabilidade nas soluções de menor custo \cite{farhi2014qaoa}.
+Isso significa que um registro de, por exemplo, 300~\qubits pode
+existir em uma superposição de $2^{300}$ estados, número que
+excede a quantidade estimada de átomos no universo observável. É essa
+escala exponencial que confere à Computação Quântica seu potencial
+computacional.
 
-No modelo de circuitos, a computação é feita por portas quânticas,
-operadores unitários ($U^\dagger U = I$) que preservam a norma do estado
-\cite{nielsen2010quantum}. Das matrizes de Pauli $\sigma^x$, $\sigma^y$
-e $\sigma^z$ derivam as rotações $R_x(\theta)$, $R_y(\theta)$ e
-$R_z(\theta)$ em torno dos eixos da esfera de Bloch. A porta de Hadamard
-leva $\ket{0}$ a $\ket{+} = (\ket{0}+\ket{1})/\sqrt{2}$ e, aplicada a
-todo o registro, produz a superposição uniforme sobre as $2^n$
-\textit{strings}. A porta CNOT inverte um \qubit-alvo quando o controle
-está em $\ket{1}$ e, junto com as rotações de um \qubit, forma um
-conjunto universal; por isso, um operador como
-$e^{-i\theta\,\sigma^z_i\sigma^z_j}$ pode ser implementado pela sequência
-CNOT, $R_z(2\theta)$, CNOT \cite{nielsen2010quantum}. O circuito é
-executado muitas vezes (\textit{shots}) para estimar a distribuição de
-saída, e sua profundidade é crítica na era \NISQ, pois circuitos mais
-profundos acumulam mais erros de decoerência \cite{preskill2018quantum}.
+Uma forma particularmente útil de visualizar o estado de um único
+\qubit é a Esfera de Bloch, representada na
+Figura~\ref{fig:bloch-sphere}.
 
-\subsection{Algoritmo QAOA}
+\begin{figure}[htb!]
+    \caption{Esfera de Bloch de um \qubit}
+    \label{fig:bloch-sphere}
+    \centering
+    \sbox{\figbox}{%
+    \begin{tikzpicture}[scale=1.5,>=Latex]
+        % superfície da esfera
+        \draw[fill=blue!5] (0,0) circle (1);
+        % equador (parte de trás tracejada, frente sólida)
+        \draw[dashed,gray!70] (-1,0) arc (180:360:1 and 0.33);
+        \draw[gray!70]        ( 1,0) arc (0:180:1 and 0.33);
+        % eixos
+        \draw[->] (0,0) -- (1.32,0)   node[below right] {$x$};
+        \draw[->] (0,0) -- (0.60,0.40) node[right] {$y$};
+        \draw[->] (0,0) -- (0,1.45)   node[above] {$z$};
+        \draw[->] (0,0) -- (0,-1.45);
+        % vetor de estado
+        \coordinate (psi) at (0.52,0.80);
+        \draw[->,very thick,blue!55!black] (0,0) -- (psi)
+              node[above right] {$\ket{\psi}$};
+        % ângulo theta (a partir do eixo z)
+        \draw[->] (0,0.46) arc (90:57:0.46);
+        \node at (0.13,0.60) {\small $\theta$};
+        % projeção no plano e ângulo phi
+        \draw[dashed,gray] (psi) -- (0.52,-0.17);
+        \draw[dashed,gray] (0,0) -- (0.52,-0.17);
+        \draw[->] (0.38,0) arc (0:-19:0.38);
+        \node at (0.50,-0.10) {\small $\varphi$};
+        % rótulos na ponta das setas do eixo z
+        \node[anchor=west] at (0.07,1.32) {$\ket{0}$};
+        \node[anchor=west] at (0.07,-1.32) {$\ket{1}$};
+    \end{tikzpicture}}%
+    \medskip
+    \begin{minipage}{\wd\figbox}
+        \usebox{\figbox}\par\medskip
+        \fonte{Elaborado pelo autor.}
+    \end{minipage}
+\end{figure}
+\FloatBarrier
+
+Nessa representação geométrica, o polo norte corresponde ao estado
+$\ket{0}$, o polo sul ao estado $\ket{1}$ e qualquer ponto sobre a
+superfície da esfera representa um estado de superposição válido,
+determinado pelos ângulos $\theta$ e $\varphi$. As operações de porta
+quântica correspondem a rotações dessa esfera, oferecendo uma intuição
+geométrica valiosa para a compreensão dos algoritmos quânticos
+\cite{nielsen2010quantum}.
+
+\subsection{Emaranhamento Quântico}
+
+O emaranhamento é a segunda propriedade fundamental da Computação
+Quântica. Um sistema de dois ou mais \qubits encontra-se emaranhado
+quando seu estado conjunto não pode ser escrito como o produto tensorial
+dos estados individuais de cada subsistema \cite{nielsen2010quantum}.
+Em outras palavras, os \qubits tornam-se correlacionados de tal forma
+que o estado de um não pode ser descrito de maneira independente do
+estado do outro.
+
+Os exemplos mais conhecidos de estados emaranhados são os Estados de
+Bell. Existem quatro deles, que formam uma base ortonormal do espaço de
+dois \qubits e correspondem a estados maximamente emaranhados, ou seja,
+aqueles que exibem o maior grau de correlação possível entre dois
+\qubits \cite{nielsen2010quantum}. Uma base é dita ortonormal quando seus
+vetores são mutuamente ortogonais (isto é, perpendiculares no espaço de
+estados) e cada um possui norma unitária, condição já apresentada para o
+estado de um \qubit na Equação~\ref{eq:qubit}. O Quadro~\ref{quad:bell} reúne os
+quatro estados, indicando, para cada um, o estado de entrada na base
+computacional e a expressão resultante após a sua preparação. Tomando
+como exemplo o estado $\ket{\Phi^+}$,
+\begin{equation}
+\ket{\Phi^+} = \frac{1}{\sqrt{2}}\!\left(\ket{00} + \ket{11}\right),
+\label{eq:bell}
+\end{equation}
+\myequations{Estado de Bell $\ket{\Phi^+}$}%
+se uma medição do primeiro \qubit resultar em $0$, o segundo \qubit
+será necessariamente medido em $0$; se resultar em $1$, o segundo
+também resultará em $1$. Essa correlação perfeita ocorre
+independentemente da distância física entre os dois \qubits e não pode
+ser explicada por nenhuma variável oculta clássica, conforme previsto
+pelo teorema de Bell e confirmado experimentalmente por
+\citeonline{aspect1982experimental}.
+
+\begin{quadro}[htb!]
+\caption{Os quatro estados de Bell e suas preparações a partir da base computacional}
+\label{quad:bell}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.7}%
+\begin{tabular}{|C{2.4cm}|C{3.0cm}|C{6.0cm}|}
+\hline
+\textbf{Estado} & \textbf{Entrada} & \textbf{Expressão resultante} \\ \hline
+$\ket{\Phi^+}$ & $\ket{00}$ & $\dfrac{1}{\sqrt{2}}\left(\ket{00} + \ket{11}\right)$ \\ \hline
+$\ket{\Phi^-}$ & $\ket{10}$ & $\dfrac{1}{\sqrt{2}}\left(\ket{00} - \ket{11}\right)$ \\ \hline
+$\ket{\Psi^+}$ & $\ket{01}$ & $\dfrac{1}{\sqrt{2}}\left(\ket{01} + \ket{10}\right)$ \\ \hline
+$\ket{\Psi^-}$ & $\ket{11}$ & $\dfrac{1}{\sqrt{2}}\left(\ket{01} - \ket{10}\right)$ \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
+
+O emaranhamento distingue-se da superposição: embora um
+registro de \qubits possa estar em superposição sem estar emaranhado
+(o que ocorre quando o estado conjunto pode ser escrito como produto
+tensorial de estados individuais), o emaranhamento exige correlações
+que tornam o estado não separável \cite{nielsen2010quantum}. Trata-se de
+um recurso computacional distinto, responsável, em conjunto com a
+superposição e a interferência, por boa parte da vantagem dos algoritmos
+quânticos sobre seus correspondentes clássicos. Em algoritmos como o
+QAOA, o emaranhamento é criado pela ação de portas quânticas de dois
+\qubits ao longo das camadas do circuito, permitindo que a informação
+sobre a função de custo se distribua de forma não local pelo registro
+quântico.
+
+\subsection{Interferência Quântica}
+
+A terceira propriedade fundamental é a interferência quântica.
+Assim como ondas clássicas podem se somar construtivamente (amplificando
+o sinal) ou destrutivamente (cancelando-se mutuamente), as amplitudes
+de probabilidade de estados quânticos também podem interferir entre si.
+Se dois caminhos computacionais levam ao mesmo estado final com
+amplitudes de sinais opostos, eles se cancelam (interferência
+destrutiva); se as amplitudes têm o mesmo sinal, elas se somam
+(interferência construtiva) \cite{nielsen2010quantum}.
+
+A interferência é o mecanismo central pelo qual algoritmos quânticos
+funcionam. No caso do QAOA, por exemplo, a alternância entre o operador
+de custo (que aplica fases aos estados de acordo com seu valor objetivo)
+e o operador de mistura (que redistribui amplitudes entre os estados)
+promove interferência construtiva entre as soluções de alta qualidade e
+interferência destrutiva entre as soluções de baixa qualidade. O
+efeito resultante é o aumento progressivo da probabilidade de medir
+uma solução de bom custo ao final do circuito
+\cite{farhi2014qaoa}.
+
+\subsection{Portas e Circuitos Quânticos}
+
+No modelo de circuitos quânticos, a computação é realizada por meio de
+portas quânticas, que são operadores unitários ($U^\dagger U = I$)
+aplicados sobre um ou mais \qubits \cite{nielsen2010quantum}. A
+exigência de unitariedade garante que a norma do vetor de estado (a condição $|\alpha|^2 + |\beta|^2 = 1$
+introduzida na Equação~\ref{eq:qubit}) seja preservada após cada
+operação,
+assegurando a consistência das probabilidades. O
+Quadro~\ref{quad:portas} reúne as principais portas utilizadas neste
+trabalho, com a respectiva descrição, representação matricial e símbolo
+no circuito.
+
+% Símbolos de circuito das portas, pré-renderizados para uso no quadro
+\sbox{\gateI}{\footnotesize\begin{quantikz} \qw & \gate{I} & \qw \end{quantikz}}
+\sbox{\gateX}{\footnotesize\begin{quantikz} \qw & \gate{X} & \qw \end{quantikz}}
+\sbox{\gateY}{\footnotesize\begin{quantikz} \qw & \gate{Y} & \qw \end{quantikz}}
+\sbox{\gateZ}{\footnotesize\begin{quantikz} \qw & \gate{Z} & \qw \end{quantikz}}
+\sbox{\gateH}{\footnotesize\begin{quantikz} \qw & \gate{H} & \qw \end{quantikz}}
+\sbox{\gateS}{\footnotesize\begin{quantikz} \qw & \gate{S} & \qw \end{quantikz}}
+\sbox{\gateT}{\footnotesize\begin{quantikz} \qw & \gate{T} & \qw \end{quantikz}}
+\sbox{\gateCN}{\footnotesize\begin{quantikz} \qw & \ctrl{1} & \qw \\ \qw & \targ{} & \qw \end{quantikz}}
+\sbox{\gateTof}{\footnotesize\begin{quantikz} \qw & \ctrl{1} & \qw \\ \qw & \ctrl{1} & \qw \\ \qw & \targ{} & \qw \end{quantikz}}
+
+GILBERTO: COLOCAR O QUADRO NO APÊNDICE
+
+\begin{quadro}[htb!]
+\caption{Principais portas quânticas}
+\label{quad:portas}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.7}%
+\begin{tabular}{|L{2.1cm}|L{5.6cm}|C{4.0cm}|C{1.9cm}|}
+\hline
+\textbf{Porta} & \textbf{Descrição} & \textbf{Matriz} & \textbf{Símbolo} \\ \hline
+Identidade ($I$)
+  & Mantém o estado do \qubit inalterado.
+  & $\left[\begin{smallmatrix} 1 & 0 \\ 0 & 1 \end{smallmatrix}\right]$
+  & \usebox{\gateI} \\ \hline
+Pauli-X \newline ($X$ ou $\sigma^x$)
+  & Inverte o estado do \qubit (NOT quântica); rotação de $\pi$ no eixo $x$.
+  & $\left[\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right]$
+  & \usebox{\gateX} \\ \hline
+Pauli-Y \newline ($Y$ ou $\sigma^y$)
+  & Mapeia $\ket{0}\!\to\! i\ket{1}$ e $\ket{1}\!\to\! -i\ket{0}$; rotação de $\pi$ no eixo $y$.
+  & $\left[\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\right]$
+  & \usebox{\gateY} \\ \hline
+Pauli-Z \newline ($Z$ ou $\sigma^z$)
+  & Aplica fase de $-1$ ao estado $\ket{1}$ (\textit{phase-flip}); rotação de $\pi$ no eixo $z$.
+  & $\left[\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right]$
+  & \usebox{\gateZ} \\ \hline
+Hadamard ($H$)
+  & Cria uma superposição uniforme a partir da base computacional.
+  & $\frac{1}{\sqrt{2}}\!\left[\begin{smallmatrix} 1 & 1 \\ 1 & -1 \end{smallmatrix}\right]$
+  & \usebox{\gateH} \\ \hline
+Fase ($S$)
+  & Aplica uma rotação de $\pi/2$ no eixo $z$.
+  & $\left[\begin{smallmatrix} 1 & 0 \\ 0 & i \end{smallmatrix}\right]$
+  & \usebox{\gateS} \\ \hline
+$\pi/8$ ($T$)
+  & Aplica uma rotação de $\pi/4$ no eixo $z$.
+  & $\left[\begin{smallmatrix} 1 & 0 \\ 0 & e^{i\pi/4} \end{smallmatrix}\right]$
+  & \usebox{\gateT} \\ \hline
+Controlled-NOT (CNOT)
+  & Porta de dois \qubits; aplica $X$ ao \qubit-alvo se o \qubit-controle estiver em $\ket{1}$.
+  & $\left[\begin{smallmatrix} 1&0&0&0 \\ 0&1&0&0 \\ 0&0&0&1 \\ 0&0&1&0 \end{smallmatrix}\right]$
+  & \usebox{\gateCN} \\ \hline
+Toffoli
+  & Porta de três \qubits; aplica $X$ ao \qubit-alvo se ambos os \qubits de controle estiverem em $\ket{1}$.
+  & $\left[\begin{smallmatrix} 1&0&0&0&0&0&0&0 \\ 0&1&0&0&0&0&0&0 \\ 0&0&1&0&0&0&0&0 \\ 0&0&0&1&0&0&0&0 \\ 0&0&0&0&1&0&0&0 \\ 0&0&0&0&0&1&0&0 \\ 0&0&0&0&0&0&0&1 \\ 0&0&0&0&0&0&1&0 \end{smallmatrix}\right]$
+  & \usebox{\gateTof} \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor, com base em \citeonline{nielsen2010quantum}.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
+
+A partir do Quadro~\ref{quad:portas}, descrevem-se as portas na ordem em
+que aparecem, com destaque para aquelas de maior relevância no QAOA. A
+porta identidade ($I$) mantém o estado do \qubit inalterado,
+correspondendo à operação trivial sobre um \qubit.
+
+GILBERTO: RESUMIR...
+
+As portas de Pauli ($X$, $Y$ e $Z$), associadas respectivamente às
+matrizes $\sigma^x$, $\sigma^y$ e $\sigma^z$, formam uma base do espaço
+de operadores hermitianos $2 \times 2$ e são fundamentais para a
+construção de Hamiltonianos quânticos. Um operador $A$ é hermitiano
+quando coincide com o seu conjugado transposto ($A = A^\dagger$),
+propriedade que garante autovalores reais e, por isso, torna esses
+operadores adequados para representar grandezas físicas observáveis,
+como a energia de um sistema \cite{nielsen2010quantum}. A porta $X$ atua
+como a NOT quântica, invertendo $\ket{0}$ e $\ket{1}$; a porta $Z$
+aplica uma fase relativa de $-1$ ao estado $\ket{1}$; e a porta $Y$,
+definida por $\sigma^y = i\,\sigma^x\sigma^z$, combina ambos os efeitos.
+A partir das matrizes de Pauli definem-se as portas de rotação
+$R_x(\theta)$, $R_y(\theta)$ e $R_z(\theta)$, que rotacionam o estado do
+\qubit em torno dos eixos $x$, $y$ e $z$ da Esfera de Bloch. No QAOA, o
+operador $e^{-i\beta\sigma^x_j}$ corresponde exatamente a uma rotação
+$R_x(2\beta)$ do \qubit $j$, ou seja, uma rotação de ângulo $2\beta$ em
+torno do eixo $x$ \cite{nielsen2010quantum}.
+
+A porta de Hadamard ($H$) é uma das mais importantes da Computação
+Quântica, pois cria superposições a partir da base computacional:
+\begin{equation}
+H\ket{0} = \frac{\ket{0} + \ket{1}}{\sqrt{2}} = \ket{+},
+\label{eq:hadamard0}
+\end{equation}
+\myequations{Ação da porta de Hadamard sobre $\ket{0}$}
+\begin{equation}
+H\ket{1} = \frac{\ket{0} - \ket{1}}{\sqrt{2}} = \ket{-}.
+\label{eq:hadamard1}
+\end{equation}
+\myequations{Ação da porta de Hadamard sobre $\ket{1}$}%
+Quando aplicada a todos os $n$ \qubits de um registro inicializado em
+$\ket{0}^{\otimes n}$, a porta de Hadamard cria a superposição uniforme
+sobre todas as $2^n$ \textit{strings} binárias, estado utilizado como
+ponto de partida do QAOA \cite{farhi2014qaoa}.
+
+As portas de fase $S$ e $T$ aplicam rotações de $\pi/2$ e $\pi/4$ em
+torno do eixo $z$, respectivamente, e são importantes para a
+construção de conjuntos universais de portas tolerantes a falhas
+\cite{nielsen2010quantum}.
+
+A porta CNOT (\textit{Controlled-NOT}) é uma porta de dois \qubits que
+inverte o \qubit-alvo condicionalmente ao estado do \qubit-controle. Ela
+é capaz de criar emaranhamento entre \qubits e, em conjunto com as
+portas de rotação de um \qubit, forma um conjunto universal de portas
+quânticas, de modo que qualquer operação unitária sobre $n$ \qubits pode
+ser decomposta como uma sequência finita dessas portas
+\cite{nielsen2010quantum}. A porta Toffoli generaliza a CNOT para três
+\qubits, invertendo o alvo somente quando ambos os controles estão em
+$\ket{1}$.
+
+Um circuito quântico é uma sequência ordenada de portas aplicadas sobre
+um registro de \qubits, normalmente seguida de uma medição final na base
+computacional. O resultado de cada medição é probabilístico, e a
+estatística sobre múltiplas execuções (\textit{shots}) é o que permite
+extrair informação útil do circuito. A profundidade do circuito
+refere-se ao número de camadas de portas executadas sequencialmente e é
+uma métrica importante na era \NISQ, pois circuitos mais profundos são
+mais suscetíveis a erros de decoerência e ruído
+\cite{preskill2018quantum}. Um exemplo elementar desse modelo é
+apresentado na Figura~\ref{fig:circuito-exemplo}.
+
+\begin{figure}[htb!]
+    \caption{Circuito de criação de um estado de Bell}
+    \label{fig:circuito-exemplo}
+    \centering
+    \sbox{\figbox}{%
+    \begin{quantikz}
+    \lstick{$\ket{0}$} & \gate{H} & \ctrl{1} & \rstick[2]{$\ket{\Phi^+}=\dfrac{\ket{00}+\ket{11}}{\sqrt{2}}$}\qw \\
+    \lstick{$\ket{0}$} & \qw & \targ{} & \qw
+    \end{quantikz}}%
+    \medskip
+    \begin{minipage}{\wd\figbox}
+        \usebox{\figbox}\par\medskip
+        \fonte{Elaborado pelo autor.}
+    \end{minipage}
+\end{figure}
+\FloatBarrier
+
+O circuito ilustra a preparação de um estado de Bell a partir da entrada
+$\ket{00}$. Primeiro, a porta de Hadamard coloca o \qubit superior em
+superposição uniforme; em seguida, a porta CNOT, controlada por esse
+\qubit, inverte o \qubit-alvo somente quando o controle está em
+$\ket{1}$, estabelecendo uma correlação entre os dois. O resultado é o
+estado emaranhado $\ket{\Phi^+}$, no qual os \qubits não podem mais ser
+descritos de forma independente. Esse exemplo condensa, em apenas duas
+portas, os dois recursos centrais explorados pelo QAOA, a superposição
+e o emaranhamento, e serve de base para a compreensão dos circuitos
+parametrizados apresentados nas próximas seções.
+
+\subsection{Algoritmo Variacional QAOA}
 \label{sec:qaoa}
+
+GILBERTO: REVISAR TODA SUBSEÇÃO! COLOCAR SOMENTE O QUE INTERESSA. UM DIAGRAMA BÁSICO (NÃO CONSIGO LER!) QUE ILUSTRA O QAOA.
 
 O QAOA deriva do \textit{Quantum Adiabatic Algorithm} (QAA), no qual o
 problema é codificado em um Hamiltoniano, operador que descreve a
@@ -436,6 +945,9 @@ inverter bits individualmente, gera estados que não são rotas.
 \subsection{Problema do Caixeiro Viajante}
 \label{sec:tsp}
 
+GILBERTO: REVISAR... ESTÁ INDO DIRETO DEMAIS! PARÁGRAFO NÃO COMEÇA DESSA FORMA
+COLOQUE UMA IMAGEM PARA VISUALIZAR MELHOR E EXPLIQUE EM CIMA DA IMAGEM
+
 Dado um conjunto de $n$ cidades e as distâncias entre cada par, o TSP
 busca a rota mais curta que visita cada cidade exatamente uma vez e
 retorna à origem, isto é, o ciclo Hamiltoniano de peso mínimo em um
@@ -538,6 +1050,8 @@ ScienceDirect  & 39  & 61  \\ \hline
 \end{table}
 \FloatBarrier
 
+GILBERTO: RESUMIR!
+
 Sobre esse conjunto inicial, aplicaram-se critérios de inclusão e
 exclusão para a triagem. Foram incluídos os trabalhos que abordassem
 explicitamente o QAOA ou uma de suas variações aplicada ao TSP ou a
@@ -572,6 +1086,8 @@ codificação do problema.
 
 \subsection{Análise dos Trabalhos Selecionados}
 \label{sec:analise-trabalhos}
+
+GILBERTO: RESUMIR TODOS OS TRABALHOS
 
 \subsubsection{GM-QAOA --- Grover Mixers}
 \label{sec:gm-qaoa}
@@ -812,6 +1328,8 @@ Gong \textit{et al.}
 \end{quadro}
 \FloatBarrier
 
+GILBERTO: RESUMIR
+
 A análise revela que cada variação aborda uma limitação diferente do
 QAOA. O GM-QAOA e o XY-QAOA concentram-se no problema da viabilidade
 das soluções, substituindo o \mixer padrão por operadores que preservam
@@ -847,17 +1365,18 @@ mais adequado à resolução do TSP por meio do QAOA.
 \section{Materiais e Métodos}
 \label{sec:metodos}
 
-A pesquisa é de natureza aplicada, pois se volta a um problema concreto,
+GILBERTO: revisitar e reajustar. Parece-me um texto com uso de LLM "pretensões de produzir generalizações de validade universal".
+
+Esse trabalho tem como pesquisa de natureza aplicada, pois se volta a um problema concreto,
 a resolução do TSP por meio do QAOA, sem pretensão de produzir
 generalizações de validade universal \cite{gil2008metodos,prodanov2013metodologia}.
 A abordagem é mista \cite{creswell2021pesquisa}: a dimensão qualitativa
 corresponde à revisão bibliográfica descrita na
-Seção~\ref{sec:processo-pesquisa}, que fundamentou a análise das
+Subseção~\ref{sec:processo-pesquisa}, que fundamentou a análise das
 variações, e a dimensão quantitativa corresponde aos experimentos em
 simulação, nos quais variáveis como o número de cidades, a variação do
 algoritmo e seus parâmetros são manipuladas de forma controlada
-\cite{gil2008metodos}. O Quadro~\ref{quad:metodologia} resume esse
-enquadramento.
+\cite{gil2008metodos}. O Quadro~\ref{quad:metodologia} resume a metodologia de pesquisa.
 
 \begin{quadro}[htb!]
 \caption{Síntese do enquadramento metodológico da pesquisa}
@@ -882,11 +1401,17 @@ Técnica de coleta de dados & Levantamento bibliográfico sistemático e extraç
 \end{quadro}
 \FloatBarrier
 
+GILBERTO: EXPLICAR O QUADRO! Observe como está ruim a descrição abaixo.
+
 O caráter exploratório decorre da ausência de uma sistematização
 consolidada sobre o QAOA aplicado ao TSP, lacuna tratada pela revisão
 bibliográfica. O caráter experimental aparece na etapa prática, descrita
 a seguir, em que cada alteração do algoritmo é medida contra uma mesma
 implementação de referência e contra a solução exata do problema.
+
+GILBERTO: TODA PARTE A SEGUIR NÃO DEVES FAZER MAIS NADA. SOMENTE APÓS OS experimentos
+TEREMOS AS MÉTRICAS (NÃO SABEMOS QUAIS SÃO ÚTEIS OU COLETÁVEIS). A PARTIR DAÍ, 
+CONSEGUIMOS MONTAR O QUE CHAMAMOS DE "Processo de Experimentação"
 
 \subsection{Ambiente de Simulação}
 \label{sec:ambiente}
