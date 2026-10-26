@@ -9,3 +9,6 @@ __pycache__/
 # Sistema
 Thumbs.db
 .DS_Store
+
+# anotações de planejamento dos testes: ficam só no computador
+codigo/experimentos/*.md

@@ -57,8 +57,9 @@
 % \citeonline não existe em versões antigas do biblatex-abnt (TL2022/Debian)
 \providecommand{\citeonline}[1]{\textcite{#1}}
 % Título "REFERÊNCIAS" centralizado e em negrito, como no modelo da UNISINOS
+% (lá as referências seguem logo após o texto, sem começar página nova)
 \defbibheading{unisinos}[\refname]{%
-  \clearpage
+  \vspace{2ex}
   \begin{center}\textbf{\MakeUppercase{#1}}\end{center}
   \vspace{1ex}}
 
@@ -367,7 +368,7 @@ supercomputador clássico mais potente da época, marco denominado vantagem
 quântica. O fenômeno também foi demonstrado em processadores fotônicos, como o
 Jiuzhang, em 2020 \cite{zhong2020quantum}, e o Jiuzhang~4.0, que produz uma
 amostra em 25,6~microssegundos cuja simulação clássica demandaria mais de
-$10^{42}$~anos \cite{zhong2026jiuzhang}. Com essas limitações, algoritmos variacionais e híbridos, que usam o processador quântico apenas para
+$10^{42}$~anos \cite{liu2025jiuzhang}. Com essas limitações, algoritmos variacionais e híbridos, que usam o processador quântico apenas para
 preparar estados e executar circuitos de profundidade moderada e delegam a
 otimização dos parâmetros a um computador clássico, tornaram-se a principal
 alternativa para obter resultados úteis no \hardware disponível
@@ -1166,21 +1167,21 @@ modelos do Quadro~\ref{quad:modelos}.
 \centering
 \scriptsize
 \sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.2}%
-\begin{tabular}{|L{2.3cm}|L{2.0cm}|L{1.8cm}|L{1.8cm}|L{2.6cm}|L{2.6cm}|}
+\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{|l|l|l|l|l|l|}
 \hline
 \textbf{Modelo} & \textbf{Codificação} & \textbf{Estado inicial}
-& \textbf{\textit{Mixer}} & \textbf{Hamiltoniano} & \textbf{Trabalho de origem} \\ \hline
+& \textbf{\textit{Mixer}} & \textbf{Hamiltoniano} & \textbf{Origem} \\ \hline
 Farhi, $n^2$ & posições, $n^2$ & Hadamard & X & Lucas & \citeonline{farhi2014qaoa} \\ \hline
 XY-QAOA, $n^2$ & posições, $n^2$ & Dicke & XY completo & Lucas & \citeonline{wang2020xy} \\ \hline
 Farhi, cidade fixa & posições, $(n-1)^2$ & Hadamard & X & Lucas & \citeonline{lucas2014ising} \\ \hline
 XY-QAOA, cidade fixa & posições, $(n-1)^2$ & Dicke & XY completo & Lucas & \citeonline{wang2020xy} \\ \hline
-Arestas com X & arestas, $n(n-1)/2$ & Hadamard & X & custo, grau e subciclo & \citeonline{ruan2020qaoa} \\ \hline
-Gong & arestas, $n(n-1)/2$ & Hadamard & X & custo e número de arestas & \citeonline{gong2022hamilton} \\ \hline
-\textit{Mixer} de Ruan & arestas, $n(n-1)/2$ & rotas válidas & passeio entre rotas & custo & \citeonline{ruan2020qaoa} \\ \hline
-GM-QAOA, arestas & arestas, $n(n-1)/2$ & rotas válidas & Grover & custo & \citeonline{bartschi2020grover} \\ \hline
+Arestas com X & arestas & Hadamard & X & custo, grau, subciclo & \citeonline{ruan2020qaoa} \\ \hline
+Gong & arestas & Hadamard & X & custo, nº de arestas & \citeonline{gong2022hamilton} \\ \hline
+\textit{Mixer} de Ruan & arestas & rotas válidas & passeio & custo & \citeonline{ruan2020qaoa} \\ \hline
+GM-QAOA, arestas & arestas & rotas válidas & Grover & custo & \citeonline{bartschi2020grover} \\ \hline
 GM-QAOA, cidade fixa & posições, $(n-1)^2$ & rotas válidas & Grover & custo & \citeonline{bartschi2020grover} \\ \hline
-WS-QAOA & arestas, $n(n-1)/2$ & relaxação & adaptado & custo, grau e subciclo & \citeonline{egger2021warmstart} \\ \hline
+WS-QAOA & arestas & relaxação & adaptado & custo, grau, subciclo & \citeonline{egger2021warmstart} \\ \hline
 \end{tabular}}%
 \begin{minipage}{\wd\figbox}
 \usebox{\figbox}\par\smallskip
@@ -1620,9 +1621,8 @@ não têm contagem de CNOTs, mas, em
 \hardware, a preparação do estado de Grover exige $\mathcal{O}(n^3)$
 portas \cite{bartschi2020grover} e o \mixer de Ruan
 $\mathcal{O}(n^4)$ por camada \cite{ruan2020qaoa}, o que os tornaria os
-mais caros da tabela. O tempo, por sua vez, reflete a simulação: os
-modelos por arestas com portas comuns, com 10 \qubits, levaram de 5~s a
-14~s, contra 166~s a 193~s dos de cidade fixa, com 16.
+mais caros da tabela. O tempo reflete apenas o custo da
+simulação, que cresce com o número de \qubits.
 
 \section{Discussão}
 \label{sec:discussao}
@@ -1649,9 +1649,7 @@ mesmo custo recebem sempre a mesma probabilidade
 \cite{bartschi2020grover}. O passeio de Ruan liga apenas rotas vizinhas,
 o que dá ao otimizador mais graus de liberdade para moldar a amplitude.
 Essa é uma explicação possível, e confirmá-la exigiria instâncias
-maiores. O custo dessas duas abordagens em \hardware, porém, é o mais
-alto entre as variações, e os experimentos, por usarem matrizes cheias,
-não o medem.
+maiores.
 
 A penalidade $A$ se comportou como prevê \citeonline{lucas2014ising}.
 Abaixo de $\max(W_{uv})$, o mínimo deixa de ser uma rota, e acima dele o
@@ -1677,14 +1675,10 @@ inspiradas em \citeonline{zhou2020qaoa} não mudaram esse quadro de
 forma consistente.
 
 Resta a questão da escala. Fixar a cidade de partida e codificar
-arestas em vez de posições reduziram o número de \qubits e tornaram
-possível simular cinco e seis cidades. Mesmo assim, com 16 \qubits uma
-execução levou de dois a quatro minutos, e com os 25 do $n^2$ de cinco
-cidades a simulação exata deixaria de ser viável no ambiente usado. Todos os
-resultados foram obtidos sem ruído, e circuitos com mais de mil CNOTs,
-como os do XY-QAOA com 16 \qubits, ficam muito além do que os
-processadores \NISQ executam com fidelidade razoável
-\cite{preskill2018quantum}.
+arestas reduziram o número de \qubits e tornaram possível simular cinco
+e seis cidades, mas os circuitos do XY-QAOA com 16 \qubits já passam de
+mil CNOTs, muito além do que os processadores \NISQ executam com
+fidelidade razoável \cite{preskill2018quantum}.
 
 \section{Considerações Finais}
 \label{sec:conclusao}
@@ -1707,9 +1701,8 @@ codificação por arestas.
 Os resultados têm limitações claras. As instâncias são pequenas, a
 simulação é exata e sem ruído, os \mixers de Grover e de Ruan foram
 aplicados como matrizes, sem que o custo real dos seus circuitos fosse
-medido, e as configurações mais caras usaram só três sementes. Além
-disso, o orçamento de 300 avaliações é baixo para circuitos com muitas
-camadas.
+medido, as configurações mais caras usaram só três sementes e o
+orçamento de 300 avaliações é baixo para circuitos com muitas camadas.
 
 Como trabalhos futuros, propõe-se decompor os \mixers de Grover e de
 Ruan em portas, para medir profundidade e CNOTs, e implementar o

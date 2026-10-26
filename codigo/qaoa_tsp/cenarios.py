@@ -5,8 +5,8 @@
 # mesmo cenário pedido por duas baterias roda uma vez só e os resultados podem ser
 # retomados se a execução parar no meio.
 #
-# As baterias seguem o plano (experimentos/PLANO_EXPERIMENTOS.md) e estão divididas
-# em fases, porque a fase 3 depende do resultado da fase 2:
+# As baterias estão divididas em fases (a fase 3 usa a cidade 0 fixa, que a fase 2
+# compara com o n²):
 #   fase 1  referência (Farhi e XY-QAOA, n² qubits): um fator por vez no W3, camadas no W4
 #   fase 2  cidade 0 fixa contra n², no W3 e no W4
 #   fase 3  os mesmos fatores da fase 1, no W4, com a cidade 0 fixa
