@@ -1,0 +1,6 @@
+| modelo   | instancia   | initialize   | mixer   |   taxa_validas_media |   prob_otima_media |   taxa_aproximacao_media_media |   nfev_media |   tempo_otimizacao_s_media |   n_sementes |
+|:---------|:------------|:-------------|:--------|---------------------:|-------------------:|-------------------------------:|-------------:|---------------------------:|-------------:|
+| farhi_n2 | W3          | dicke        | X       |                0.144 |              0.144 |                          1.000 |      227.600 |                      5.758 |            5 |
+| farhi_n2 | W3          | hadamard     | X       |                0.016 |              0.016 |                          1.000 |      300.000 |                      7.310 |            5 |
+| farhi_n2 | W3          | hadamard     | XY      |                0.010 |              0.010 |                          1.000 |      300.000 |                      7.945 |            5 |
+| xy_n2    | W3          | dicke        | XY      |                0.547 |              0.547 |                          1.000 |      296.800 |                      7.929 |            5 |

@@ -1,0 +1,27 @@
+\begin{quadro}[htb!]
+\caption{Resultados da bateria E5 ponto inicial}
+\label{quad:e5_ponto_inicial}
+\centering
+\scriptsize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.4}%
+\begin{tabular}{|L{1.6cm}|L{1.6cm}|L{1.6cm}|L{1.6cm}|L{1.6cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|}
+\hline
+\textbf{Modelo} & \textbf{Instância} & \textbf{Estado inicial} & \textbf{\textit{Mixer}} & \textbf{Ponto inicial} & \textbf{Válidas (\%)} & \textbf{P(ótima) (\%)} & \textbf{Aprox. média} & \textbf{Avaliações} & \textbf{Tempo (s)} \\ \hline
+farhi\_n2 & W3 & hadamard & X & constante & 2,0 & 2,0 & 1,000 & 300 & 7,12 \\ \hline
+farhi\_n2 & W3 & hadamard & X & dominios & 0,9 $\pm$ 0,5 & 0,9 $\pm$ 0,5 & 1,000 $\pm$ 0,000 & 291 $\pm$ 20 & 7,12 $\pm$ 0,51 \\ \hline
+farhi\_n2 & W3 & hadamard & X & incremental & 0,7 $\pm$ 0,4 & 0,7 $\pm$ 0,4 & 1,000 $\pm$ 0,000 & 300 $\pm$ 0 & 4,94 $\pm$ 0,13 \\ \hline
+farhi\_n2 & W3 & hadamard & X & rampa & 1,3 & 1,3 & 1,000 & 300 & 7,48 \\ \hline
+farhi\_n2 & W3 & hadamard & X & uniforme\_pi & 1,6 $\pm$ 1,2 & 1,6 $\pm$ 1,2 & 1,000 $\pm$ 0,000 & 300 $\pm$ 0 & 7,31 $\pm$ 0,08 \\ \hline
+xy\_n2 & W3 & dicke & XY & constante & 60,9 & 60,9 & 1,000 & 300 & 8,15 \\ \hline
+xy\_n2 & W3 & dicke & XY & dominios & 59,3 $\pm$ 31,7 & 59,3 $\pm$ 31,7 & 1,000 $\pm$ 0,000 & 300 $\pm$ 0 & 8,14 $\pm$ 0,07 \\ \hline
+xy\_n2 & W3 & dicke & XY & incremental & 60,5 $\pm$ 22,1 & 60,5 $\pm$ 22,1 & 1,000 $\pm$ 0,000 & 260 $\pm$ 9 & 5,18 $\pm$ 0,14 \\ \hline
+xy\_n2 & W3 & dicke & XY & rampa & 62,1 & 62,1 & 1,000 & 300 & 8,15 \\ \hline
+xy\_n2 & W3 & dicke & XY & uniforme\_pi & 54,7 $\pm$ 15,6 & 54,7 $\pm$ 15,6 & 1,000 $\pm$ 0,000 & 297 $\pm$ 7 & 7,93 $\pm$ 0,16 \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier

@@ -1,0 +1,12 @@
+| modelo   | instancia   | initialize   | mixer   | otimizador   |   taxa_validas_media |   prob_otima_media |   taxa_aproximacao_media_media |   nfev_media |   tempo_otimizacao_s_media |   n_sementes |
+|:---------|:------------|:-------------|:--------|:-------------|---------------------:|-------------------:|-------------------------------:|-------------:|---------------------------:|-------------:|
+| farhi_n2 | W3          | hadamard     | X       | ADAM         |                0.010 |              0.010 |                          1.000 |      288.000 |                      7.031 |            5 |
+| farhi_n2 | W3          | hadamard     | X       | COBYLA       |                0.016 |              0.016 |                          1.000 |      300.000 |                      7.310 |            5 |
+| farhi_n2 | W3          | hadamard     | X       | Nelder-Mead  |                0.010 |              0.010 |                          1.000 |      300.000 |                      7.316 |            5 |
+| farhi_n2 | W3          | hadamard     | X       | Powell       |                0.035 |              0.035 |                          1.000 |      300.000 |                      7.292 |            5 |
+| farhi_n2 | W3          | hadamard     | X       | SPSA         |                0.005 |              0.005 |                          1.000 |      298.000 |                      7.230 |            5 |
+| xy_n2    | W3          | dicke        | XY      | ADAM         |                0.179 |              0.179 |                          1.000 |      288.000 |                      7.775 |            5 |
+| xy_n2    | W3          | dicke        | XY      | COBYLA       |                0.547 |              0.547 |                          1.000 |      296.800 |                      7.929 |            5 |
+| xy_n2    | W3          | dicke        | XY      | Nelder-Mead  |                0.664 |              0.664 |                          1.000 |      300.000 |                      8.113 |            5 |
+| xy_n2    | W3          | dicke        | XY      | Powell       |                0.560 |              0.560 |                          1.000 |      300.000 |                      8.112 |            5 |
+| xy_n2    | W3          | dicke        | XY      | SPSA         |                0.130 |              0.130 |                          1.000 |      298.000 |                      8.065 |            5 |

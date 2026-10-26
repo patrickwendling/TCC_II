@@ -1,0 +1,19 @@
+{
+ "python": "3.10.12",
+ "qiskit": "2.5.1",
+ "scipy": "1.15.3",
+ "numpy": "2.2.6",
+ "sistema": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+ "processador": "x86_64",
+ "cpus": 2,
+ "threads_blas": "1",
+ "processos_em_paralelo": 2,
+ "commit": "0c093ed",
+ "codigo_alterado_sem_commit": false,
+ "inicio": "2026-10-19T15:05:48",
+ "ultima_execucao": "2026-10-19T17:44:46",
+ "commits_seguintes": [
+  "9724b20",
+  "a4c28d7"
+ ]
+}

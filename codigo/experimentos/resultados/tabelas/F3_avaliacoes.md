@@ -1,0 +1,10 @@
+| modelo     | instancia   | initialize   | mixer   |   max_aval |   taxa_validas_media |   prob_otima_media |   taxa_aproximacao_media_media |   nfev_media |   tempo_otimizacao_s_media |   n_sementes |
+|:-----------|:------------|:-------------|:--------|-----------:|---------------------:|-------------------:|-------------------------------:|-------------:|---------------------------:|-------------:|
+| farhi_fixa | W4          | hadamard     | X       |         50 |                0.019 |              0.002 |                          1.166 |       50.000 |                      1.114 |            5 |
+| farhi_fixa | W4          | hadamard     | X       |        100 |                0.018 |              0.003 |                          1.147 |      100.000 |                      2.221 |            5 |
+| farhi_fixa | W4          | hadamard     | X       |        300 |                0.019 |              0.003 |                          1.145 |      300.000 |                      6.465 |            5 |
+| farhi_fixa | W4          | hadamard     | X       |        600 |                0.025 |              0.007 |                          1.123 |      600.000 |                     13.604 |            5 |
+| xy_fixa    | W4          | dicke        | XY      |         50 |                0.506 |              0.139 |                          1.136 |       50.000 |                      1.221 |            5 |
+| xy_fixa    | W4          | dicke        | XY      |        100 |                0.560 |              0.154 |                          1.137 |      100.000 |                      2.436 |            5 |
+| xy_fixa    | W4          | dicke        | XY      |        300 |                0.609 |              0.186 |                          1.131 |      300.000 |                      7.112 |            5 |
+| xy_fixa    | W4          | dicke        | XY      |        600 |                0.614 |              0.193 |                          1.129 |      491.200 |                     12.551 |            5 |

@@ -1,0 +1,12 @@
+| modelo   | instancia   | initialize   | mixer   | ponto_inicial   |   taxa_validas_media |   prob_otima_media |   taxa_aproximacao_media_media |   nfev_media |   tempo_otimizacao_s_media |   n_sementes |
+|:---------|:------------|:-------------|:--------|:----------------|---------------------:|-------------------:|-------------------------------:|-------------:|---------------------------:|-------------:|
+| farhi_n2 | W3          | hadamard     | X       | constante       |                0.020 |              0.020 |                          1.000 |      300.000 |                      7.118 |            1 |
+| farhi_n2 | W3          | hadamard     | X       | dominios        |                0.009 |              0.009 |                          1.000 |      291.200 |                      7.125 |            5 |
+| farhi_n2 | W3          | hadamard     | X       | incremental     |                0.007 |              0.007 |                          1.000 |      300.000 |                      4.938 |            5 |
+| farhi_n2 | W3          | hadamard     | X       | rampa           |                0.013 |              0.013 |                          1.000 |      300.000 |                      7.484 |            1 |
+| farhi_n2 | W3          | hadamard     | X       | uniforme_pi     |                0.016 |              0.016 |                          1.000 |      300.000 |                      7.310 |            5 |
+| xy_n2    | W3          | dicke        | XY      | constante       |                0.609 |              0.609 |                          1.000 |      300.000 |                      8.153 |            1 |
+| xy_n2    | W3          | dicke        | XY      | dominios        |                0.593 |              0.593 |                          1.000 |      300.000 |                      8.135 |            5 |
+| xy_n2    | W3          | dicke        | XY      | incremental     |                0.605 |              0.605 |                          1.000 |      260.000 |                      5.185 |            5 |
+| xy_n2    | W3          | dicke        | XY      | rampa           |                0.621 |              0.621 |                          1.000 |      300.000 |                      8.149 |            1 |
+| xy_n2    | W3          | dicke        | XY      | uniforme_pi     |                0.547 |              0.547 |                          1.000 |      296.800 |                      7.929 |            5 |

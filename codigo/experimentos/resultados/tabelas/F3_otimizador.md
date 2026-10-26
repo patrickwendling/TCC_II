@@ -1,0 +1,12 @@
+| modelo     | instancia   | initialize   | mixer   | otimizador   |   taxa_validas_media |   prob_otima_media |   taxa_aproximacao_media_media |   nfev_media |   tempo_otimizacao_s_media |   n_sementes |
+|:-----------|:------------|:-------------|:--------|:-------------|---------------------:|-------------------:|-------------------------------:|-------------:|---------------------------:|-------------:|
+| farhi_fixa | W4          | hadamard     | X       | ADAM         |                0.010 |              0.003 |                          1.137 |      288.000 |                      6.429 |            5 |
+| farhi_fixa | W4          | hadamard     | X       | COBYLA       |                0.019 |              0.003 |                          1.145 |      300.000 |                      6.465 |            5 |
+| farhi_fixa | W4          | hadamard     | X       | Nelder-Mead  |                0.025 |              0.009 |                          1.133 |      300.000 |                      6.430 |            5 |
+| farhi_fixa | W4          | hadamard     | X       | Powell       |                0.031 |              0.013 |                          1.096 |      300.000 |                      6.356 |            5 |
+| farhi_fixa | W4          | hadamard     | X       | SPSA         |                0.008 |              0.001 |                          1.141 |      298.000 |                      6.360 |            5 |
+| xy_fixa    | W4          | dicke        | XY      | ADAM         |                0.421 |              0.102 |                          1.142 |      288.000 |                      7.114 |            5 |
+| xy_fixa    | W4          | dicke        | XY      | COBYLA       |                0.609 |              0.186 |                          1.131 |      300.000 |                      7.112 |            5 |
+| xy_fixa    | W4          | dicke        | XY      | Nelder-Mead  |                0.475 |              0.193 |                          1.111 |      300.000 |                      7.211 |            5 |
+| xy_fixa    | W4          | dicke        | XY      | Powell       |                0.603 |              0.147 |                          1.139 |      300.000 |                      7.708 |            5 |
+| xy_fixa    | W4          | dicke        | XY      | SPSA         |                0.153 |              0.043 |                          1.124 |      298.000 |                      7.536 |            5 |

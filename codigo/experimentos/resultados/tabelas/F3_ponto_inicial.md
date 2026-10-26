@@ -1,0 +1,12 @@
+| modelo     | instancia   | initialize   | mixer   | ponto_inicial   |   taxa_validas_media |   prob_otima_media |   taxa_aproximacao_media_media |   nfev_media |   tempo_otimizacao_s_media |   n_sementes |
+|:-----------|:------------|:-------------|:--------|:----------------|---------------------:|-------------------:|-------------------------------:|-------------:|---------------------------:|-------------:|
+| farhi_fixa | W4          | hadamard     | X       | constante       |                0.010 |              0.000 |                          1.183 |      300.000 |                      6.475 |            1 |
+| farhi_fixa | W4          | hadamard     | X       | dominios        |                0.012 |              0.002 |                          1.152 |      300.000 |                      6.751 |            5 |
+| farhi_fixa | W4          | hadamard     | X       | incremental     |                0.016 |              0.008 |                          1.117 |      300.000 |                      4.604 |            5 |
+| farhi_fixa | W4          | hadamard     | X       | rampa           |                0.008 |              0.002 |                          1.141 |      300.000 |                      6.809 |            1 |
+| farhi_fixa | W4          | hadamard     | X       | uniforme_pi     |                0.019 |              0.003 |                          1.145 |      300.000 |                      6.465 |            5 |
+| xy_fixa    | W4          | dicke        | XY      | constante       |                0.578 |              0.161 |                          1.135 |      300.000 |                      7.123 |            1 |
+| xy_fixa    | W4          | dicke        | XY      | dominios        |                0.609 |              0.239 |                          1.107 |      300.000 |                      7.222 |            5 |
+| xy_fixa    | W4          | dicke        | XY      | incremental     |                0.500 |              0.116 |                          1.145 |      278.200 |                      4.803 |            5 |
+| xy_fixa    | W4          | dicke        | XY      | rampa           |                0.597 |              0.247 |                          1.110 |      300.000 |                      7.046 |            1 |
+| xy_fixa    | W4          | dicke        | XY      | uniforme_pi     |                0.609 |              0.186 |                          1.131 |      300.000 |                      7.112 |            5 |

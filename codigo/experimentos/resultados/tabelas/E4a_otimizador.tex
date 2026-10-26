@@ -1,0 +1,27 @@
+\begin{quadro}[htb!]
+\caption{Resultados da bateria E4a otimizador}
+\label{quad:e4a_otimizador}
+\centering
+\scriptsize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.4}%
+\begin{tabular}{|L{1.6cm}|L{1.6cm}|L{1.6cm}|L{1.6cm}|L{1.6cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|C{1.5cm}|}
+\hline
+\textbf{Modelo} & \textbf{Instância} & \textbf{Estado inicial} & \textbf{\textit{Mixer}} & \textbf{Otimizador} & \textbf{Válidas (\%)} & \textbf{P(ótima) (\%)} & \textbf{Aprox. média} & \textbf{Avaliações} & \textbf{Tempo (s)} \\ \hline
+farhi\_n2 & W3 & hadamard & X & ADAM & 1,0 $\pm$ 1,0 & 1,0 $\pm$ 1,0 & 1,000 $\pm$ 0,000 & 288 $\pm$ 0 & 7,03 $\pm$ 0,07 \\ \hline
+farhi\_n2 & W3 & hadamard & X & COBYLA & 1,6 $\pm$ 1,2 & 1,6 $\pm$ 1,2 & 1,000 $\pm$ 0,000 & 300 $\pm$ 0 & 7,31 $\pm$ 0,08 \\ \hline
+farhi\_n2 & W3 & hadamard & X & Nelder-Mead & 1,0 $\pm$ 0,9 & 1,0 $\pm$ 0,9 & 1,000 $\pm$ 0,000 & 300 $\pm$ 0 & 7,32 $\pm$ 0,06 \\ \hline
+farhi\_n2 & W3 & hadamard & X & Powell & 3,5 $\pm$ 3,3 & 3,5 $\pm$ 3,3 & 1,000 $\pm$ 0,000 & 300 $\pm$ 0 & 7,29 $\pm$ 0,12 \\ \hline
+farhi\_n2 & W3 & hadamard & X & SPSA & 0,5 $\pm$ 0,5 & 0,5 $\pm$ 0,5 & 1,000 $\pm$ 0,000 & 298 $\pm$ 0 & 7,23 $\pm$ 0,20 \\ \hline
+xy\_n2 & W3 & dicke & XY & ADAM & 17,9 $\pm$ 9,5 & 17,9 $\pm$ 9,5 & 1,000 $\pm$ 0,000 & 288 $\pm$ 0 & 7,78 $\pm$ 0,10 \\ \hline
+xy\_n2 & W3 & dicke & XY & COBYLA & 54,7 $\pm$ 15,6 & 54,7 $\pm$ 15,6 & 1,000 $\pm$ 0,000 & 297 $\pm$ 7 & 7,93 $\pm$ 0,16 \\ \hline
+xy\_n2 & W3 & dicke & XY & Nelder-Mead & 66,4 $\pm$ 10,7 & 66,4 $\pm$ 10,7 & 1,000 $\pm$ 0,000 & 300 $\pm$ 0 & 8,11 $\pm$ 0,13 \\ \hline
+xy\_n2 & W3 & dicke & XY & Powell & 56,0 $\pm$ 24,8 & 56,0 $\pm$ 24,8 & 1,000 $\pm$ 0,000 & 300 $\pm$ 0 & 8,11 $\pm$ 0,19 \\ \hline
+xy\_n2 & W3 & dicke & XY & SPSA & 13,0 $\pm$ 10,7 & 13,0 $\pm$ 10,7 & 1,000 $\pm$ 0,000 & 298 $\pm$ 0 & 8,07 $\pm$ 0,07 \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
