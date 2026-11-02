@@ -19,9 +19,10 @@ python -m pytest testes -q
 python -m qaoa_tsp.execucao --fases 1 2 3 4
 ```
 
-O último comando roda as baterias e continua de onde parou se for interrompido. Os resultados
+O último comando roda todos os experimentos e continua de onde parou se for interrompido. Os resultados
 ficam em `experimentos/resultados/` (`execucoes.csv`, dados brutos, tabelas e gráficos), e a
-análise e a conferência com a teoria estão no fim de `evolucao/qaoa_tsp_evolucao.ipynb`.
+análise e a conferência com a teoria estão no fim de `evolucao/qaoa_tsp_evolucao.ipynb`. Os gráficos do artigo são gerados por
+`python -m qaoa_tsp.figuras`.
 
 A correção do termo linear das restrições de Lucas ($-A$ para $+A/2$) já está aplicada. A versão
 antiga continua como `lucas_referencia`, só para comparar com o código de referência.
