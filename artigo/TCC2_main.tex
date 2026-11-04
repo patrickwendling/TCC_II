@@ -1078,66 +1078,51 @@ Técnica de coleta de dados & Levantamento bibliográfico sistemático e extraç
 
 Quanto à natureza, a pesquisa é aplicada, porque se volta a um problema
 específico, a resolução do TSP por meio do QAOA, e busca gerar
-conhecimento para essa aplicação \cite{gil2008metodos,prodanov2013metodologia}. A abordagem é mista
-\cite{creswell2021pesquisa}. A parte qualitativa corresponde à revisão
-bibliográfica descrita na Seção~\ref{sec:processo-pesquisa}, a partir da
-qual as variações do QAOA foram selecionadas e comparadas, e a parte
-quantitativa corresponde aos experimentos em simulação, nos quais o número
+conhecimento para essa aplicação \cite{gil2008metodos,prodanov2013metodologia}. A abordagem é mista, pois qualitativamente corresponde à revisão bibliográfica descrita na Seção~\ref{sec:processo-pesquisa}, a partir da
+qual as variações do QAOA foram selecionadas e comparadas, e 
+quantitativamente corresponde aos experimentos em simulação, nos quais o número
 de cidades, a variação do algoritmo e seus parâmetros são alterados de
-forma controlada e os resultados são medidos.
+forma controlada e os resultados são medidos através de métricas \cite{creswell2021pesquisa}.
 
-Quanto aos objetivos, a
-pesquisa é exploratória, pois não há uma sistematização consolidada sobre
-o QAOA aplicado ao TSP e a revisão busca reunir as abordagens existentes, e
+Quanto aos objetivos, a pesquisa é exploratória, pois não há uma sistematização consolidada sobre
+o QAOA aplicado ao TSP e a revisão bibliográfica busca reunir as abordagens existentes, e
 experimental, pois cada alteração do algoritmo é avaliada contra uma mesma
-implementação de referência e contra a solução exata do problema
+implementação de referência e a solução exata do problema
 \cite{gil2008metodos}. Os procedimentos acompanham essas duas etapas,
-bibliográfica e experimental, e a coleta de dados também: na primeira, os
-dados vêm do levantamento nas bases consultadas; na segunda, das métricas
+bibliográfica e experimental, além da coleta de dados: na bibliográfica, os
+dados vêm do levantamento nas bases consultadas; na experimental, das métricas
 registradas em cada execução dos experimentos.
 
 \subsection{Ambiente de Simulação}
 \label{sec:ambiente}
 
-Os circuitos são construídos e simulados no \textit{Qiskit} 2.5.1
+Os circuitos foram construídos e simulados no \textit{Qiskit} 2.5.1
 \cite{javadi2024qiskit}, com Python 3.10.12, NumPy 2.2.6 e SciPy 1.15.3
 \cite{virtanen2020scipy}. Durante a otimização, o valor esperado da
 Equação~\ref{eq:fp} é calculado pela primitiva
 \textit{StatevectorEstimator}, que opera sobre o vetor de estado e
-fornece o valor exato, sem ruído de amostragem. Encerrada a otimização,
+fornece o valor exato, sem ruído de amostragem. Após a otimização,
 o circuito com os ângulos finais é amostrado pela primitiva
 \textit{StatevectorSampler}, e essas amostras alimentam as métricas de
 qualidade. Os experimentos correspondem, portanto, a um cenário ideal,
-sem ruído de \hardware, para isolar o comportamento do algoritmo.
+sem ruído de \hardware para isolar o comportamento do algoritmo.
 
-As execuções foram feitas em uma máquina virtual Linux com dois núcleos
+Os experimentos foram feitos em uma máquina virtual Linux com dois núcleos
 de um processador AMD Ryzen 7 5700X3D e 4~GB de memória, em dois
 processos paralelos. Os tempos medidos servem para comparar as
 configurações entre si, e não para estimar o desempenho em um
 processador quântico, já que o custo de simular o vetor de estado dobra
 a cada \qubit acrescentado.
 
-\subsection{Implementação de Referência e Evoluções}
+\subsection{Modelos Avaliados dos Experimentos}
 \label{sec:referencia}
 
-A base experimental é uma implementação de referência do QAOA para o
-TSP, organizada em uma classe que monta o Hamiltoniano, constrói o
-circuito, executa o laço de otimização com o COBYLA
-\cite{powell1994cobyla} e processa as medições. O código de referência
-não foi alterado. Para os experimentos, ele foi reorganizado em um
-pacote Python em que estados iniciais, \mixers e Hamiltonianos são
-componentes escolhidos pelo nome, e um teste automático confirma que o
-pacote reproduz os mesmos resultados da referência quando usa o mesmo
-Hamiltoniano.
-
-A codificação da referência segue \citeonline{lucas2014ising} na forma
-completa, com $n^2$ \qubits e sem fixar a cidade de partida: o \qubit de
-índice $i \cdot n + t$ indica se a cidade $i$ ocupa a posição $t$. O
+A codificação de referência de \citeonline{lucas2014ising} baseia-se em $n^2$ \qubits e sem fixar a cidade de partida: o \qubit de índice $i \cdot n + t$ indica se a cidade $i$ ocupa a posição $t$. O
 Hamiltoniano da Equação~\ref{eq:htsp} é montado com $B = 1$ e
 $A = 1{,}5 \max(W_{uv})$ e convertido em operadores de Pauli pela
 substituição $x = (1 - \sigma^z)/2$. No circuito, cada termo
-$c\,\sigma^z_k$ vira uma rotação $R_z(2\gamma c)$ e cada termo
-$c\,\sigma^z_k\sigma^z_l$ vira a sequência CNOT, $R_z(2\gamma c)$, CNOT.
+$c\,\sigma^z_k$ gera uma rotação $R_z(2\gamma c)$ e cada termo
+$c\,\sigma^z_k\sigma^z_l$ gera a sequência CNOT, $R_z(2\gamma c)$ e CNOT.
 Há duas configurações: a superposição uniforme com o \mixer X, que
 corresponde ao QAOA de \citeonline{farhi2014qaoa}, e o estado de Dicke
 com uma excitação por posição \cite{bartschi2019dicke} com o \mixer XY de
@@ -1146,7 +1131,7 @@ grafo completo na forma particionada, que corresponde ao XY-QAOA
 uma cidade por posição, que tem $n^n$ \textit{strings}, das quais $n!$
 são rotas.
 
-Ao conferir a referência, encontrou-se um erro no termo linear das
+Ao conferir a referência de \citeonline{lucas2014ising}, encontrou-se um erro no termo linear das
 restrições. Na expansão de $A(1 - \sum_i x_i)^2$, cada variável recebe o
 coeficiente linear $-A$, e o código usava esse valor diretamente como
 coeficiente de $\sigma^z$. Com $x = (1 - \sigma^z)/2$, porém, um termo
@@ -1154,12 +1139,11 @@ $-A\,x$ corresponde a $+\tfrac{A}{2}\sigma^z$ mais uma constante, de
 modo que o sinal e a escala estavam trocados e o operador não
 representava o custo da rota. Com o coeficiente corrigido, o
 Hamiltoniano passou a ser igual ao custo com penalidades mais uma
-constante em todas as $2^{n^2}$ \textit{strings}. Todas as execuções
+constante em todas as $2^{n^2}$ \textit{strings}. Todas os experimentos
 deste trabalho usam a versão corrigida, e a anterior ficou apenas para o
 teste de equivalência com a referência.
 
-Sobre essa base foram construídas as evoluções, organizadas nos dez
-modelos do Quadro~\ref{quad:modelos}.
+Com base nos trabalhos relacionados e na implementação de referência, foram organizados os experimentos em dez modelos conforme Quadro~\ref{quad:modelos}.
 
 \begin{quadro}[htb!]
 \caption{Modelos avaliados nos experimentos}
@@ -1190,15 +1174,13 @@ WS-QAOA & arestas & relaxação & adaptado & custo, grau, subciclo & \citeonline
 \end{quadro}
 \FloatBarrier
 
-Fixar a cidade 0 na posição 0 equivale a substituir essas variáveis
-pelos seus valores no Hamiltoniano de Lucas e reduz o circuito a
-$(n-1)^2$ \qubits. Na codificação por arestas da
-Equação~\ref{eq:harestas}, a penalidade de grau usa o mesmo $A$, e a restrição de subciclo entra
-como $C$ vezes o produto das variáveis de cada ciclo possível em um
+Observa-se pelo quadro que, fixar a cidade 0 na posição 0, equivale a substituir essas variáveis
+pelos seus valores no Hamiltoniano de \citeonline{lucas2014ising} reduzindo o circuito em
+$(n-1)^2$ \qubits. Na codificação por arestas da Equação~\ref{eq:harestas}, a penalidade de grau usa o mesmo $A$, e a restrição de subciclo entra como $C$ vezes o produto das variáveis de cada ciclo possível em um
 subconjunto de 3 a $n/2$ cidades, com $C = n\max(W_{uv})$. Esse produto
 gera termos com três operadores $\sigma^z$, aplicados por uma escada de
-CNOTs em volta de uma rotação $R_z$. Com seis cidades, ele penaliza os
-triângulos, únicos subciclos possíveis com grau 2.
+CNOTs em volta de uma rotação $R_z$. Com seis cidades, penaliza-se os
+triângulos, que são subciclos possíveis com grau 2.
 
 O modelo de Gong troca as duas penalidades por
 $A(\sum x_{ij} - n)^2$, que controla apenas o número de arestas
@@ -1220,11 +1202,15 @@ testadas variantes do XY-QAOA: \mixer de anel, \mixer simultâneo
 rota fixa e Hamiltoniano sem a penalidade de posição, que o par Dicke e
 XY já satisfaz \cite{wang2020xy}.
 
-\subsection{Processo de Experimentação}
+\subsection{Planejamento dos Experimentos}
 \label{sec:protocolo}
+GILBERTO: VC NÃO PODE COLOCAR DIRETO O TEXTO SEM INTRODUZIR... TEM FEITO 
+ISSO EM TUDO. PARECE QUE QUER SE LIVRAR DO CONTEÚDO.
 
 Foram usadas onze instâncias simétricas, listadas na
 Tabela~\ref{tab:instancias}.
+
+GILBERTO: É UM QUADRO! VEJA FORMATAÇÃO!
 
 \begin{table}[htb!]
 \caption{Instâncias experimentais}
@@ -1251,7 +1237,9 @@ $G_{6,1}$, $G_{6,2}$, $G_{6,3}$ & 6 & 36 / 25 / 15 & 60 & 27, 18, 28 & 30, 19, 2
 \end{table}
 \FloatBarrier
 
-As instâncias $W_3$ e $W_4$ vêm do código de referência, com as matrizes
+GILBERTO: EXPLIQUE O QUADRO! VC ESTÁ COLOCANDO DIRETO AS INFORMAÇÕES.
+
+As instâncias $W_3$ e $W_4$ foram obtidas a partir da implementação de referência, com as matrizes
 \begin{equation}
 W_3 = \begin{pmatrix} 0&2&3\\ 2&0&7\\ 3&7&0 \end{pmatrix},
 \qquad
@@ -1259,28 +1247,30 @@ W_4 = \begin{pmatrix} 0&2&3&4\\ 2&0&7&5\\ 3&7&0&6\\ 4&5&6&0 \end{pmatrix}.
 \label{eq:instancias}
 \end{equation}
 \myequations{Matrizes de distância das instâncias da referência}%
-$W_3$ tem um único ciclo, então toda rota válida é ótima, e serve para
-medir viabilidade em varreduras rápidas. $W_4$ tem três rotas, duas
+$W_3$ tem um único ciclo, portanto toda rota válida é ótima, e serve para
+medir viabilidade do modelo. $W_4$ tem três rotas, duas
 delas com o mesmo custo (19). As demais foram geradas com pontos
 inteiros em um quadrado $10 \times 10$ e distâncias arredondadas, com
 semente fixa, exigindo ótimo único e diferença de pelo menos uma
 unidade para a segunda melhor rota. Como o limite de simulação adotado
-foi de 16 \qubits, as instâncias de cinco cidades só entram na
-codificação por arestas e na de cidade fixa, e as de seis só na de
-arestas, que é onde a restrição de subciclo aparece.
+foi de 16 \qubits em função de memória RAM, as instâncias de cinco cidades só entram na
+codificação por arestas e na de cidade fixa, e as de seis cidades só na de
+arestas, que é onde a restrição de subciclo ocorre.
 
-A configuração base repete a da referência: $p = 4$,
+A configuração de referência tem os seguintes parâmetros: $p = 4$,
 $A = 1{,}5\max(W_{uv})$, COBYLA com até 300 avaliações, ângulos iniciais
-sorteados em $[-\pi, \pi]$ e 8192 \textit{shots}. Cada configuração roda
+sorteados em $[-\pi, \pi]$ e 8192 \textit{shots}. Cada configuração executa
 com as sementes 42, 7, 13, 21 e 99, que fixam o ponto inicial e a
-amostragem, e os resultados são dados por média e desvio-padrão entre
-elas. Nas configurações mais caras, com 15 ou 16 \qubits, usaram-se as
-três primeiras. Os experimentos foram organizados em baterias, cada uma
+amostragem, e os resultados são dados por média e desvio-padrão. Nas configurações com 15 ou 16 \qubits, usaram-se as três primeiras. Os experimentos foram organizados em cenários, cada uma
 variando um único fator em relação à base, conforme o
 Quadro~\ref{quad:baterias}.
 
+GILBERTO: usaram-se as três primeiras o QUÊ? FATOR (não são os parâmetros?)? BATERIA?
+GILBERTO: NÃO USE BATERIA (isso não existe!). ELIMINE A PALAVRA "FATOR" (isso não existe!)
+GILBERTO: NÃO CONSIGO LER O QUADRO DE TÃO PEQUENO
+
 \begin{quadro}[htb!]
-\caption{Baterias de experimentos}
+\caption{Cenários de experimentos}
 \label{quad:baterias}
 \centering
 \scriptsize
@@ -1288,7 +1278,7 @@ Quadro~\ref{quad:baterias}.
 \renewcommand{\arraystretch}{1.15}%
 \begin{tabular}{|C{0.7cm}|L{1.6cm}|L{3.3cm}|L{2.2cm}|L{5.8cm}|}
 \hline
-\textbf{Fase} & \textbf{Bateria} & \textbf{Modelos} & \textbf{Instâncias} & \textbf{Fator variado} \\ \hline
+\textbf{Fase} & \textbf{Cenários} & \textbf{Modelos} & \textbf{Instâncias} & \textbf{Fator variado} \\ \hline
 1 & E1 a E6 & Farhi e XY-QAOA, $n^2$ & $W_3$ & $p$ (1 a 8); estado inicial $\times$ \mixer; $A/\max(W)$ (0,5 a 3); otimizador; número de avaliações (50 a 600); ponto inicial; \textit{shots} (1024 a 16384) \\ \hline
 1 & E7 & Farhi e XY-QAOA, $n^2$ & $W_4$ & $p$ (1, 3 e 5) \\ \hline
 2 & F2 & Farhi e XY-QAOA, cidade fixa & $W_3$, $W_4$ & $p$, como na E1 e na E7 \\ \hline
@@ -1304,7 +1294,7 @@ Quadro~\ref{quad:baterias}.
 \end{quadro}
 \FloatBarrier
 
-A fase 2 verifica se fixar a cidade 0 preserva o comportamento do
+De acordo com o Quadro \ref{quad:baterias}, a fase 2 objetiva verificar se fixar a cidade 0 preserva o comportamento do
 $n^2$, condição para repetir os fatores no $W_4$ com 9 \qubits em vez
 de 16, na fase 3. Os otimizadores comparados na E4 são o COBYLA, o
 Nelder-Mead \cite{nelder1965simplex} e o de Powell
@@ -1319,17 +1309,17 @@ camada a camada, reaproveitando os ângulos da profundidade anterior
 \cite{zhou2020qaoa}. Depois de eliminar as configurações repetidas
 entre baterias, o total foi de 934 execuções.
 
-Em cada execução são registrados a taxa de amostras válidas; a
-probabilidade de medir a rota ótima, tanto pela fração dos
+Em cada experimento são registrados a taxa de amostras válidas; a
+probabilidade de medir a rota ótima, tanto pela número dos
 \textit{shots} quanto pelo vetor de estado; a razão de aproximação
 média, que divide o custo médio das rotas válidas amostradas pelo ótimo
 obtido por força bruta; o custo esperado $\braket{\hat{C}}$, comparado
 com o ótimo; o número de avaliações, o tempo de otimização e, depois da
 transpilação para as portas CNOT, $R_z$, $\sqrt{X}$ e $X$, o número de
 CNOTs e a profundidade do circuito. Rotas que diferem apenas pelo ponto
-de partida ou pelo sentido são contadas como a mesma. Como cada
+de partida ou pela direção da rota são contadas como a mesma. Dado que cada
 codificação tem um espaço de busca diferente, os resultados são lidos
-contra a chance de acerto ao acaso: no espaço inteiro, para os modelos
+em relação à chance de acerto ao acaso: no espaço inteiro, para os modelos
 com Hadamard; no subespaço de uma cidade por posição, para os com Dicke
 e XY; e entre as rotas válidas, para os com Grover e Ruan.
 
@@ -1339,9 +1329,13 @@ e XY; e entre as rotas válidas, para os com Grover e Ruan.
 \section{Resultados}
 \label{sec:resultados}
 
+GILBERTO: FICA DIFÍCIL USAR ESSE TEXTO AQUI, MESMO PEDINDO PARA FAZER UMA INTRODUÇÃO.
+
 As 934 execuções terminaram sem erro. Os valores a seguir são médias
 entre as sementes, e as tabelas completas, com desvios e todas as
 métricas, ficam no repositório do trabalho.
+
+
 
 \subsection{Validação da Implementação}
 \label{sec:validacao}
