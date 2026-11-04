@@ -1221,7 +1221,7 @@ em condições ideais, de modo que as diferenças observadas entre as
 configurações se devem apenas ao estado inicial, ao \mixer, à codificação
 e aos parâmetros, e não a erros do \hardware \cite{preskill2018quantum}.
 
-As experimentos foram feitos em uma máquina virtual Linux com dois núcleos
+Os experimentos foram feitos em uma máquina virtual Linux com dois núcleos
 de um processador AMD Ryzen 7 5700X3D e 4~GB de memória, com duas
 execuções em paralelo. Esse ambiente influencia apenas o tempo
 registrado em cada execução. O tempo medido corresponde ao custo de
@@ -1312,7 +1312,6 @@ deixam de ser \qubits e são substituídas pelos seus valores no
 Hamiltoniano de Lucas, e o circuito passa de $n^2$ para $(n-1)^2$
 \qubits, como indica o Quadro~\ref{quad:modelos}. Com quatro cidades, por
 exemplo, o circuito passa de 16 para 9 \qubits.
->>>>>>> d9a71f7694d3786842002a2d6e20928e6fdaab88
 
 Os modelos M5 a M8 e M10 usam a codificação por arestas da
 Equação~\ref{eq:harestas}, em que cada \qubit indica se uma aresta faz
@@ -1377,26 +1376,13 @@ Dicke e XY já satisfaz por construção.
 
 \subsection{Planejamento dos Experimentos}
 \label{sec:protocolo}
-GILBERTO: VC NÃO PODE COLOCAR DIRETO O TEXTO SEM INTRODUZIR... TEM FEITO 
-ISSO EM TUDO. PARECE QUE QUER SE LIVRAR DO CONTEÚDO.
 
 O processo de experimentação define sobre quais problemas os modelos
-foram executados, com quais parâmetros, quais fatores foram variados em
+foram executados, com quais parâmetros, quais fatores foram avaliados em
 cada experimento e como os resultados foram medidos. Nesta seção,
 apresentam-se, nessa ordem, as instâncias do TSP, a configuração base de
 parâmetros, os experimentos realizados e as métricas registradas em cada
 execução.
-
-Uma instância do TSP é definida pelo número de cidades e pela matriz $W$
-de distâncias entre elas. Foram usadas onze instâncias simétricas, de
-três a seis cidades, pequenas o bastante para que a solução exata
-pudesse ser obtida por força bruta e servisse de referência para as
-métricas. A Tabela~\ref{tab:instancias} apresenta, para cada instância, o
-número de cidades, o número de \qubits exigido por cada codificação, o
-número de rotas distintas, o custo da rota ótima, o custo da segunda
-melhor rota e a origem da matriz.
-
-GILBERTO: É UM QUADRO! VEJA FORMATAÇÃO!
 
 \begin{table}[htb!]
 \caption{Instâncias experimentais}
@@ -1723,7 +1709,6 @@ relevante para a análise, e são sempre comparados com a linha de base
 aleatória definida na Seção~\ref{sec:protocolo}. Em seguida, a
 Seção~\ref{sec:discussoes} discute os resultados em conjunto e os
 relaciona com os trabalhos analisados na Seção~\ref{sec:trabalhos}.
->>>>>>> d9a71f7694d3786842002a2d6e20928e6fdaab88
 
 \subsection{Experimentos}
 \label{sec:experimentos}
