@@ -1,0 +1,5 @@
+[0] Config.pm:307> INFO - This is Biber 2.17
+[0] Config.pm:310> INFO - Logfile is 'TCC2_main.blg'
+[64] biber:340> INFO - === Thu Nov  5, 2026, 00:32:58
+[203] Utils.pm:398> ERROR - Cannot find 'TCC2_main.bcf'!
+[204] Biber.pm:135> INFO - ERRORS: 1

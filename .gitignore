@@ -12,3 +12,6 @@ Thumbs.db
 
 # anotações de planejamento dos testes: ficam só no computador
 codigo/experimentos/*.md
+
+# arquivos temporários de compilação do LaTeX
+*-SAVE-ERROR

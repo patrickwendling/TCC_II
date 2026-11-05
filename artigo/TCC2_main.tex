@@ -181,7 +181,7 @@ Universidade do Vale do Rio dos Sinos (UNISINOS)}
 \begin{abstract}
 A Computação Quântica tem atraído interesse crescente no tratamento de
 problemas de otimização combinatória classificados como \NP-difíceis,
-entre eles o Problema do Caixeiro Viajante (TSP). Entre os algoritmos
+entre os quais o Problema do Caixeiro Viajante (TSP). Entre os algoritmos
 voltados aos processadores da era NISQ, destaca-se o \textit{Quantum
 Approximate Optimization Algorithm} (QAOA), que combina um circuito
 quântico parametrizado com um otimizador clássico. Aplicado ao TSP, o
@@ -193,15 +193,16 @@ aplicada e abordagem mista, sistematiza essas variações por revisão
 bibliográfica e as avalia por simulação em \textit{Qiskit}, com
 instâncias de três a seis cidades, comparando dez configurações do
 algoritmo quanto à proporção de rotas válidas medidas, à probabilidade de
-medir a rota ótima e ao custo do circuito. Os resultados indicam que, quando as restrições do problema são tratadas
-apenas por penalidades e o operador de mistura padrão é mantido, o QAOA
-mede poucas rotas válidas e, em uma instância de cinco cidades, mediu a
+medir a rota ótima e ao custo do circuito. Os resultados indicam que,
+quando as restrições do problema são tratadas apenas por
+penalidades e o operador de mistura padrão é mantido, o QAOA mede
+poucas rotas válidas e, em uma instância de cinco cidades, mediu a
 rota ótima em menos de 1\% das amostras. As variações que
 preservam as restrições no estado inicial e no operador de mistura
 tiveram o melhor desempenho: na mesma instância, mediram a
 rota ótima em até 66\% das amostras, contra 8,3\% de uma escolha
 aleatória entre as rotas válidas. Conclui-se que preservar as restrições
-é o fator decisivo para aplicar o QAOA ao TSP, embora aumente o custo dos
+é decisivo para aplicar o QAOA ao TSP, embora aumente o custo dos
 circuitos.
 
 \palavraschave{Computação Quântica. QAOA. Problema do Caixeiro Viajante. Otimização Combinatória.}
@@ -231,7 +232,7 @@ that preserve the constraints in the initial state and in the mixing
 operator performed best: in the same instance, they measured the
 optimal route in up to 66\% of the samples, against 8.3\% for a random
 choice among the valid routes. It is concluded that preserving the
-constraints is the decisive factor for applying QAOA to the TSP, although
+constraints is decisive for applying QAOA to the TSP, although
 it increases the cost of the circuits.
 
 \palavraschave{Quantum Computing. QAOA. Travelling Salesman Problem. Combinatorial Optimization.}
@@ -282,10 +283,10 @@ roteamento de veículos e a alocação de recursos
 problemas pertencem à classe \NP-difícil, para a qual não se conhece
 algoritmo determinístico polinomial que encontre a solução ótima em todos
 os casos \cite{garey1979computers}. \citeonline{karp1972reducibility}
-mostrou que 21 problemas combinatórios, entre eles o Problema do Caixeiro
+mostrou que 21 problemas combinatórios, entre os quais o Problema do Caixeiro
 Viajante (TSP, do inglês \textit{Travelling Salesman Problem}), são
 mutuamente redutíveis em tempo polinomial, de modo que um algoritmo
-eficiente para um deles resolveria também os demais. Essa ligação explica
+eficiente para um desses problemas resolveria também os demais. Essa ligação explica
 o interesse permanente por abordagens diferentes das clássicas para tratar
 problemas \NP-difíceis.
 
@@ -339,7 +340,7 @@ do TSP. Para isso, definem-se os seguintes objetivos específicos:
     TSP.
 \end{alineas}
 
-O interesse pelo QAOA vem, em boa parte, de ele dividir o trabalho entre
+O interesse pelo QAOA vem, em boa parte, de o algoritmo dividir o trabalho entre
 um circuito quântico raso e um otimizador clássico, o que o torna
 executável no \hardware atual, e de ter garantia de convergência: à medida
 que o número de camadas $p$ do circuito cresce, o valor esperado da função
@@ -507,7 +508,7 @@ de Bloch, representada na Figura~\ref{fig:bloch-sphere}.
 \end{figure}
 \FloatBarrier
 
-Nessa representação, o polo norte corresponde ao estado $\ket{0}$, o polo
+Na Figura~\ref{fig:bloch-sphere}, o polo norte corresponde ao estado $\ket{0}$, o polo
 sul ao estado $\ket{1}$, e qualquer ponto da superfície representa uma
 superposição válida, determinada pelos ângulos $\theta$ e $\varphi$. As
 portas quânticas correspondem a rotações dessa esfera, e essa imagem
@@ -532,7 +533,7 @@ Apêndice~\ref{ap:bell}. Tomando como exemplo o estado
 \end{equation}
 \myequations{Estado de Bell $\ket{\Phi^+}$}%
 se a medição do primeiro \qubit resultar em $0$, o segundo será
-necessariamente medido em $0$; se resultar em $1$, o segundo também
+necessariamente medido em $0$. Se resultar em $1$, o segundo também
 resultará em $1$. Essa correlação ocorre independentemente da distância
 entre os \qubits e não pode ser explicada por nenhuma variável oculta
 local, conforme previsto pelo teorema de Bell e confirmado
@@ -541,8 +542,8 @@ experimentalmente por \citeonline{aspect1982experimental}.
 Embora um registro possa estar em superposição sem estar emaranhado (quando
 o estado conjunto é um produto de estados individuais), o emaranhamento
 exige correlações que tornam o estado não separável e constitui um recurso
-computacional distinto \cite{nielsen2010quantum}. No QAOA, ele é criado
-pelas portas de dois \qubits aplicadas ao longo das camadas do
+computacional distinto \cite{nielsen2010quantum}. No QAOA, o emaranhamento
+é criado pelas portas de dois \qubits aplicadas ao longo das camadas do
 circuito, que espalham pelo registro a informação sobre a função de
 custo.
 
@@ -551,9 +552,8 @@ custo.
 A interferência acontece porque as amplitudes são números complexos, com
 sinal e fase. Assim como ondas clássicas podem se somar ou se cancelar, as amplitudes de probabilidade
 também interferem entre si: se dois caminhos computacionais levam ao mesmo
-estado final com amplitudes de sinais opostos, eles se cancelam
-(interferência destrutiva); se as amplitudes têm o mesmo sinal, elas se
-somam (interferência construtiva) \cite{nielsen2010quantum}. Os algoritmos
+estado final com amplitudes de sinais opostos, os dois caminhos se cancelam
+(interferência destrutiva). Se têm o mesmo sinal, as amplitudes se somam (interferência construtiva) \cite{nielsen2010quantum}. Os algoritmos
 quânticos usam esse mecanismo para aumentar a probabilidade das respostas
 desejadas. No QAOA, a alternância entre o operador de custo, que aplica
 fases aos estados de acordo com o valor da função objetivo, e o operador de mistura,
@@ -577,8 +577,8 @@ As portas de Pauli ($X$, $Y$ e $Z$), associadas às matrizes $\sigma^x$,
 $\sigma^y$ e $\sigma^z$, são hermitianas ($A = A^\dagger$). Por terem
 autovalores reais, servem para representar grandezas físicas como a
 energia de um sistema e são a base para escrever os
-Hamiltonianos do QAOA \cite{nielsen2010quantum}. A partir delas
-definem-se as portas de rotação $R_x(\theta)$, $R_y(\theta)$ e
+Hamiltonianos do QAOA \cite{nielsen2010quantum}. A partir das portas
+de Pauli definem-se as portas de rotação $R_x(\theta)$, $R_y(\theta)$ e
 $R_z(\theta)$, que giram o estado em torno dos eixos da Esfera de Bloch. No
 QAOA, o operador $e^{-i\beta\sigma^x_j}$ corresponde exatamente a uma
 rotação $R_x(2\beta)$ do \qubit $j$, e o operador $e^{-i\gamma c\,\sigma^z_j}$
@@ -594,10 +594,10 @@ H\ket{1} = \frac{\ket{0} - \ket{1}}{\sqrt{2}} = \ket{-},
 e, aplicada a todos os $n$ \qubits de um registro em
 $\ket{0}^{\otimes n}$, produz a superposição uniforme sobre as $2^n$
 \textit{strings} binárias, ponto de partida do QAOA \cite{farhi2014qaoa}.
-A porta CNOT inverte o
-\qubit-alvo quando o \qubit-controle está em $\ket{1}$. Ela é capaz de criar emaranhamento e, junto com as rotações de
-um \qubit, forma um conjunto universal de portas. Com ela, um operador de
-dois \qubits como $e^{-i\gamma c\,\sigma^z_k\sigma^z_l}$ é implementado
+A porta CNOT inverte o \qubit-alvo quando o \qubit-controle está em
+$\ket{1}$. A CNOT é capaz de criar emaranhamento e, junto com as rotações de
+um \qubit, forma um conjunto universal de portas. Com essa porta, um
+operador de dois \qubits como $e^{-i\gamma c\,\sigma^z_k\sigma^z_l}$ é implementado
 pela sequência CNOT, $R_z(2\gamma c)$, CNOT: a primeira CNOT leva a
 paridade dos dois \qubits para o \qubit-alvo, a rotação aplica a fase
 conforme essa paridade e a segunda CNOT desfaz a primeira
@@ -629,8 +629,8 @@ mais erros de decoerência \cite{preskill2018quantum}. Um exemplo elementar
 \end{figure}
 \FloatBarrier
 
-A porta de Hadamard coloca o \qubit superior em superposição; em seguida,
-a CNOT, controlada por esse \qubit, inverte o \qubit-alvo somente quando o
+No circuito da Figura~\ref{fig:circuito-exemplo}, a porta de Hadamard coloca
+o \qubit superior em superposição. Em seguida, a CNOT, controlada por esse \qubit, inverte o \qubit-alvo somente quando o
 controle está em $\ket{1}$, o que estabelece uma correlação entre os dois.
 O resultado é o estado emaranhado $\ket{\Phi^+}$ da Equação~\ref{eq:bell}.
 Em apenas duas portas, o exemplo reúne os dois recursos explorados pelo
@@ -673,8 +673,8 @@ $c\,x_i x_j$ vira $\tfrac{c}{4}(\sigma^z_i\sigma^z_j - \sigma^z_i -
 
 Dado um problema sobre \textit{strings} $z \in \{0,1\}^n$ com custo
 $C(z)$, o Hamiltoniano de custo $\hat{C}$ satisfaz
-$\hat{C}\ket{z} = C(z)\ket{z}$. O QAOA acrescenta a ele o Hamiltoniano de
-mistura (\mixer) $\hat{B} = \sum_{j} \sigma_j^x$, e os dois dão origem aos
+$\hat{C}\ket{z} = C(z)\ket{z}$. O QAOA acrescenta a $\hat{C}$ o Hamiltoniano
+de mistura (\mixer) $\hat{B} = \sum_{j} \sigma_j^x$, e os dois dão origem aos
 operadores
 \begin{equation}
 U(\hat{C}, \gamma) = e^{-i\gamma\hat{C}},
@@ -730,7 +730,7 @@ O funcionamento do algoritmo é resumido na Figura~\ref{fig:qaoa}.
 \end{figure}
 \FloatBarrier
 
-O circuito começa no estado $\ket{s}$ e aplica as $p$ camadas, cada uma
+Na Figura~\ref{fig:qaoa}, o circuito começa no estado $\ket{s}$ e aplica as $p$ camadas, cada uma
 formada pelo operador de custo seguido do \mixer. O operador de custo atua
 como separador de fase: multiplica cada componente $\ket{z}$ por
 $e^{-i\gamma C(z)}$ sem alterar probabilidade alguma, apenas marcando os
@@ -750,9 +750,9 @@ resultado depende do otimizador e do ponto de partida
 
 O principal resultado teórico do algoritmo é que, quando $p \to \infty$,
 o melhor valor de $F_p$ tende ao ótimo $\max_{z} C(z)$, propriedade
-herdada da conexão com o algoritmo adiabático; para o
-MaxCut em grafos 3-regulares, os autores mostraram ainda uma razão de
-aproximação de pelo menos $0{,}6924$ já com $p=1$ \cite{farhi2014qaoa}. Na prática, porém, com
+herdada da conexão com o algoritmo adiabático. Para o MaxCut em grafos
+3-regulares, os autores mostraram ainda uma razão de aproximação de pelo
+menos $0{,}6924$ já com $p=1$ \cite{farhi2014qaoa}. Na prática, porém, com
 $p$ pequeno as aproximações tendem a ser fracas, e com $p$ grande o
 circuito fica mais sujeito a ruído \cite{preskill2018quantum}. A
 otimização dos ângulos também enfrenta mínimos locais e \textit{barren plateaus},
@@ -787,7 +787,7 @@ Figura~\ref{fig:tsp-exemplo}.
 \end{figure}
 \FloatBarrier
 
-À esquerda, o grafo completo representa as cidades como vértices e as
+Na Figura~\ref{fig:tsp-exemplo}, à esquerda, o grafo completo representa as cidades como vértices e as
 ligações possíveis como arestas, cada uma associada a um peso que
 corresponde à distância. À direita, destaca-se o ciclo Hamiltoniano de
 menor custo, a rota que visita cada cidade uma única vez e retorna à
@@ -822,7 +822,7 @@ terceiro soma o custo da rota e o índice $(j+1)\bmod n$ fecha o ciclo.
 Para que o estado de menor energia seja sempre uma rota válida, basta que
 as constantes satisfaçam $0 < B \max(W_{uv}) < A$ \cite{lucas2014ising}. A
 codificação completa usa $n^2$ \qubits, reduzidos a $(n-1)^2$ quando se
-fixa a cidade de partida; ainda assim, dez cidades exigem 81 \qubits, e
+fixa a cidade de partida. Ainda assim, dez cidades exigem 81 \qubits, e
 apenas $n!$ das $2^{n^2}$ \textit{strings} são rotas válidas.
 
 Uma alternativa é codificar as arestas em vez das posições
@@ -848,8 +848,8 @@ condição de grau é necessária, mas não suficiente, pois ciclos independente
 de três cidades também a satisfazem sem formar uma rota única
 \cite{ruan2020qaoa}. Com seis cidades, por exemplo, dois triângulos já dão
 grau 2 a todos os vértices. Como a restrição de
-subciclo é uma desigualdade, ela não vira diretamente um termo quadrático.
-Com o grau 2 imposto, ela só é violada quando $S$ fecha um ciclo, e a
+subciclo é uma desigualdade, essa restrição não vira diretamente um termo quadrático.
+Com o grau 2 imposto, a restrição só é violada quando $S$ fecha um ciclo, e a
 penalidade pode ser aplicada ao produto das variáveis das arestas desse
 ciclo, gerando termos com mais de dois \qubits. Com quatro ou cinco
 cidades não há como formar dois ciclos, e esse termo não é necessário.
@@ -867,8 +867,7 @@ propõem variações do algoritmo para contornar essas limitações.
 Inicialmente, descreve-se o processo de pesquisa bibliográfica que
 orientou a seleção dos trabalhos (Seção~\ref{sec:processo-pesquisa}); em
 seguida, analisa-se cada contribuição selecionada
-(Seção~\ref{sec:analise-trabalhos}) e, por fim, sintetiza-se uma
-comparação entre elas (Seção~\ref{sec:comparativa}), que orienta a
+(Seção~\ref{sec:analise-trabalhos}) e, por fim, sintetiza-se uma comparação entre as variações (Seção~\ref{sec:comparativa}), que orienta a
 escolha das variações implementadas nos experimentos.
 
 \subsection{Processo de Pesquisa}
@@ -909,14 +908,14 @@ ScienceDirect  & 39  & 61  \\ \hline
 \end{table}
 \FloatBarrier
 
-O volume menor para \textit{``QAOA AND TSP''} reflete o caráter recente do
+Na Tabela~\ref{tab:busca}, o volume menor para \textit{``QAOA AND TSP''} reflete o caráter recente do
 tema, já que o QAOA foi proposto apenas em 2014 \cite{farhi2014qaoa},
 enquanto o volume maior para \textit{``QAOA AND mixer''} mostra que os
 operadores de mistura são uma linha de pesquisa mais ativa e não restrita
 ao TSP. Na triagem, foram incluídos os trabalhos que abordassem o QAOA ou
 uma de suas variações aplicada ao TSP ou a problemas de roteamento
 correlatos, com fundamentação teórica ou resultados experimentais e texto
-completo disponível; foram excluídos os duplicados entre as bases, os sem
+completo disponível. Foram excluídos os duplicados entre as bases, os sem
 revisão por pares (à exceção de \textit{preprints} amplamente citados) e os
 sem relação direta com a formulação quântica do problema. Entre os
 restantes, priorizaram-se os de maior impacto na evolução do algoritmo,
@@ -979,8 +978,7 @@ Os autores estudam dois grafos de mistura: o anel, que liga \qubits
 vizinhos, e o grafo completo, que liga todos os pares. Aplicados de forma
 exata (\mixer simultâneo), o anel pode ser implementado com profundidade
 $\mathcal{O}(\log n)$, por meio da \textit{Fermionic Fast Fourier
-Transform} (FFFT), e o grafo completo com profundidade $\mathcal{O}(n)$;
-também podem ser aplicados como produto das exponenciais de cada par
+Transform} (FFFT), e o grafo completo com profundidade $\mathcal{O}(n)$. Os dois também podem ser aplicados como produto das exponenciais de cada par
 (\mixer particionado), uma aproximação de primeira ordem que continua
 preservando o subespaço \textit{one-hot}. Nos resultados numéricos, o
 \mixer simultâneo de grafo completo supera o de anel em qualidade da
@@ -1000,8 +998,7 @@ rotação $R_Y(\theta_i)$, com $\theta_i = 2\arcsin\sqrt{c_i^*}$, de modo que a
 probabilidade de medir $\ket{1}$ no \qubit $i$ seja $c_i^*$. O \mixer é
 adaptado para que esse estado inicial seja o seu estado fundamental, e um
 parâmetro de regularização $\varepsilon \in [0; 0{,}5]$ limita os valores de
-$c_i^*$ ao intervalo $[\varepsilon, 1 - \varepsilon]$; com
-$\varepsilon = 0{,}5$, o estado inicial volta a ser a superposição uniforme
+$c_i^*$ ao intervalo $[\varepsilon, 1 - \varepsilon]$. Com $\varepsilon = 0{,}5$, o estado inicial volta a ser a superposição uniforme
 e o \mixer volta a ser o do QAOA \cite{egger2021warmstart}. A vantagem é a
 convergência mais rápida, já que o circuito parte de um estado próximo da
 solução ótima \cite{egger2021warmstart}. A limitação, no TSP, é que a relaxação contínua não garante
@@ -1172,9 +1169,9 @@ de cidades, a variação do algoritmo e seus parâmetros são alterados de
 forma controlada e os resultados são medidos através de métricas \cite{creswell2021pesquisa}.
 
 Quanto aos objetivos, a pesquisa é exploratória, pois não há uma sistematização consolidada sobre
-o QAOA aplicado ao TSP e a revisão bibliográfica busca reunir as abordagens existentes; e
-experimental, pois cada alteração do algoritmo é avaliada através de uma mesma
-implementação de referência e a solução exata do problema
+o QAOA aplicado ao TSP e a revisão bibliográfica busca reunir as abordagens existentes. A pesquisa
+também é experimental, pois cada alteração do algoritmo é comparada com uma
+mesma implementação de referência e com a solução exata do problema
 \cite{gil2008metodos}. Os procedimentos acompanham essas duas etapas,
 bibliográfica e experimental, além da coleta de dados: na bibliográfica, os
 dados vêm do levantamento nas bases consultadas; na experimental, das métricas
@@ -1408,46 +1405,28 @@ W_4 = \begin{pmatrix} 0&2&3&4\\ 2&0&7&5\\ 3&7&0&6\\ 4&5&6&0 \end{pmatrix}.
 \myequations{Matrizes de distância das instâncias da referência}%
 
 $W_3$ tem um único ciclo, portanto toda rota válida é ótima, e serve para
-medir viabilidade do modelo. $W_4$ tem três rotas, duas
-delas com o mesmo custo mínimo de 19. As demais foram geradas com pesos
+medir viabilidade do modelo. $W_4$ tem três rotas: a ótima, de custo 16,
+e duas de mesmo custo, 19. As demais foram geradas com pontos
 inteiros em um quadrado $10 \times 10$ e distâncias arredondadas, com
 semente fixa, exigindo ótimo único e diferença de pelo menos uma
-unidade para a segunda melhor rota. Como o limite de simulação adotado
+unidade para a segunda melhor rota. As coordenadas e as matrizes estão no
+Apêndice~\ref{ap:instancias}. Como o limite de simulação adotado
 foi de 16 \qubits em função de memória RAM, as instâncias de cinco cidades só entram na
-codificação por arestas e na de cidade fixa, e as de seis cidades só é considerada no modelo de
+codificação por arestas e na de cidade fixa, e as de seis cidades só são consideradas no modelo de
 arestas, que é onde a restrição de subciclo ocorre.
 
 A configuração de referência tem os seguintes parâmetros: $p = 4$,
 $A = 1{,}5\max(W_{uv})$, COBYLA com até 300 avaliações, ângulos iniciais
 sorteados em $[-\pi, \pi]$ e 8192 \textit{shots}. Cada configuração executa
 com as sementes 42, 7, 13, 21 e 99, que fixam os ângulos iniciais e a
-amostragem, e os resultados são dados por média e desvio-padrão. Nas configurações com 15 ou 16 \qubits, usaram-se as três primeiras. Os experimentos foram organizados em cenários, cada uma
-variando um único fator em relação à base, conforme o
-Quadro~\ref{quad:baterias}.
+amostragem, e os resultados são dados por média e desvio-padrão. Nas configurações com 15 ou 16 \qubits, usaram-se as três primeiras. Cada experimento altera um único parâmetro em relação a essa
+configuração, conforme o Quadro~\ref{quad:experimentos}.
 
 GILBERTO: o que são as três primeiras? se vc aplicou a média e desvio-padrão, precisas deixar claro qual foi o tamanho da amostra
 
-Com três cidades existe um único ciclo, de modo que toda rota válida
-medida em $W_3$ é também a rota ótima; por isso, essa instância mede
-apenas a capacidade de cada modelo de produzir rotas válidas e, por ser a
-mais barata de simular, foi usada nas variações de parâmetros com muitas
-execuções. Em $W_4$ existem três rotas, duas delas com o mesmo custo (19),
-e já é possível avaliar se o modelo encontra a melhor rota.
 
-GILBERTO: no parágrafo acima o que é Muitas execuções? Eu retiraria esse parágrafo acima
 
-As instâncias $G_{n,k}$ foram geradas para ter, em cada número de
-cidades, mais de uma rota com solução ótima. Para cada rota,
-sortearam-se $n$ pontos com coordenadas inteiras em um quadrado de lado
-10, e a distância entre dois pontos é a distância euclidiana arredondada
-para o inteiro mais próximo. A instância só era aceita se não houvesse
-distância nula entre cidades diferentes, se a rota ótima fosse única e se
-a segunda melhor rota custasse pelo menos uma unidade a mais, condição
-que permite distinguir a rota ótima das demais nas métricas. O sorteio
-usa uma semente fixa, igual a $1000n + k$ para a $k$-ésima instância de
-$n$ cidades, e permite gerar novamente as mesmas matrizes. As
-coordenadas, as matrizes de todas as instâncias geradas e o procedimento
-para reproduzi-las estão no Apêndice~\ref{ap:instancias}.
+
 
 % O número de cidades usado em cada codificação foi limitado pelo custo da
 % simulação. Um simulador de vetor de estado guarda uma amplitude complexa
@@ -1541,7 +1520,7 @@ Quadro~\ref{quad:experimentos} apresenta os sete experimentos.
 \renewcommand{\arraystretch}{1.3}%
 \begin{tabular}{|L{1.6cm}|L{3.1cm}|L{1.4cm}|L{1.8cm}|L{3.1cm}|C{1.7cm}|}
 \hline
-\textbf{Experimento} & \textbf{Pergunta} & \textbf{Modelos} & \textbf{Instâncias} & \textbf{Fator variado} & \textbf{Execuções} \\ \hline
+\textbf{Experimento} & \textbf{Pergunta} & \textbf{Modelos} & \textbf{Instâncias} & \textbf{Parâmetro variado} & \textbf{Execuções} \\ \hline
 1 & A simulação e a amostragem se comportam como a teoria prevê? & todos & todas & número de \textit{shots} (1024 a 16384) & todas, mais 50 reamostragens \\ \hline
 2 & Qual é o efeito do estado inicial, do \mixer e do número de camadas? & M1 a M4 & $W_3$, $W_4$, $G_4$, $G_5$ & $p$ (1 a 8); combinação de estado inicial e \mixer; instância & 250 \\ \hline
 3 & Como a penalidade, o otimizador, o número de avaliações e o ponto inicial afetam o resultado? & M1 a M4 & $W_3$, $W_4$ & $A$ (0,5 a 3 vezes $\max(W_{uv})$); otimizador; avaliações (50 a 600); ponto inicial & 288 \\ \hline
@@ -1559,19 +1538,7 @@ Quadro~\ref{quad:experimentos} apresenta os sete experimentos.
 
 GILBERTO: podes resumir isso! é muito texto (vc está abusando de LLM)
 
-Em cada experimento são registrados a taxa de amostras válidas; a
-probabilidade de medir a rota ótima, tanto pela número dos
-\textit{shots} quanto pelo vetor de estado; a razão de aproximação
-média, que divide o custo médio das rotas válidas amostradas pelo ótimo
-obtido por força bruta; o custo esperado $\braket{\hat{C}}$, comparado
-com o ótimo; o número de avaliações, o tempo de otimização e, depois da
-transpilação para as portas CNOT, $R_z$, $\sqrt{X}$ e $X$, o número de
-CNOTs e a profundidade do circuito. Rotas que diferem apenas pelo ponto
-de partida ou pela direção da rota são contadas como a mesma. Dado que cada
-codificação tem um espaço de busca diferente, os resultados são lidos
-em relação à chance de acerto ao acaso: no espaço inteiro, para os modelos
-com Hadamard; no subespaço de uma cidade por posição, para os com Dicke
-e XY; e entre as rotas válidas, para os com Grover e Ruan.
+
 
 O Experimento~1 verifica se os resultados da simulação são confiáveis
 antes de compará-los: confere se o Hamiltoniano de cada modelo tem a rota
@@ -1646,7 +1613,8 @@ se o modelo produz soluções que respeitam as restrições, condição
 necessária para que ele seja útil no TSP; a probabilidade da rota ótima
 mostra se, entre essas soluções, a melhor é encontrada; e a razão de
 aproximação indica quão longe da rota ótima estão as demais rotas
-medidas. A probabilidade da rota ótima é a métrica principal da
+medidas. Rotas que diferem apenas pelo ponto de partida ou pelo sentido
+são contadas como a mesma rota. A probabilidade da rota ótima é a métrica principal da
 comparação entre modelos, já que é a forma como
 \citeonline{ruan2020qaoa} e \citeonline{gong2022hamilton} relatam o
 desempenho de suas propostas. O custo esperado é a grandeza que o
@@ -1674,14 +1642,7 @@ de sorteio são chamadas, nos resultados, de linha de base aleatória.
 \section{Apresentação e Análise de Resultados}
 \label{sec:resultados}
 
-GILBERTO: FICA DIFÍCIL USAR ESSE TEXTO AQUI, MESMO PEDINDO PARA FAZER UMA INTRODUÇÃO.
 
-As 934 execuções terminaram sem erro. Os valores a seguir são médias
-entre as sementes, e as tabelas completas, com desvios e todas as
-métricas, ficam no repositório do trabalho.
-
-\subsection{Validação da Implementação}
-\label{sec:validacao}
 Esta seção apresenta e analisa os resultados dos experimentos descritos
 na Seção~\ref{sec:protocolo}. Os sete experimentos do
 Quadro~\ref{quad:experimentos} foram executados no ambiente da
@@ -1692,9 +1653,7 @@ as tabelas completas, com todas as métricas, estão disponíveis no
 repositório do trabalho\footnote{\url{https://github.com/patrickwendling/TCC_II}}.
 
 A Seção~\ref{sec:experimentos} apresenta os experimentos na ordem do
-Quadro~\ref{quad:experimentos}. Para cada um, retoma-se a pergunta que
-ele procura responder, apresentam-se os resultados obtidos e, ao final,
-listam-se os resultados observáveis que dele se extraem. As duas
+Quadro~\ref{quad:experimentos}. Para cada um, retoma-se a pergunta que o experimento procura responder, apresentam-se os resultados obtidos e, ao final, listam-se os resultados observáveis. As duas
 métricas mais usadas na análise são a taxa de rotas válidas, que indica
 quantas das amostras medidas são rotas, e a probabilidade da rota ótima,
 que indica quantas são a melhor rota, ambas definidas no
@@ -1780,7 +1739,7 @@ previsto pela teoria.
 \end{table}
 \FloatBarrier
 
-O desvio observado é o desvio-padrão, entre as cinco sementes, da
+Na Tabela~\ref{tab:shots}, o desvio observado é o desvio-padrão, entre as cinco sementes, da
 diferença entre a probabilidade da rota ótima estimada pelas amostras e
 a probabilidade exata. O desvio previsto é $\sqrt{q(1-q)/N}$. Em todas
 as linhas, o observado ficou no mesmo patamar ou abaixo do previsto, e a
@@ -1855,7 +1814,7 @@ Dicke    & XY (M2) & 54,7 $\pm$ 15,6\% & 22,2\% \\ \hline
 \end{table}
 \FloatBarrier
 
-Como $W_3$ tem uma única rota, a taxa de rotas válidas é também a
+Como $W_3$ tem uma única rota, a taxa de rotas válidas da Tabela~\ref{tab:cruzado} é também a
 probabilidade de medir a rota ótima. A linha de base é a fração de rotas
 no espaço em que cada estado inicial começa: entre as $2^9 = 512$
 \textit{strings} de 9 \qubits, 6 são rotas (1,2\%); no subespaço com uma
@@ -1867,7 +1826,7 @@ $\ket{1}$ de cada posição \cite{wang2020xy} e, portanto, não corrige as
 \textit{strings} do estado inicial que já não têm uma cidade por posição.
 Partindo do estado de Dicke com o \mixer X, a taxa ficou abaixo da linha
 de base do subespaço, pois o \mixer X inverte \qubits individualmente e
-leva o estado para fora dele. Somente o par Dicke e XY superou a linha de
+leva o estado para fora desse subespaço. Somente o par Dicke e XY superou a linha de
 base, chegando a 54,7\%, porque é a única combinação em que o estado
 começa e permanece no subespaço com uma cidade por posição.
 
@@ -1887,7 +1846,7 @@ em função de $p$, separando as duas codificações.
 \end{grafico}
 \FloatBarrier
 
-Cada painel corresponde a uma codificação: à esquerda, a codificação
+No Gráfico~\ref{graf:w3}, cada painel corresponde a uma codificação: à esquerda, a codificação
 completa, com 9 \qubits (M1 e M2); à direita, a codificação com a cidade
 0 fixa, com 4 \qubits (M3 e M4). As linhas mostram a média entre as cinco
 sementes, a faixa sombreada mostra um desvio-padrão em torno da média, e
@@ -1943,8 +1902,7 @@ $G_{5,3}$  & 0,2\% & 0,0\% & 19,5\% & 1,4\% \\ \hline
 \end{table}
 \FloatBarrier
 
-As colunas mostram a taxa de rotas válidas e a probabilidade de medir a
-rota ótima, em média entre três sementes, e as duas últimas linhas
+Na Tabela~\ref{tab:fixa}, as colunas mostram a taxa de rotas válidas e a probabilidade de medir a rota ótima, em média entre três sementes, e as duas últimas linhas
 mostram os valores que se obteriam sorteando uma \textit{string} no
 espaço de cada modelo: todas as \textit{strings}, para M3, e o subespaço
 com uma cidade por posição, para M4. Com quatro cidades, M4 mediu de
@@ -1956,7 +1914,7 @@ da linha de base, com 13\% a 19\% de rotas válidas e até 2\% da rota
 ótima, mas com uma margem bem menor, e M3 praticamente não mediu rotas.
 
 Resultado observável 1: o estado inicial e o \mixer só produzem efeito
-quando atuam juntos; em $W_3$, com a superposição uniforme ou com o
+quando atuam juntos. Em $W_3$, com a superposição uniforme ou com o
 \mixer X, as rotas válidas não superaram a linha de base aleatória.
 
 Resultado observável 2: nas instâncias com quatro cidades ou mais, o
@@ -1967,11 +1925,11 @@ com vantagem que diminui à medida que o número de cidades cresce.
 
 Resultado observável 3: fixar a cidade 0 manteve a ordem entre os modelos
 e melhorou os resultados de ambos, com tempo de execução reduzido de
-minutos para segundos; por isso, as variações de fatores em $W_4$ do Experimento~3 usam
+minutos para segundos. Por isso, as variações de parâmetros em $W_4$ do Experimento~3 usam
 M3 e M4.
 
 Resultado observável 4: aumentar o número de camadas melhorou os
-resultados até $p = 6$; com o limite de 300 avaliações, $p = 8$ não trouxe
+resultados até $p = 6$. Com o limite de 300 avaliações, $p = 8$ não trouxe
 ganho.
 
 \subsubsection{Experimento 3: Parâmetros da Otimização}
@@ -2026,7 +1984,7 @@ Avaliações  & 50  & 40,9\% & 50,6\% & 13,9\% \\
 \end{table}
 \FloatBarrier
 
-Cada bloco da tabela corresponde a um parâmetro, e a linha marcada como
+Na Tabela~\ref{tab:fatores}, cada bloco corresponde a um parâmetro, e a linha marcada como
 base repete a configuração do Quadro~\ref{quad:parametros}. As três
 colunas mostram, respectivamente, a taxa de rotas válidas de M2 em $W_3$
 e a taxa de rotas válidas e a probabilidade da rota ótima de M4 em $W_4$.
@@ -2061,8 +2019,7 @@ executados com uma única semente e as suas diferenças em relação à base
 não são conclusivas.
 
 Resultado observável 1: a penalidade precisa ser de pelo menos
-$\max(W_{uv})$; abaixo disso, o otimizador favorece \textit{strings}
-inválidas, e, acima, aumentar $A$ não melhora o resultado.
+$\max(W_{uv})$. Abaixo disso, o otimizador favorece \textit{strings} inválidas e, acima, aumentar $A$ não melhora o resultado.
 
 Resultado observável 2: com o mesmo número de avaliações, os otimizadores
 livres de gradiente tiveram resultados semelhantes entre si e muito
@@ -2080,8 +2037,7 @@ compara duas formas de tratar as restrições do TSP: por penalidades no
 Hamiltoniano, nos modelos M5 e M6, ou pelo próprio \mixer, que mantém o
 estado sempre no conjunto de rotas válidas, nos modelos M7 e M8. Os
 quatro modelos foram executados com $p$ de 1 a 6 em $W_4$ e em $G_{5,1}$,
-que tem 12 rotas e exige 10 \qubits nessa codificação; em $W_4$, também
-foi executado o modelo M9, que aplica o \mixer de Grover com a cidade
+que tem 12 rotas e exige 10 \qubits nessa codificação. Em $W_4$, também foi executado o modelo M9, que aplica o \mixer de Grover com a cidade
 fixa.
 
 Em $W_4$, os modelos M7, M8 e M9 mediram a rota ótima em 100\% das
@@ -2097,8 +2053,7 @@ máximo 24\% de rotas válidas e 12\% da rota ótima, e M6, no máximo 13\% e
 9\%, mesmo variando $A$ de 0,5 a 3 vezes $\max(W_{uv})$, para uma linha de
 base de 4,7\% e 1,6\% em um sorteio entre as $2^6$ \textit{strings}. Como
 os três modelos que preservam as restrições chegaram a 100\%, $W_4$ é
-simples demais para distinguir esses modelos, e a comparação entre eles
-foi feita em $G_{5,1}$. O Gráfico~\ref{graf:g5} mostra a probabilidade de
+simples demais para distinguir esses modelos, e a comparação foi feita em $G_{5,1}$. O Gráfico~\ref{graf:g5} mostra a probabilidade de
 medir a rota ótima nessa instância para cada modelo e número de camadas.
 
 \begin{grafico}[htb!]
@@ -2113,11 +2068,11 @@ medir a rota ótima nessa instância para cada modelo e número de camadas.
 \end{grafico}
 \FloatBarrier
 
-O eixo horizontal indica o número de camadas, e o vertical, a
+No Gráfico~\ref{graf:g5}, o eixo horizontal indica o número de camadas, e o vertical, a
 probabilidade de medir a rota ótima, em média entre cinco sementes, com a
 faixa de um desvio-padrão. A linha tracejada marca 8,3\%, a chance de
 obter a rota ótima sorteando uma das 12 rotas, que é a linha de base dos
-modelos M7 e M8, já que eles só produzem rotas. Os dois modelos que
+modelos M7 e M8, já que esses modelos só produzem rotas. Os dois modelos que
 preservam as restrições no \mixer cresceram com $p$ e ficaram acima dessa
 linha em todos os valores: o \mixer de troca de arestas (M7) foi de 16\%
 com $p = 1$ para 66\% com $p = 6$, e o \mixer de Grover (M8), de 11\% para
@@ -2152,7 +2107,7 @@ valores de $p$.
 
 Resultado observável 3: a penalidade sobre o número de arestas (M6) não
 garante que o mínimo do Hamiltoniano seja uma rota e, em $G_{5,1}$,
-deixou o modelo no nível da linha de base; a penalidade de subciclo (M5),
+deixou o modelo no nível da linha de base. A penalidade de subciclo (M5),
 embora correta, não teve efeito perceptível com até quatro camadas.
 
 \subsubsection{Experimento 5: Variantes do XY-QAOA}
@@ -2191,13 +2146,13 @@ Simultâneo     & sem & 17,3\% & 0,9\% & 2048 & 1827 \\ \hline
 \end{table}
 \FloatBarrier
 
-Todas as variantes com o estado de Dicke superaram a linha de base de
+Na Tabela~\ref{tab:xy}, todas as variantes com o estado de Dicke superaram a linha de base de
 rotas válidas, entre 13\% e 17\%, mas a probabilidade da rota ótima ficou
 entre 0,5\% e 2,0\%, próxima da linha de base de 0,8\%. Nessa faixa, as
 diferenças entre os \mixers não se distinguem da variação causada pelo
 próprio otimizador. Isso fica claro na comparação com e sem a penalidade
 de posição: como o Experimento~1 mostrou que os dois circuitos produzem o
-mesmo estado, as diferenças entre eles só podem vir do otimizador. Com a
+mesmo estado, as diferenças entre os dois circuitos só podem vir do otimizador. Com a
 mesma semente, o COBYLA percorre o mesmo caminho nos dois casos até a
 23.ª avaliação, quando diferenças de arredondamento separam as duas
 execuções, e as médias terminam em 2,0\% e 1,5\%. As colunas de custo
@@ -2211,8 +2166,7 @@ por isso tem custo maior.
 
 Partindo de uma única rota fixa, em vez do estado de Dicke, os
 resultados pioraram. Com o \mixer de grafo completo, cerca de 71\% das
-amostras foram rotas válidas, mas a rota ótima apareceu em no máximo
-0,6\% delas. Com o \mixer em anel, a otimização parou em ângulos nos quais
+amostras foram rotas válidas, mas a rota ótima apareceu em no máximo 0,6\% das amostras. Com o \mixer em anel, a otimização parou em ângulos nos quais
 o \mixer apenas troca cidades de posição, levando a rota inicial a outra
 rota, ou mantendo-a, sem nunca medir a rota ótima: como uma rota isolada não paga
 penalidade, qualquer mistura com outras \textit{strings} aumenta o custo
@@ -2220,7 +2174,7 @@ esperado, o que cria esse mínimo local.
 
 Resultado observável 1: com cinco cidades, nenhuma variante do XY-QAOA
 mediu a rota ótima com probabilidade claramente acima da linha de base, e
-as diferenças entre elas são da ordem da variação do otimizador.
+as diferenças entre as variantes são da ordem da variação do otimizador.
 
 Resultado observável 2: o \mixer em anel e a remoção da penalidade de
 posição reduzem o número de CNOTs e a profundidade do circuito sem
@@ -2266,9 +2220,9 @@ valor de $p$.
 \end{table}
 \FloatBarrier
 
-Nas duas instâncias, arredondar a solução da relaxação contínua já
-fornece a rota ótima, de modo que o estado inicial concentra
-probabilidade nela. Quanto menor o $\varepsilon$, mais o estado inicial se
+Na Tabela~\ref{tab:ws}, o estado inicial já concentra probabilidade na
+rota ótima nas duas instâncias, porque arredondar a solução da relaxação
+contínua fornece essa rota. Quanto menor o $\varepsilon$, mais o estado inicial se
 aproxima dessa rota, e a probabilidade final acompanha a inicial: as
 camadas do circuito acrescentaram no máximo cerca de 13 pontos percentuais ao que
 o estado inicial já fornecia. Com $\varepsilon = 0$, os \qubits cujo
@@ -2281,13 +2235,12 @@ equivalente a M5 (Experimento~1), e os resultados ficaram na mesma faixa
 dos de M5.
 
 Resultado observável 1: o desempenho do WS-QAOA é determinado
-principalmente pela qualidade da relaxação contínua; quando ela aponta a
-rota ótima, o modelo mede essa rota com alta probabilidade já no estado
+principalmente pela qualidade da relaxação contínua. Quando a relaxação aponta a rota ótima, o modelo mede essa rota com alta probabilidade já no estado
 inicial.
 
 Resultado observável 2: as camadas do QAOA acrescentaram pouco ao estado
 inicial, e o valor de $\varepsilon$ controla o compromisso entre partir
-perto da relaxação e permitir que o circuito se afaste dela.
+perto da relaxação e permitir que o circuito se afaste desse ponto.
 
 \subsubsection{Experimento 7: Comparação entre os Modelos}
 \label{sec:exp7}
@@ -2312,17 +2265,16 @@ Gráfico~\ref{graf:comparacao} mostra essa probabilidade para cada modelo.
 \end{grafico}
 \FloatBarrier
 
-Cada barra corresponde a um modelo, ordenado do maior para o menor
-resultado; o número ao lado da barra indica a média e o valor de $p$ em
-que ela foi obtida, e a linha horizontal da barra mostra um
+No Gráfico~\ref{graf:comparacao}, cada barra corresponde a um modelo,
+ordenado do maior para o menor resultado. O número ao lado da barra
+indica a média e o valor de $p$ em que a média foi obtida, e a linha horizontal da barra mostra um
 desvio-padrão. A linha tracejada marca a probabilidade de 8,3\% de
 sortear a rota ótima entre as 12 rotas. Apenas os modelos que
 restringem a busca às rotas válidas (M7 e M8) ficaram claramente acima
 dessa referência, e M10 ficou no mesmo nível. Com $\varepsilon = 0$, M10
 chegaria a 72,5\% (Tabela~\ref{tab:ws}), mas, como mostrou o
 Experimento~6, esse valor vem quase todo do estado inicial preparado a
-partir da relaxação contínua, e não do circuito; por isso, a comparação
-usa o valor base. A Tabela~\ref{tab:comparacao}
+partir da relaxação contínua, e não do circuito. Por isso, a comparação usa o valor base. A Tabela~\ref{tab:comparacao}
 completa a comparação com o número de \qubits, a taxa de rotas válidas e
 o custo de cada modelo.
 
@@ -2353,7 +2305,7 @@ M3: QAOA, cidade fixa & 16 & 4 & 0,1\% & 0,0 $\pm$ 0,0\% & 672 & 166 \\ \hline
 \end{table}
 \FloatBarrier
 
-A ordem dos modelos acompanha o quanto cada um preserva as restrições do
+Na Tabela~\ref{tab:comparacao}, a ordem dos modelos acompanha o quanto cada um preserva as restrições do
 TSP. Os modelos que só trabalham com rotas válidas (M7 e M8) lideram; o
 XY-QAOA (M4), que preserva uma das duas restrições, vem em seguida entre
 os modelos sem relaxação; e os modelos que dependem apenas de penalidades
@@ -2382,12 +2334,10 @@ teriam o maior custo de circuito em um processador real.
 Os experimentos permitem responder, em conjunto, às questões levantadas
 na Seção~\ref{sec:trabalhos} sobre as limitações do QAOA aplicado ao TSP.
 Nesta seção, os resultados são relacionados com essas limitações e com
-os trabalhos que propuseram cada variação, na ordem em que elas foram
-apresentadas: o tratamento das restrições, a penalidade, o estado
+os trabalhos que propuseram cada variação, na seguinte ordem: o tratamento das restrições, a penalidade, o estado
 inicial, a otimização dos ângulos e o custo dos circuitos.
 
-O fator que mais pesou nos resultados foi a forma de tratar as
-restrições. Quando elas ficaram apenas nas penalidades, com o \mixer X,
+O que mais pesou nos resultados foi a forma de tratar as restrições. Quando as restrições ficaram apenas nas penalidades, com o \mixer X,
 o algoritmo mediu poucas rotas: com cinco cidades, no máximo 5,4\% das
 amostras foram rotas válidas e menos de 1\% foram a rota ótima, valores
 próximos aos de um sorteio entre as \textit{strings} (Experimentos~2 e
@@ -2418,8 +2368,7 @@ em $G_{5,1}$, em que a rota ótima teve 44\% de probabilidade com $p = 4$.
 
 A penalidade se comportou como prevê \citeonline{lucas2014ising}: abaixo
 de $\max(W_{uv})$, o mínimo do Hamiltoniano deixa de ser uma rota e o
-otimizador favorece \textit{strings} inválidas; acima, o mínimo está
-correto, mas aumentar $A$ não melhorou o resultado (Experimento~3). Uma
+otimizador favorece \textit{strings} inválidas. Acima desse valor, o mínimo está correto, mas aumentar $A$ não melhorou o resultado (Experimento~3). Uma
 explicação é que penalidades maiores aumentam a diferença de energia
 entre \textit{strings} válidas e inválidas e tornam a paisagem de
 otimização mais irregular, efeito apontado na Seção~\ref{sec:introducao}
@@ -2555,8 +2504,7 @@ $\ket{\Psi^-}$ & $\ket{11}$ & $\dfrac{1}{\sqrt{2}}\left(\ket{01} - \ket{10}\righ
 Cada linha do quadro indica o estado, a entrada aplicada ao circuito de
 criação (Hadamard no primeiro \qubit seguida de CNOT) e o estado
 resultante. Os estados $\ket{\Phi^\pm}$ correlacionam valores iguais nos
-dois \qubits, e os estados $\ket{\Psi^\pm}$, valores opostos; o sinal entre
-os termos diferencia os pares. Em todos os casos, nenhum dos \qubits tem um
+dois \qubits, e os estados $\ket{\Psi^\pm}$, valores opostos. O sinal entre os termos diferencia os pares. Em todos os casos, nenhum dos \qubits tem um
 estado próprio, o que caracteriza o emaranhamento descrito na
 Seção~\ref{sec:emaranhamento} \cite{nielsen2010quantum}.
 
@@ -2634,7 +2582,7 @@ Toffoli
 \FloatBarrier
 
 As portas de Pauli e de fase atuam sobre um único \qubit e correspondem a
-rotações da Esfera de Bloch; a Hadamard leva os estados da base
+rotações da Esfera de Bloch. A Hadamard leva os estados da base
 computacional a superposições e é a porta que prepara o estado inicial do
 QAOA. A CNOT e a Toffoli atuam sobre dois e três \qubits, e a CNOT, junto
 com as rotações de um \qubit, é suficiente para construir qualquer
@@ -2686,9 +2634,11 @@ As coordenadas estão na ordem das cidades $0, 1, \ldots, n-1$, e cada
 elemento $W_{uv}$ da matriz é a distância euclidiana entre as cidades $u$
 e $v$, arredondada para o inteiro mais próximo. A semente é igual a
 $1000n + k$ e alimenta o gerador de números pseudoaleatórios da
-biblioteca NumPy, que sorteia as coordenadas; quando a instância sorteada
-não atende aos critérios da Seção~\ref{sec:protocolo}, o sorteio continua
-com o mesmo gerador até encontrar uma que atenda. Para repetir os
+biblioteca NumPy, que sorteia as coordenadas. A instância só é aceita se
+não houver distância zero entre cidades diferentes, se a rota ótima for
+única e se a segunda melhor rota custar pelo menos uma unidade a mais.
+Caso contrário, o sorteio continua com o mesmo gerador até encontrar uma
+instância que atenda a esses critérios. Para repetir os
 experimentos, as instâncias podem ser geradas novamente pela função
 \texttt{criar\_instancias} do arquivo \texttt{qaoa\_tsp/cenarios.py}, no
 repositório do código, ou lidas diretamente do arquivo
