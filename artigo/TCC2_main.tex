@@ -1084,68 +1084,53 @@ todas foram implementadas e comparadas sobre as mesmas instâncias do TSP.
 \label{sec:metodos}
 
 Esta seção descreve como a pesquisa foi conduzida. Inicialmente,
-apresenta-se o enquadramento metodológico do trabalho; em seguida,
-descrevem-se o ambiente de simulação, a implementação do QAOA e das variações avaliadas e o processo de experimentação, que reúne as instâncias, os parâmetros, os experimentos e as métricas usados para comparar as variações.
+apresenta-se a metodologia de pesquisa. Em seguida, descrevem-se o
+ambiente de simulação, os modelos avaliados e o planejamento dos
+experimentos, com as instâncias, a configuração base, os experimentos e
+as métricas.
 
 \subsection{Metodologia de Pesquisa}
+\label{sec:metodologia}
+
 A metodologia segue as classificações de \citeonline{gil2008metodos} e
-\citeonline{creswell2021pesquisa}, que caracterizam uma pesquisa quanto à
-natureza, à abordagem, aos objetivos, aos procedimentos e à técnica de
-coleta de dados. O Quadro~\ref{quad:metodologia} resume esse
-enquadramento.
-
-\begin{quadro}[htb!]
-\caption{Enquadramento metodológico da pesquisa}
-\label{quad:metodologia}
-\centering
-\footnotesize
-\sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.4}%
-\begin{tabular}{|L{4.2cm}|L{9.2cm}|}
-\hline
-\textbf{Dimensão} & \textbf{Classificação} \\ \hline
-Natureza & Aplicada \\ \hline
-Abordagem & Mista (qualitativa e quantitativa) \\ \hline
-Objetivos & Exploratória e experimental \\ \hline
-Procedimentos & Pesquisa bibliográfica e experimental \\ \hline
-Técnica de coleta de dados & Levantamento bibliográfico sistemático e extração de métricas dos experimentos em simulação \\ \hline
-\end{tabular}}%
-\begin{minipage}{\wd\figbox}
-\usebox{\figbox}\par\smallskip
-\fonte{Adaptado de \citeonline{gil2008metodos} e \citeonline{creswell2021pesquisa}.}
-\end{minipage}
-\end{quadro}
-\FloatBarrier
-
-Quanto à natureza, a pesquisa é aplicada, porque se volta a um problema
-específico, a resolução do TSP por meio do QAOA, e busca gerar
-conhecimento para essa aplicação \cite{gil2008metodos,prodanov2013metodologia}. A abordagem é mista, pois qualitativamente corresponde à revisão bibliográfica descrita na Seção~\ref{sec:processo-pesquisa}, a partir da
-qual as variações do QAOA foram selecionadas e comparadas, e 
-quantitativamente, que corresponde aos experimentos em simulação, nos quais o número
-de cidades, a variação do algoritmo e seus parâmetros são alterados de
-forma controlada e os resultados são medidos através de métricas \cite{creswell2021pesquisa}.
-
-Quanto aos objetivos, a pesquisa é exploratória, pois não há uma sistematização consolidada sobre
-o QAOA aplicado ao TSP e a revisão bibliográfica busca reunir as abordagens existentes. A pesquisa
-também é experimental, pois cada alteração do algoritmo é comparada com uma
-mesma implementação de referência e com a solução exata do problema
-\cite{gil2008metodos}. Os procedimentos acompanham essas duas etapas,
-bibliográfica e experimental, além da coleta de dados: na bibliográfica, os
-dados vêm do levantamento nas bases consultadas; na experimental, das métricas
-registradas em cada execução dos experimentos.
+\citeonline{creswell2021pesquisa}, resumidas no
+Apêndice~\ref{ap:metodologia}. Quanto à natureza, a pesquisa é aplicada,
+porque se volta a um problema específico, a resolução do TSP por meio do
+QAOA \cite{gil2008metodos,prodanov2013metodologia}. A abordagem é mista:
+a parte qualitativa corresponde à revisão bibliográfica da
+Seção~\ref{sec:processo-pesquisa}, a partir da qual as variações do QAOA
+foram selecionadas, e a parte quantitativa, aos experimentos em simulação,
+nos quais o número de cidades, a variação do algoritmo e os parâmetros são
+alterados de forma controlada e os resultados são medidos por métricas
+\cite{creswell2021pesquisa}. Quanto aos objetivos, a pesquisa é
+exploratória, pois não há uma sistematização consolidada sobre o QAOA
+aplicado ao TSP, e experimental, pois cada variação do algoritmo é
+comparada com uma mesma implementação de referência e com a solução exata
+do problema \cite{gil2008metodos}. Os procedimentos acompanham essas duas
+etapas: na bibliográfica, os dados vêm do levantamento nas bases
+consultadas, e, na experimental, das métricas registradas em cada
+execução.
 
 \subsection{Ambiente de Simulação}
 \label{sec:ambiente}
 
-Os circuitos foram construídos e simulados no \textit{Qiskit} 2.5.1
-\cite{javadi2024qiskit}, com Python 3.10.12, NumPy 2.2.6 e SciPy 1.15.3
-\cite{virtanen2020scipy}. Durante a otimização, o valor esperado da
-Equação~\ref{eq:fp} é calculado pela primitiva \textit{StatevectorEstimator}, que opera sobre o vetor de estado e
-fornece o valor exato, sem ruído de amostragem. Após o processo de otimização,
-o circuito com os ângulos finais é amostrado pela primitiva
-\textit{StatevectorSampler}, e essas amostras são a base para as métricas de
-desempenho. Os experimentos correspondem, portanto, a um cenário ideal,
-sem ruído de \hardware para isolar o comportamento do algoritmo.
+Os circuitos foram construídos e simulados no \textit{Qiskit}
+\cite{javadi2024qiskit}, versão 2.5.1, com Python 3.10.12, NumPy 2.2.6 e
+SciPy 1.15.3 \cite{virtanen2020scipy}. Durante a otimização, o valor
+esperado da Equação~\ref{eq:fp} é calculado pela primitiva
+\textit{StatevectorEstimator}, que opera sobre o vetor de estado e fornece
+o valor exato, sem ruído de amostragem. Após o processo de otimização, o
+circuito com os ângulos finais é amostrado pela primitiva
+\textit{StatevectorSampler}, e essas amostras são a base para as métricas
+de desempenho. Os experimentos correspondem, portanto, a um cenário ideal,
+sem ruído de \hardware, para isolar o comportamento do algoritmo. As
+execuções foram feitas em uma máquina virtual Linux com dois núcleos de um
+processador AMD Ryzen 7 5700X3D e 4~GB de memória, com duas execuções em
+paralelo. O tempo medido serve para comparar os modelos entre si, mas não
+indica quanto tempo o mesmo circuito levaria em um processador quântico,
+porque o custo de simular um vetor de estado dobra a cada \qubit
+acrescentado, enquanto, em um processador quântico, o tempo depende do
+número de portas e de medições \cite{nielsen2010quantum}.
 
 % O \textit{Qiskit} oferece duas primitivas de simulação, usadas em
 % momentos diferentes de cada execução. Durante a execução dos
@@ -1165,16 +1150,7 @@ sem ruído de \hardware para isolar o comportamento do algoritmo.
 % configurações se devem apenas ao estado inicial, ao \mixer, à codificação
 % e aos parâmetros, e não a erros do \hardware \cite{preskill2018quantum}.
 
-Os experimentos foram feitos em uma máquina virtual Linux com dois núcleos
-de um processador AMD Ryzen 7 5700X3D e 4~GB de memória, com duas
-execuções em paralelo. Esse ambiente influencia apenas o tempo
-registrado em cada execução. O tempo medido corresponde ao custo de
-simular o circuito nesse computador e é útil para comparar os experimentos. Contudo, não indica quanto tempo o mesmo circuito levaria em um processador quântico, porque o custo de simular um vetor de estado
-dobra a cada \qubit acrescentado, enquanto, em um processador quântico, o
-tempo de execução depende do número de portas e de medições do circuito
-\cite{nielsen2010quantum}.
-
-\subsection{Modelos Avaliados dos Experimentos}
+\subsection{Modelos Avaliados nos Experimentos}
 \label{sec:referencia}
 
 % A codificação de referência de \citeonline{lucas2014ising} baseia-se em $n^2$ \qubits e o \qubit de índice $i \cdot n + t$ indica se a cidade $i$ ocupa a posição $t$. O
@@ -1203,26 +1179,26 @@ tempo de execução depende do número de portas e de medições do circuito
 % deste trabalho usam a versão corrigida, e a anterior ficou apenas para o
 % teste de equivalência com a referência.
 
-Com base nos trabalhos relacionados e na implementação de referência apresentada por \citeonline{lucas2014ising}, foram organizados os experimentos em dez modelos conforme Quadro~\ref{quad:modelos}.
-
-
-GILBERTO: os modelos abaixo precisam ser melhoradas a sua descrição. Não pode haver escrita repetida! se está em trabalhos relacionados, não fale novamente aqui. Há um espaço bem grande para reduzir o texto, pois tem muita coisa já escrita em trabalhos relacionados.
+Com base nos trabalhos da Seção~\ref{sec:trabalhos} e no código de
+referência \cite{muller2026referencia}, que usa a formulação de
+\citeonline{lucas2014ising}, foram definidos dez modelos, apresentados no
+Quadro~\ref{quad:modelos}.
 
 \begin{quadro}[htb!]
 \caption{Modelos avaliados nos experimentos}
 \label{quad:modelos}
 \centering
-\scriptsize
+\footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.3}%
-\begin{tabular}{|C{0.9cm}|L{2.2cm}|L{1.9cm}|L{1.7cm}|L{2.4cm}|L{3.6cm}|}
+\begin{tabular}{|C{1.2cm}|L{2.2cm}|L{1.9cm}|L{1.8cm}|L{2.4cm}|L{3.2cm}|}
 \hline
 \textbf{Modelo} & \textbf{Codificação (\textit{qubits})} & \textbf{Estado inicial}
 & \textbf{\textit{Mixer}} & \textbf{Hamiltoniano} & \textbf{Base} \\ \hline
 M1 & posições ($n^2$) & Hadamard & X & Lucas & \citeonline{farhi2014qaoa} \\ \hline
-M2 & posições ($n^2$) & Dicke & XY completo & Lucas & \citeonline{wang2020xy} \\ \hline
+M2 & posições ($n^2$) & Dicke & XY completo (particionado) & Lucas & \citeonline{wang2020xy} \\ \hline
 M3 & cidade fixa ($(n-1)^2$) & Hadamard & X & Lucas & \citeonline{farhi2014qaoa}; \citeonline{lucas2014ising} \\ \hline
-M4 & cidade fixa ($(n-1)^2$) & Dicke & XY completo & Lucas & \citeonline{wang2020xy} \\ \hline
+M4 & cidade fixa ($(n-1)^2$) & Dicke & XY completo (particionado) & Lucas & \citeonline{wang2020xy} \\ \hline
 M5 & arestas ($n(n-1)/2$) & Hadamard & X & custo, grau e subciclo & \citeonline{ruan2020qaoa} \\ \hline
 M6 & arestas ($n(n-1)/2$) & Hadamard & X & custo e número de arestas & \citeonline{gong2022hamilton} \\ \hline
 M7 & arestas ($n(n-1)/2$) & rotas válidas & troca de arestas & custo & \citeonline{ruan2020qaoa} \\ \hline
@@ -1237,30 +1213,30 @@ M10 & arestas ($n(n-1)/2$) & relaxação contínua & adaptado ao estado inicial 
 \end{quadro}
 \FloatBarrier
 
-Observa-se pelo quadro que, ao fixar a cidade 0 na posição 0, equivale a substituir essas variáveis
-pelos seus valores no Hamiltoniano de \citeonline{lucas2014ising} reduzindo o circuito em
-$(n-1)^2$ \qubits. Na codificação por arestas da Equação~\ref{eq:harestas}, a penalidade de grau usa o mesmo $A$, e a restrição de subciclo é representada por $C$, que objetiva evitar subciclos. Nesse modelo, com seis cidades, penaliza-se subgrafos com três cidades, que são subciclos possíveis com grau 2.
-
-Os modelos M1 e M2 correspondem às duas configurações do código de
-referência e representam, respectivamente, o QAOA e o XY-QAOA na
-codificação de \citeonline{lucas2014ising}. Os modelos M3 e M4 repetem
-essas duas configurações fixando a cidade 0 na primeira posição da rota.
-Como todo ciclo pode começar por qualquer cidade, essa escolha não exclui
-nenhuma rota e elimina as $n$ representações equivalentes de um mesmo
-ciclo \cite{lucas2014ising}. As variáveis da cidade 0 e da posição 0
-deixam de ser \qubits e são substituídas pelos seus valores no
-Hamiltoniano de Lucas, e o circuito passa de $n^2$ para $(n-1)^2$
-\qubits. Com quatro cidades, por exemplo, o circuito passa de 16 para 9 \qubits.
-
-Já os modelos M5 a M8 e M10 usam a codificação por arestas da
-Equação~\ref{eq:harestas}, em que cada \qubit indica se uma aresta faz
-parte da rota. No modelo M5, o Hamiltoniano soma o custo das arestas
-escolhidas, a penalidade de grau, com o mesmo valor de $A$ usado na
-codificação por posições, e uma penalidade de subciclo. Como a restrição
-de subciclo de \citeonline{dantzig1954solution} é uma desigualdade, esta
-não pode ser escrita diretamente como um termo quadrático. Com o grau 2
-imposto, porém, um subconjunto de cidades só viola essa restrição quando
-as suas arestas formam um ciclo fechado. 
+O Quadro~\ref{quad:modelos} mostra que os modelos diferem na codificação,
+no estado inicial, no \mixer e no Hamiltoniano. Os modelos M1 e M2 são as
+duas configurações do código de referência, o QAOA e o XY-QAOA na
+codificação de \citeonline{lucas2014ising}, com o \mixer XY aplicado par a
+par (particionado). Os modelos M3 e M4 repetem essas configurações com a
+cidade 0 fixa na primeira posição. Como todo ciclo pode começar por
+qualquer cidade, essa escolha não exclui nenhuma rota, e as variáveis da
+cidade 0 e da posição 0 deixam de ser \qubits, de modo que o circuito
+passa de $n^2$ para $(n-1)^2$ \qubits, por exemplo de 16 para 9 com quatro
+cidades \cite{lucas2014ising}. Os modelos M5 a M8 e M10 usam a
+codificação por arestas da Equação~\ref{eq:harestas}. Em M5, a penalidade
+de subciclo descrita na Seção~\ref{sec:tsp} usa $C = n\max(W_{uv})$ e só
+tem efeito com seis cidades, quando dois triângulos podem cobrir todas as
+cidades. Em M6, as penalidades de grau e de subciclo dão lugar à
+penalidade de \citeonline{gong2022hamilton} sobre o número total de
+arestas. Como a decomposição dos \mixers de M7, M8 e M9 em portas não faz
+parte do objetivo deste trabalho, esses \mixers foram aplicados como
+matrizes montadas a partir da lista de rotas válidas. Isso impede contar as suas portas e limita esses modelos a 10 \qubits,
+porque a matriz cresce com o quadrado do vetor de estado: com 10 \qubits,
+ocupa 16~MB, e, com os 15 \qubits da codificação por arestas com seis
+cidades, ocuparia 16~GB. Em M10, a solução contínua
+do WS-QAOA vem do problema da codificação por arestas com o custo e a
+penalidade de grau, resolvido com o SciPy, e o valor base de
+$\varepsilon$ é 0,25.
 
 % Por isso, a penalidade foi aplicada como $C \prod_{e} x_e$ sobre as arestas de cada ciclo que pode se
 % formar em um subconjunto de 3 a $n/2$ cidades, com $C = n\max(W_{uv})$,
@@ -1273,30 +1249,6 @@ as suas arestas formam um ciclo fechado.
 % esse termo só aparece com seis cidades, quando dois triângulos podem
 % cobrir todos os vértices.
 
-Em relação ao modelo M6, usa-se a mesma codificação com o Hamiltoniano de
-\citeonline{gong2022hamilton}, no qual as penalidades de grau e de
-subciclo são substituídas por um único termo $A\left(\sum x_{ij} -
-n\right)^2$, que exige apenas que a rota tenha $n$ arestas. Os modelos M7,
-M8 e M9 restringem toda a evolução às rotas válidas. Os três partem da
-superposição uniforme de todas as rotas e usam como Hamiltoniano apenas o custo, sem
-penalidades, porque o \mixer nunca leva o estado para fora desse
-conjunto. Em M7, o \mixer segue \citeonline{ruan2020qaoa}, que liga duas rotas quando uma pode
-ser obtida da outra pela troca de duas arestas. Em M8 e M9, o \mixer é a
-reflexão de Grover de \citeonline{bartschi2020grover}, aplicada na
-codificação por arestas e na de cidade fixa, respectivamente. Como a
-decomposição desses operadores em portas não faz parte do objetivo deste
-trabalho, eles foram aplicados como matrizes unitárias montadas a partir
-da lista de rotas válidas. O simulador aceita esse recurso, mas o tamanho
-da matriz limita esses modelos a 10 \qubits, pois uma matriz de
-$2^{10} \times 2^{10}$ elementos ocupa 16~MB, e impede contar as
-portas dos seus circuitos.
-
-O modelo M10 é o WS-QAOA descrito por \citeonline{egger2021warmstart} na
-Seção~\ref{sec:analise-trabalhos}. A relaxação contínua usada para preparar o
-estado inicial é o próprio problema da codificação por arestas, com o
-custo e a penalidade de grau, em que as variáveis podem assumir qualquer
-valor entre 0 e 1. 
-
 % Esse problema é convexo e foi resolvido com o SciPy.
 % Cada valor $c_i$ obtido é limitado ao intervalo $[\varepsilon, 1 -
 % \varepsilon]$ e convertido no ângulo $\theta_i = 2\arcsin\sqrt{c_i}$ da
@@ -1304,86 +1256,34 @@ valor entre 0 e 1.
 % Hamiltoniano de custo é o mesmo de M5, e o valor base de $\varepsilon$ é
 % 0,25, variado no Experimento~6.
 
-Além dos dez modelos, foram experimentados quatro variantes do modelo M4, para
-avaliar escolhas internas do XY-QAOA discutidas por
-\citeonline{wang2020xy}: o \mixer em anel, que liga apenas \qubits de
-cidades vizinhas em cada posição; o \mixer simultâneo, que aplica a
-exponencial exata do Hamiltoniano XY em vez do produto das exponenciais
-de cada par; o estado inicial formado por uma única rota fixa, no lugar do
-estado de Dicke; e o Hamiltoniano sem a penalidade de posição, que o par
-Dicke e XY já satisfaz por construção.
+Além dos dez modelos, foram experimentadas quatro variantes de M4, para
+avaliar escolhas do XY-QAOA discutidas por \citeonline{wang2020xy}: o
+\mixer em anel, o \mixer simultâneo, o estado inicial formado por uma
+única rota fixa, no lugar do estado de Dicke, e o Hamiltoniano sem a
+penalidade de posição, que o par Dicke e XY já satisfaz.
 
 \subsection{Planejamento dos Experimentos}
 \label{sec:protocolo}
 
-O processo de experimentação define quais instâncias de problemas os modelos
-foram executados, com quais parâmetros, quais fatores foram avaliados em
-cada experimento e como as métricas foram medidas. Nesta seção,
-apresentam-se, nessa ordem, as instâncias do TSP, a configuração base de
-parâmetros, os experimentos realizados e as métricas registradas em cada
-execução.
+Esta seção apresenta as instâncias do TSP usadas nos experimentos, a
+configuração base de parâmetros, os sete experimentos e as métricas usadas
+na análise.
 
-GILBERTO: É UM QUADRO! Só é tabela quando é os dados são numéricos
-
-\begin{table}[htb!]
-\caption{Instâncias dos problemas}
-\label{tab:instancias}
-\centering
-\footnotesize
-\sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}%
-\begin{tabular}{lcccccc}
-\hline
-\textbf{Instância} & \textbf{Cidades} & \textbf{\textit{Qubits}} ($n^2$ / fixa / arestas)
-& \textbf{Rotas} & \textbf{Ótimo} & \textbf{Segunda melhor} & \textbf{Origem} \\ \hline
-$W_3$ & 3 & 9 / 4 / 3 & 1 & 12 & -- & referência \\
-$W_4$ & 4 & 16 / 9 / 6 & 3 & 16 & 19 & referência \\
-$G_{4,1}$, $G_{4,2}$, $G_{4,3}$ & 4 & 16 / 9 / 6 & 3 & 21, 22, 22 & 22, 23, 23 & gerada \\
-$G_{5,1}$, $G_{5,2}$, $G_{5,3}$ & 5 & 25 / 16 / 10 & 12 & 18, 24, 13 & 19, 25, 14 & gerada \\
-$G_{6,1}$, $G_{6,2}$, $G_{6,3}$ & 6 & 36 / 25 / 15 & 60 & 27, 18, 28 & 30, 19, 29 & gerada \\ \hline
-\end{tabular}}%
-\medskip
-\begin{minipage}{\wd\figbox}
-\usebox{\figbox}\par\medskip
-\fonte{Elaborado pelo autor.}
-\end{minipage}
-\end{table}
-\FloatBarrier
-
-GILBERTO: coloque referência da citação de referência
-As instâncias $W_3$ e $W_4$ foram obtidas a partir da implementação de referência, com as matrizes:
-
-\begin{equation}
-W_3 = \begin{pmatrix} 0&2&3\\ 2&0&7\\ 3&7&0 \end{pmatrix},
-\qquad
-W_4 = \begin{pmatrix} 0&2&3&4\\ 2&0&7&5\\ 3&7&0&6\\ 4&5&6&0 \end{pmatrix}.
-\label{eq:instancias}
-\end{equation}
-\myequations{Matrizes de distância das instâncias da referência}%
-
-$W_3$ tem um único ciclo, portanto toda rota válida é ótima, e serve para
-medir viabilidade do modelo. $W_4$ tem três rotas: a ótima, de custo 16,
-e duas de mesmo custo, 19. As demais foram geradas com pontos
-inteiros em um quadrado $10 \times 10$ e distâncias arredondadas, com
-semente fixa, exigindo ótimo único e diferença de pelo menos uma
-unidade para a segunda melhor rota. As coordenadas e as matrizes estão no
-Apêndice~\ref{ap:instancias}. Como o limite de simulação adotado
-foi de 16 \qubits em função de memória RAM, as instâncias de cinco cidades só entram na
-codificação por arestas e na de cidade fixa, e as de seis cidades só são consideradas no modelo de
+As instâncias $W_3$ e $W_4$ foram obtidas a partir do código de
+referência \cite{muller2026referencia}. $W_3$ tem um único ciclo,
+portanto toda rota válida é ótima, e serve para medir a viabilidade do
+modelo. $W_4$ tem três rotas: a ótima, de custo 16, e duas de mesmo custo,
+19. As demais instâncias, chamadas de $G_{n,k}$, foram geradas para $n$
+de quatro a seis cidades, com $k = 1, 2, 3$, a partir de pontos de
+coordenadas inteiras sorteados em um quadrado $10 \times 10$ e distâncias euclidianas
+arredondadas, como nas instâncias aleatórias usadas em estudos
+experimentais do TSP \cite{johnson2002experimental}, exigindo ótimo único
+e diferença de pelo menos uma unidade para a segunda melhor rota. Os dados de todas as instâncias e o número de \qubits de cada uma em
+cada codificação estão no Apêndice~\ref{ap:instancias}. Como o limite de
+simulação adotado foi de 16 \qubits, em função do tempo de simulação, as
+instâncias de cinco cidades só entram na codificação por arestas e na de
+cidade fixa, e as de seis cidades só são consideradas no modelo de
 arestas, que é onde a restrição de subciclo ocorre.
-
-A configuração de referência tem os seguintes parâmetros: $p = 4$,
-$A = 1{,}5\max(W_{uv})$, COBYLA com até 300 avaliações, ângulos iniciais
-sorteados em $[-\pi, \pi]$ e 8192 \textit{shots}. Cada configuração executa
-com as sementes 42, 7, 13, 21 e 99, que fixam os ângulos iniciais e a
-amostragem, e os resultados são dados por média e desvio-padrão. Nas configurações com 15 ou 16 \qubits, usaram-se as três primeiras. Cada experimento altera um único parâmetro em relação a essa
-configuração, conforme o Quadro~\ref{quad:experimentos}.
-
-GILBERTO: o que são as três primeiras? se vc aplicou a média e desvio-padrão, precisas deixar claro qual foi o tamanho da amostra
-
-
-
-
 
 % O número de cidades usado em cada codificação foi limitado pelo custo da
 % simulação. Um simulador de vetor de estado guarda uma amplitude complexa
@@ -1414,74 +1314,40 @@ GILBERTO: o que são as três primeiras? se vc aplicou a média e desvio-padrão
 % Quadro~\ref{quad:parametros}, com o papel de cada parâmetro e o motivo do
 % valor escolhido.
 
-A seguir, apresenta-se na Quadro \ref{quad:parametros}, os parâmetros utilizados nos modelos.
-
-\begin{quadro}[htb!]
-\caption{Cenários de experimentos}
-\label{quad:parametros}
-\centering
-\scriptsize
-\sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.3}%
-\begin{tabular}{|L{2.3cm}|L{4.4cm}|L{1.9cm}|L{4.6cm}|}
-\hline
-\textbf{Parâmetro} & \textbf{O que controla} & \textbf{Valor} & \textbf{Motivo} \\ \hline
-Camadas ($p$) & Quantas vezes o par de operadores de custo e de mistura é aplicado (Equação~\ref{eq:fp}). & 4 & Valor intermediário: com mais camadas o QAOA pode se aproximar do ótimo, mas o circuito fica mais profundo e o otimizador precisa ajustar $2p$ ângulos. \\ \hline
-Penalidade ($A$) & Peso das restrições no Hamiltoniano (Equação~\ref{eq:htsp}). & $1{,}5\max(W_{uv})$ & Precisa ser maior que $B\max(W_{uv})$ para que o mínimo seja uma rota; a margem de 50\% evita que as penalidades dominem o custo. \\ \hline
-Otimizador & Método que ajusta os ângulos $\gamma$ e $\beta$. & COBYLA & Livre de gradiente e adequado a paisagens não convexas. \\ \hline
-Avaliações & Número máximo de cálculos do valor esperado durante a otimização. & 300 & Limita o tempo de cada execução e é igual para todos os modelos, o que torna a comparação justa. \\ \hline
-Ângulos iniciais & Ponto de partida do otimizador. & sorteados em $[-\pi, \pi]$ & A paisagem tem muitos mínimos locais, e o sorteio evita favorecer um ponto de partida. \\ \hline
-\textit{Shots} & Número de amostras da medição final. & 8192 & Estima uma probabilidade com desvio-padrão abaixo de 0,6 ponto percentual. \\ \hline
-Sementes & Sorteio dos ângulos iniciais e das amostras. & 42, 7, 13, 21 e 99 & Repetir cada configuração mostra quanto o resultado varia com o ponto de partida e permite reproduzir as execuções. \\ \hline
-Regularização ($\varepsilon$), só em M10 & Quanto o estado inicial do WS-QAOA pode se aproximar da relaxação contínua (Seção~\ref{sec:analise-trabalhos}). & 0,25 & Valor intermediário entre partir da relaxação ($\varepsilon = 0$) e partir da superposição uniforme ($\varepsilon = 0{,}5$). \\ \hline
-\end{tabular}}%
-\begin{minipage}{\wd\figbox}
-\usebox{\figbox}\par\smallskip
-\fonte{Elaborado pelo autor, com base em \citeonline{farhi2014qaoa} e \citeonline{lucas2014ising}.}
-\end{minipage}
-\end{quadro}
-\FloatBarrier
-
-GILBERTO: explique um pouco melhor a questão do desvio-padrão!
-
-Conforme apresentado no qadro, o número de camadas e os ângulos do circuito são os parâmetros centrais
-do QAOA: \citeonline{farhi2014qaoa} mostram que, com ângulos ótimos, o
-valor esperado melhora à medida que $p$ cresce, e \citeonline{zhou2020qaoa}
-observam que encontrar esses ângulos fica mais difícil com $p$ maior,
-porque o otimizador passa a trabalhar com mais variáveis e com mais
-mínimos locais. A penalidade $A$ segue a condição de
-\citeonline{lucas2014ising} descrita na Seção~\ref{sec:tsp}. O número de
-avaliações limita o trabalho do otimizador e foi fixado em 300 para todos
-os modelos. Assim, as diferenças entre os modelos não vêm de um deles ter
-recebido mais tempo de otimização. O número de \textit{shots} define a
-precisão das probabilidades estimadas: a fração $\hat{p}$ de amostras em
-uma rota tem desvio-padrão $\sqrt{\hat{p}(1-\hat{p})/N}$, que, com
-$N = 8192$, não passa de 0,55 ponto percentual. Por fim, como os ângulos
-iniciais são sorteados, o resultado de uma única execução depende do
-ponto de partida. Por isso, cada configuração foi executada com cinco
-sementes, e os resultados são apresentados pela média e pelo
-desvio-padrão entre elas. Nas configurações com 15 ou 16 \qubits, em que
-cada execução leva minutos, usaram-se as três primeiras sementes.
-
-Com a configuração base definida, os experimentos foram organizados para
-responder, cada um, a uma pergunta sobre o algoritmo, variando um único
-fator e mantendo os demais na configuração base. O
-Quadro~\ref{quad:experimentos} apresenta os sete experimentos.
+Para isolar o efeito de cada escolha, foi definida uma configuração base,
+que repete os parâmetros do código de referência: $p = 4$,
+$A = 1{,}5\max(W_{uv})$ e $B = 1$ na Equação~\ref{eq:htsp}, otimizador
+COBYLA \cite{powell1994cobyla} com até 300 avaliações, ângulos iniciais
+sorteados em $[-\pi, \pi]$ e 8192 \textit{shots}. O papel de cada
+parâmetro e o motivo do valor escolhido estão no
+Apêndice~\ref{ap:parametros}. Cada configuração foi executada cinco vezes,
+com as sementes 42, 7, 13, 21 e 99, que fixam os ângulos iniciais e a
+amostragem. Nas configurações com 15 ou 16 \qubits, em que cada execução
+leva minutos, foram feitas apenas três execuções, com as sementes 42, 7 e
+13. Os resultados são apresentados pela média dessas execuções e pelo
+desvio-padrão amostral, calculado sobre as mesmas $n = 5$ ou $n = 3$
+execuções. Como as execuções de uma mesma configuração diferem apenas
+pela semente, esse desvio mostra quanto o resultado muda conforme o
+ângulo inicial sorteado. O erro causado pela amostragem é menor: com 8192
+\textit{shots}, a probabilidade estimada de uma rota se afasta da exata
+em menos de 0,6 ponto percentual. Cada experimento responde a uma
+pergunta sobre o algoritmo e altera um único parâmetro em relação à
+configuração base, conforme o Quadro~\ref{quad:experimentos}.
 
 \begin{quadro}[htb!]
 \caption{Configuração dos experimentos}
 \label{quad:experimentos}
 \centering
-\scriptsize
+\footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.3}%
-\begin{tabular}{|L{1.6cm}|L{3.1cm}|L{1.4cm}|L{1.8cm}|L{3.1cm}|C{1.7cm}|}
+\begin{tabular}{|L{2.1cm}|L{3.2cm}|L{1.4cm}|L{1.9cm}|L{3.0cm}|C{1.7cm}|}
 \hline
 \textbf{Experimento} & \textbf{Pergunta} & \textbf{Modelos} & \textbf{Instâncias} & \textbf{Parâmetro variado} & \textbf{Execuções} \\ \hline
 1 & A simulação e a amostragem se comportam como a teoria prevê? & todos & todas & número de \textit{shots} (1024 a 16384) & todas, mais 50 reamostragens \\ \hline
-2 & Qual é o efeito do estado inicial, do \mixer e do número de camadas? & M1 a M4 & $W_3$, $W_4$, $G_4$, $G_5$ & $p$ (1 a 8); combinação de estado inicial e \mixer; instância & 250 \\ \hline
-3 & Como a penalidade, o otimizador, o número de avaliações e o ponto inicial afetam o resultado? & M1 a M4 & $W_3$, $W_4$ & $A$ (0,5 a 3 vezes $\max(W_{uv})$); otimizador; avaliações (50 a 600); ponto inicial & 288 \\ \hline
-4 & Preservar as restrições no \mixer melhora o resultado na codificação por arestas? & M5 a M9 & $W_4$, $G_{5,1}$, $G_6$ & $p$ (1 a 6); $A$ em M6 & 263 \\ \hline
+2 & Qual é o efeito do estado inicial, do \mixer e do número de camadas? & M1 a M4 & $W_3$, $W_4$, $G_{4,k}$, $G_{5,k}$ & $p$ (1 a 8); combinação de estado inicial e \mixer; instância & 250 \\ \hline
+3 & Como a penalidade, o otimizador, o número de avaliações e o ponto inicial afetam o resultado? & M1 a M4 & $W_3$, $W_4$ & $A$ (0,5 a 3 vezes $\max(W_{uv})$); otimizador; avaliações (50 a 600); ângulos iniciais & 288 \\ \hline
+4 & Preservar as restrições no \mixer melhora o resultado na codificação por arestas? & M5 a M9 & $W_4$, $G_{5,1}$, $G_{6,k}$ & $p$ (1 a 6); $A$ em M6 & 263 \\ \hline
 5 & As variantes do XY-QAOA mudam o resultado? & M4 e variantes & $G_{5,1}$ & \mixer, estado inicial e Hamiltoniano & 36 \\ \hline
 6 & Quanto o WS-QAOA depende da relaxação contínua? & M10 & $W_4$, $G_{5,1}$ & $\varepsilon$ (0 a 0,5) e $p$ & 120 \\ \hline
 7 & Qual modelo encontra a rota ótima com maior probabilidade? & M3 a M8 e M10 & $G_{5,1}$ & melhor $p$ de cada modelo & resultados dos anteriores \\ \hline
@@ -1493,109 +1359,43 @@ Quadro~\ref{quad:experimentos} apresenta os sete experimentos.
 \end{quadro}
 \FloatBarrier
 
-GILBERTO: podes resumir isso! é muito texto (vc está abusando de LLM)
+O Quadro~\ref{quad:experimentos} mostra que o Experimento~1 verifica a
+própria simulação, os Experimentos~2 e 3 avaliam as configurações do
+código de referência, os Experimentos~4 a 6 avaliam as variações da
+Seção~\ref{sec:trabalhos}, e o Experimento~7 compara os modelos em
+$G_{5,1}$, a maior instância em que quase todos cabem no limite de
+\qubits. Ficam de fora apenas M1 e M2, que exigiriam 25 \qubits, e M9,
+cuja matriz teria 16 \qubits. O Experimento~3 usa $W_3$ e $W_4$, as
+instâncias mais baratas de simular, e os otimizadores e as estratégias de
+ângulo inicial comparados nesse experimento estão no
+Apêndice~\ref{ap:parametros}. Como algumas
+configurações da base aparecem em mais de um experimento, o total de
+execuções distintas foi de 934.
 
+Em cada execução foram registradas métricas da qualidade da solução e do
+custo do circuito, descritas no Apêndice~\ref{ap:metricas}. As duas
+principais são a taxa de rotas válidas, fração das amostras que são rotas,
+e a probabilidade da rota ótima, fração das amostras na melhor rota, que é
+a forma como \citeonline{ruan2020qaoa} e \citeonline{gong2022hamilton}
+relatam os seus resultados. Rotas que diferem apenas pelo ponto de partida
+ou pelo sentido são contadas como a mesma rota. Como cada modelo trabalha
+em um espaço de busca diferente, essas métricas são comparadas com a
+chance de acerto de um sorteio uniforme nesse espaço, chamada de linha de
+base aleatória. Um circuito com $q$ \qubits pode medir $2^q$
+\textit{strings}, e, nos modelos com o estado inicial de Hadamard, o
+sorteio é feito entre essas $2^q$ \textit{strings}: em $W_3$, com 9
+\qubits, apenas 6 das $2^9 = 512$ \textit{strings} são rotas, o que dá
+1,2\%. Nos modelos com Dicke e XY, o sorteio é feito entre as $n^n$
+\textit{strings} com uma cidade por posição, e, em $W_3$, 6 das 27 são
+rotas (22,2\%). Nos modelos que só produzem rotas válidas, a linha de base
+é a chance de sortear a rota ótima entre todas as rotas, de 1 em 12
+(8,3\%) com cinco cidades.
 
-
-O Experimento~1 verifica se os resultados da simulação são confiáveis
-antes de compará-los: confere se o Hamiltoniano de cada modelo tem a rota
-ótima como estado de menor energia, se as frequências medidas são
-compatíveis com as probabilidades exatas e se o número de portas dos
-circuitos corresponde ao previsto. Os Experimentos~2 e 3 tratam das
-configurações do código de referência. No Experimento~2, os modelos M1 a
-M4 são executados com 1 a 8 camadas, e as combinações de estado inicial
-e \mixer são trocadas para separar o efeito de cada um. As variações de
-fatores do Experimento~3 foram feitas primeiro em $W_3$, com M1 e M2, e
-depois em $W_4$, com M3 e M4, porque a codificação $n^2$ de $W_4$ tem 16
-\qubits e cada execução leva minutos, enquanto, com a cidade fixa, $W_4$
-tem 9 \qubits. A troca só é válida se fixar a cidade 0 não mudar o
-comportamento dos modelos, o que é verificado no Experimento~2, que
-executa M1 a M4 nas mesmas instâncias.
-
-No Experimento~3, além do COBYLA, foram comparados os otimizadores de
-Nelder-Mead \cite{nelder1965simplex} e de Powell
-\cite{powell1964efficient}, que também não usam derivadas, o SPSA
-\cite{spall1992spsa}, que estima o gradiente a partir de duas avaliações
-em uma direção sorteada, e o ADAM \cite{kingma2015adam}, que usa o
-gradiente calculado por diferenças finitas, todos limitados ao mesmo
-número de avaliações. Também foram comparadas cinco formas de escolher os
-ângulos iniciais: o sorteio da configuração base; o sorteio dentro dos
-intervalos $\gamma \in [0, 2\pi)$ e $\beta \in [0, \pi)$ da
-Seção~\ref{sec:qaoa}; ângulos constantes; uma rampa linear, em que
-$\gamma$ cresce e $\beta$ decresce ao longo das camadas, como em uma
-evolução adiabática; e a construção camada a camada, em que a otimização
-com $p$ camadas começa dos ângulos já otimizados com $p-1$
-\cite{zhou2020qaoa}. Os Experimentos~4 a 6 avaliam as evoluções, e o
-Experimento~7 compara os modelos em $G_{5,1}$, a maior instância em que
-quase todos cabem no limite de \qubits. Ficam de fora apenas M1 e M2, que
-exigiriam 25 \qubits, e M9, que exigiria uma matriz de 16 \qubits. Como algumas configurações da
-base aparecem em mais de um experimento, o total de execuções distintas
-foi de 934.
-
-Para responder às perguntas de cada experimento, cada execução coleta
-métricas da qualidade da solução, do custo do circuito e do custo
-computacional. Essas métricas formam a parte quantitativa da pesquisa:
-são medidas numéricas, obtidas em condições controladas e iguais para
-todos os modelos, que permitem comparar os efeitos de cada fator
-\cite{creswell2021pesquisa,gil2008metodos}. O
-Quadro~\ref{quad:metricas} apresenta cada métrica, como ela é calculada,
-o que indica e o trabalho que justifica o seu uso.
-
-\begin{quadro}[htb!]
-\caption{Métricas utilizadas}
-\label{quad:metricas}
-\centering
-\scriptsize
-\sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.3}%
-\begin{tabular}{|L{2.4cm}|L{4.3cm}|L{3.6cm}|L{2.9cm}|}
-\hline
-\textbf{Métrica} & \textbf{Como é calculada} & \textbf{O que indica} & \textbf{Referência} \\ \hline
-Taxa de rotas válidas & Fração dos \textit{shots} que são rotas válidas. & Quanto o circuito respeita as restrições do TSP. & \citeonline{wang2020xy}; \citeonline{bartschi2020grover} \\ \hline
-Probabilidade da rota ótima & Fração dos \textit{shots} na rota ótima, conferida pela probabilidade exata do vetor de estado. & Chance de o algoritmo devolver a melhor rota em uma medição. & \citeonline{ruan2020qaoa}; \citeonline{gong2022hamilton} \\ \hline
-Razão de aproximação média & Custo médio das rotas válidas medidas dividido pelo custo ótimo. & Qualidade das rotas encontradas (ideal igual a 1). & \citeonline{farhi2014qaoa} \\ \hline
-Custo esperado & Valor esperado do Hamiltoniano, com penalidades, ao final da otimização. & Quanto o otimizador conseguiu reduzir a função que minimiza. & \citeonline{farhi2014qaoa} \\ \hline
-CNOTs e profundidade & Contagem de portas CNOT e de camadas de portas do circuito, após a conversão para as portas CNOT, $R_z$, $\sqrt{X}$ e $X$. & Custo de executar o circuito em um processador real. & \citeonline{preskill2018quantum}; \citeonline{wang2020xy} \\ \hline
-Avaliações e tempo & Número de cálculos do valor esperado e tempo da otimização. & Custo computacional da execução. & \citeonline{zhou2020qaoa} \\ \hline
-\end{tabular}}%
-\begin{minipage}{\wd\figbox}
-\usebox{\figbox}\par\smallskip
-\fonte{Elaborado pelo autor.}
-\end{minipage}
-\end{quadro}
-\FloatBarrier
-
-De acordo com o quadro, as métricas de qualidade se complementam. A taxa de rotas válidas mostra
-se o modelo produz soluções que respeitam as restrições, condição
-necessária para que ele seja útil no TSP; a probabilidade da rota ótima
-mostra se, entre essas soluções, a melhor é encontrada; e a razão de
-aproximação indica quão longe da rota ótima estão as demais rotas
-medidas. Rotas que diferem apenas pelo ponto de partida ou pelo sentido
-são contadas como a mesma rota. A probabilidade da rota ótima é a métrica principal da
-comparação entre modelos, já que é a forma como
-\citeonline{ruan2020qaoa} e \citeonline{gong2022hamilton} relatam o
-desempenho de suas propostas. O custo esperado é a grandeza que o
-otimizador efetivamente minimiza e permite verificar se a otimização
-funcionou mesmo quando as amostras não contêm rotas. As métricas de custo
-do circuito indicam o que cada modelo exigiria de um processador real,
-no qual circuitos mais longos acumulam mais erros
-\cite{preskill2018quantum}.
-
-GILBERTO: de onde saiu o $2^q$? Não está claro o sorteio! 
-Como cada codificação tem um espaço de busca diferente, os valores dessas
-métricas só têm significado quando comparados com o que se obteria sem o
-algoritmo. Para isso, cada resultado é comparado com a probabilidade de
-obter uma rota válida, ou a rota ótima, sorteando uma \textit{string}
-uniformemente entre todas as possíveis no espaço em que o modelo
-trabalha. Para os modelos com o estado inicial de Hadamard, esse espaço é
-o de todas as $2^q$ \textit{strings}; para os modelos com Dicke e XY, é
-o subespaço com uma cidade por posição; e, para os modelos que trabalham
-apenas com rotas válidas, é o conjunto das rotas. Essas probabilidades
-de sorteio são chamadas, nos resultados, de linha de base aleatória.
 
 %=======================================================================
 %          5 APRESENTAÇÃO E ANÁLISE DE RESULTADOS / 6 CONSIDERAÇÕES FINAIS
 %=======================================================================
+
 \section{Apresentação e Análise de Resultados}
 \label{sec:resultados}
 
@@ -1613,8 +1413,8 @@ A Seção~\ref{sec:experimentos} apresenta os experimentos na ordem do
 Quadro~\ref{quad:experimentos}. Para cada um, retoma-se a pergunta que o experimento procura responder, apresentam-se os resultados obtidos e, ao final, listam-se os resultados observáveis. As duas
 métricas mais usadas na análise são a taxa de rotas válidas, que indica
 quantas das amostras medidas são rotas, e a probabilidade da rota ótima,
-que indica quantas são a melhor rota, ambas definidas no
-Quadro~\ref{quad:metricas}. Os valores
+que indica quantas são a melhor rota, ambas definidas na
+Seção~\ref{sec:protocolo}. Os valores
 apresentados são médias entre as sementes de cada configuração,
 acompanhadas do desvio-padrão quando a variação entre sementes é
 relevante para a análise, e são sempre comparados com a linha de base
@@ -1941,8 +1741,7 @@ Avaliações  & 50  & 40,9\% & 50,6\% & 13,9\% \\
 \end{table}
 \FloatBarrier
 
-Na Tabela~\ref{tab:fatores}, cada bloco corresponde a um parâmetro, e a linha marcada como
-base repete a configuração do Quadro~\ref{quad:parametros}. As três
+Na Tabela~\ref{tab:fatores}, cada bloco corresponde a um parâmetro, e a linha marcada como base é a configuração usada nos demais experimentos (Apêndice~\ref{ap:parametros}). As três
 colunas mostram, respectivamente, a taxa de rotas válidas de M2 em $W_3$
 e a taxa de rotas válidas e a probabilidade da rota ótima de M4 em $W_4$.
 Antes de comparar as linhas, é preciso considerar a variação entre
@@ -2207,7 +2006,7 @@ em uma mesma instância, $G_{5,1}$, a maior em que quase todos cabem no
 limite de \qubits. Para cada modelo, considerou-se o número de camadas
 com a maior probabilidade média da rota ótima, na configuração base. No
 caso de M10, usou-se o $\varepsilon$ da configuração base, 0,25
-(Quadro~\ref{quad:parametros}). O
+(Apêndice~\ref{ap:parametros}). O
 Gráfico~\ref{graf:comparacao} mostra essa probabilidade para cada modelo.
 
 \begin{grafico}[htb!]
@@ -2431,11 +2230,9 @@ otimizador.
 \section{Estados de Bell}
 \rotuloapendice{ap:bell}
 
-Este apêndice complementa a Seção~\ref{sec:emaranhamento}, que apresenta o
-emaranhamento a partir do estado $\ket{\Phi^+}$. Os quatro estados de Bell
-formam uma base do espaço de dois \qubits, e cada um pode ser obtido pelo
-circuito da Figura~\ref{fig:circuito-exemplo} a partir de uma entrada diferente da base
-computacional, como mostra o Quadro~\ref{quad:bell}.
+O Quadro~\ref{quad:bell} apresenta os quatro estados de Bell, citados na
+Seção~\ref{sec:emaranhamento}, e a entrada da base computacional que gera
+cada um no circuito da Figura~\ref{fig:circuito-exemplo}.
 
 \begin{quadro}[htb!]
 \caption{Os quatro estados de Bell e suas preparações a partir da base computacional}
@@ -2459,20 +2256,15 @@ $\ket{\Psi^-}$ & $\ket{11}$ & $\dfrac{1}{\sqrt{2}}\left(\ket{01} - \ket{10}\righ
 \end{quadro}
 \FloatBarrier
 
-Cada linha do quadro indica o estado, a entrada aplicada ao circuito de
-criação (Hadamard no primeiro \qubit seguida de CNOT) e o estado
-resultante. Os estados $\ket{\Phi^\pm}$ correlacionam valores iguais nos
-dois \qubits, e os estados $\ket{\Psi^\pm}$, valores opostos. O sinal entre os termos diferencia os pares. Em todos os casos, nenhum dos \qubits tem um
-estado próprio, o que caracteriza o emaranhamento descrito na
-Seção~\ref{sec:emaranhamento} \cite{nielsen2010quantum}.
+No Quadro~\ref{quad:bell}, os estados $\ket{\Phi^\pm}$ correlacionam
+valores iguais nos dois \qubits, e os estados $\ket{\Psi^\pm}$, valores
+opostos \cite{nielsen2010quantum}.
 
 \section{Portas Quânticas}
 \rotuloapendice{ap:portas}
 
-Este apêndice complementa a Seção~\ref{sec:cq}, que descreve as portas
-usadas nos circuitos do QAOA. O Quadro~\ref{quad:portas} reúne, para cada
-porta, a sua função, a matriz que a representa e o símbolo usado nos
-diagramas de circuito.
+O Quadro~\ref{quad:portas} apresenta as portas citadas na
+Seção~\ref{sec:cq}, com a função, a matriz e o símbolo de cada uma.
 
 % Símbolos de circuito das portas, pré-renderizados para uso no quadro
 \sbox{\gateI}{\footnotesize\begin{quantikz} \qw & \gate{I} & \qw \end{quantikz}}
@@ -2492,44 +2284,44 @@ diagramas de circuito.
 \footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.7}%
-\begin{tabular}{|L{2.1cm}|L{5.6cm}|C{4.0cm}|C{1.9cm}|}
+\begin{tabular}{|L{2.1cm}|L{4.9cm}|C{4.7cm}|C{1.9cm}|}
 \hline
 \textbf{Porta} & \textbf{Descrição} & \textbf{Matriz} & \textbf{Símbolo} \\ \hline
 Identidade ($I$)
   & Mantém o estado do \qubit inalterado.
-  & $\left[\begin{smallmatrix} 1 & 0 \\ 0 & 1 \end{smallmatrix}\right]$
+  & ${\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}}$
   & \usebox{\gateI} \\ \hline
 Pauli-X \newline ($X$ ou $\sigma^x$)
   & Inverte o estado do \qubit (NOT quântica); rotação de $\pi$ no eixo $x$.
-  & $\left[\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right]$
+  & ${\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}}$
   & \usebox{\gateX} \\ \hline
 Pauli-Y \newline ($Y$ ou $\sigma^y$)
   & Mapeia $\ket{0}\!\to\! i\ket{1}$ e $\ket{1}\!\to\! -i\ket{0}$; rotação de $\pi$ no eixo $y$.
-  & $\left[\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\right]$
+  & ${\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix}}$
   & \usebox{\gateY} \\ \hline
 Pauli-Z \newline ($Z$ ou $\sigma^z$)
   & Aplica fase de $-1$ ao estado $\ket{1}$ (\textit{phase-flip}); rotação de $\pi$ no eixo $z$.
-  & $\left[\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right]$
+  & ${\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}}$
   & \usebox{\gateZ} \\ \hline
 Hadamard ($H$)
   & Cria uma superposição uniforme a partir da base computacional.
-  & $\frac{1}{\sqrt{2}}\!\left[\begin{smallmatrix} 1 & 1 \\ 1 & -1 \end{smallmatrix}\right]$
+  & $\frac{1}{\sqrt{2}}\!{\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}}$
   & \usebox{\gateH} \\ \hline
 Fase ($S$)
   & Aplica uma rotação de $\pi/2$ no eixo $z$.
-  & $\left[\begin{smallmatrix} 1 & 0 \\ 0 & i \end{smallmatrix}\right]$
+  & ${\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 1 & 0 \\ 0 & i \end{bmatrix}}$
   & \usebox{\gateS} \\ \hline
 $\pi/8$ ($T$)
   & Aplica uma rotação de $\pi/4$ no eixo $z$.
-  & $\left[\begin{smallmatrix} 1 & 0 \\ 0 & e^{i\pi/4} \end{smallmatrix}\right]$
+  & ${\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 1 & 0 \\ 0 & e^{i\pi/4} \end{bmatrix}}$
   & \usebox{\gateT} \\ \hline
 Controlled-NOT (CNOT)
   & Porta de dois \qubits; aplica $X$ ao \qubit-alvo se o \qubit-controle estiver em $\ket{1}$.
-  & $\left[\begin{smallmatrix} 1&0&0&0 \\ 0&1&0&0 \\ 0&0&0&1 \\ 0&0&1&0 \end{smallmatrix}\right]$
+  & ${\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 1&0&0&0 \\ 0&1&0&0 \\ 0&0&0&1 \\ 0&0&1&0 \end{bmatrix}}$
   & \usebox{\gateCN} \\ \hline
 Toffoli
   & Porta de três \qubits; aplica $X$ ao \qubit-alvo se ambos os \qubits de controle estiverem em $\ket{1}$.
-  & $\left[\begin{smallmatrix} 1&0&0&0&0&0&0&0 \\ 0&1&0&0&0&0&0&0 \\ 0&0&1&0&0&0&0&0 \\ 0&0&0&1&0&0&0&0 \\ 0&0&0&0&1&0&0&0 \\ 0&0&0&0&0&1&0&0 \\ 0&0&0&0&0&0&0&1 \\ 0&0&0&0&0&0&1&0 \end{smallmatrix}\right]$
+  & ${\renewcommand{\arraystretch}{0.85}\begin{bmatrix} 1&0&0&0&0&0&0&0 \\ 0&1&0&0&0&0&0&0 \\ 0&0&1&0&0&0&0&0 \\ 0&0&0&1&0&0&0&0 \\ 0&0&0&0&1&0&0&0 \\ 0&0&0&0&0&1&0&0 \\ 0&0&0&0&0&0&0&1 \\ 0&0&0&0&0&0&1&0 \end{bmatrix}}$
   & \usebox{\gateTof} \\ \hline
 \end{tabular}}%
 \begin{minipage}{\wd\figbox}
@@ -2539,25 +2331,83 @@ Toffoli
 \end{quadro}
 \FloatBarrier
 
-As portas de Pauli e de fase atuam sobre um único \qubit e correspondem a
-rotações da Esfera de Bloch. A Hadamard leva os estados da base
-computacional a superposições e é a porta que prepara o estado inicial do
-QAOA. A CNOT e a Toffoli atuam sobre dois e três \qubits, e a CNOT, junto
-com as rotações de um \qubit, é suficiente para construir qualquer
-operação, inclusive os operadores de custo e de mistura usados neste
-trabalho \cite{nielsen2010quantum}.
+No Quadro~\ref{quad:portas}, as portas de um \qubit correspondem a
+rotações da Esfera de Bloch, e a CNOT, junto com essas rotações, permite
+construir qualquer operação, inclusive os operadores de custo e de mistura
+do QAOA \cite{nielsen2010quantum}.
 
 
 
-\section{Instâncias Geradas}
+\section{Enquadramento Metodológico}\rotuloapendice{ap:metodologia}
+
+O Quadro~\ref{quad:metodologia} resume a classificação da pesquisa
+descrita na Seção~\ref{sec:metodologia}.
+
+\begin{quadro}[htb!]
+\caption{Enquadramento metodológico da pesquisa}
+\label{quad:metodologia}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.4}%
+\begin{tabular}{|L{4.2cm}|L{9.2cm}|}
+\hline
+\textbf{Dimensão} & \textbf{Classificação} \\ \hline
+Natureza & Aplicada \\ \hline
+Abordagem & Mista (qualitativa e quantitativa) \\ \hline
+Objetivos & Exploratória e experimental \\ \hline
+Procedimentos & Pesquisa bibliográfica e experimental \\ \hline
+Técnica de coleta de dados & Levantamento bibliográfico sistemático e extração de métricas dos experimentos em simulação \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Adaptado de \citeonline{gil2008metodos} e \citeonline{creswell2021pesquisa}.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
+
+\section{Instâncias}
 \rotuloapendice{ap:instancias}
 
-Este apêndice complementa a Seção~\ref{sec:protocolo} e reúne os dados
-necessários para reproduzir as instâncias $G_{n,k}$ usadas nos
-experimentos. A Tabela~\ref{tab:instancias-geradas} apresenta, para cada
-instância, a semente usada no sorteio, as coordenadas dos pontos que
-representam as cidades, a matriz de distâncias resultante e o custo da
-rota ótima.
+O Quadro~\ref{quad:instancias} resume as instâncias da
+Seção~\ref{sec:protocolo}, com o número de \qubits em cada codificação e
+os custos da rota ótima e da segunda melhor rota.
+
+\begin{quadro}[htb!]
+\caption{Instâncias usadas nos experimentos}
+\label{quad:instancias}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{|L{2.9cm}|C{1.2cm}|C{2.6cm}|C{1.1cm}|C{1.6cm}|C{1.6cm}|C{1.7cm}|}
+\hline
+\textbf{Instância} & \textbf{Cidades} & \textbf{\textit{Qubits}} ($n^2$ / fixa / arestas)
+& \textbf{Rotas} & \textbf{Ótimo} & \textbf{Segunda melhor} & \textbf{Origem} \\ \hline
+$W_3$ & 3 & 9 / 4 / 3 & 1 & 12 & -- & referência \\ \hline
+$W_4$ & 4 & 16 / 9 / 6 & 3 & 16 & 19 & referência \\ \hline
+$G_{4,1}$, $G_{4,2}$, $G_{4,3}$ & 4 & 16 / 9 / 6 & 3 & 21, 22, 22 & 22, 23, 23 & gerada \\ \hline
+$G_{5,1}$, $G_{5,2}$, $G_{5,3}$ & 5 & 25 / 16 / 10 & 12 & 18, 24, 13 & 19, 25, 14 & gerada \\ \hline
+$G_{6,1}$, $G_{6,2}$, $G_{6,3}$ & 6 & 36 / 25 / 15 & 60 & 27, 18, 28 & 30, 19, 29 & gerada \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
+
+As matrizes de $W_3$ e $W_4$, do código de referência
+\cite{muller2026referencia}, estão na Equação~\ref{eq:instancias}:
+\begin{equation}
+W_3 = \begin{pmatrix} 0&2&3\\ 2&0&7\\ 3&7&0 \end{pmatrix},
+\qquad
+W_4 = \begin{pmatrix} 0&2&3&4\\ 2&0&7&5\\ 3&7&0&6\\ 4&5&6&0 \end{pmatrix}.
+\label{eq:instancias}
+\end{equation}
+\myequations{Matrizes de distância das instâncias da referência}%
+e a Tabela~\ref{tab:instancias-geradas} apresenta a semente, as
+coordenadas e o custo da rota ótima de cada instância gerada.
 
 \begin{table}[htb!]
 \caption{Dados das instâncias geradas}
@@ -2566,18 +2416,18 @@ rota ótima.
 \footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.4}%
-\begin{tabular}{lcl>{\centering\arraybackslash}m{3.4cm}c}
+\begin{tabular}{lclc}
 \hline
-\textbf{Instância} & \textbf{Semente} & \textbf{Coordenadas das cidades} & \textbf{Matriz $W$} & \textbf{Ótimo} \\ \hline
-$G_{4,1}$ & 4001 & (2,0), (10,6), (3,1), (1,1) & $\left(\begin{smallmatrix} 0&10&1&1 \\ 10&0&9&10 \\ 1&9&0&2 \\ 1&10&2&0 \end{smallmatrix}\right)$ & 21 \\[2pt]
-$G_{4,2}$ & 4002 & (10,0), (7,2), (3,8), (4,8) & $\left(\begin{smallmatrix} 0&4&11&10 \\ 4&0&7&7 \\ 11&7&0&1 \\ 10&7&1&0 \end{smallmatrix}\right)$ & 22 \\[2pt]
-$G_{4,3}$ & 4003 & (1,1), (10,2), (8,1), (1,5) & $\left(\begin{smallmatrix} 0&9&7&4 \\ 9&0&2&9 \\ 7&2&0&8 \\ 4&9&8&0 \end{smallmatrix}\right)$ & 22 \\[2pt]
-$G_{5,1}$ & 5001 & (2,6), (7,5), (0,5), (6,9), (4,4) & $\left(\begin{smallmatrix} 0&5&2&5&3 \\ 5&0&7&4&3 \\ 2&7&0&7&4 \\ 5&4&7&0&5 \\ 3&3&4&5&0 \end{smallmatrix}\right)$ & 18 \\[2pt]
-$G_{5,2}$ & 5002 & (7,4), (10,8), (1,2), (5,1), (8,3) & $\left(\begin{smallmatrix} 0&5&6&4&1 \\ 5&0&11&9&5 \\ 6&11&0&4&7 \\ 4&9&4&0&4 \\ 1&5&7&4&0 \end{smallmatrix}\right)$ & 24 \\[2pt]
-$G_{5,3}$ & 5003 & (10,7), (4,7), (6,7), (6,8), (4,6) & $\left(\begin{smallmatrix} 0&6&4&4&6 \\ 6&0&2&2&1 \\ 4&2&0&1&2 \\ 4&2&1&0&3 \\ 6&1&2&3&0 \end{smallmatrix}\right)$ & 13 \\[2pt]
-$G_{6,1}$ & 6001 & (10,9), (3,8), (2,5), (10,3), (6,7), (2,2) & $\left(\begin{smallmatrix} 0&7&9&6&4&11 \\ 7&0&3&9&3&6 \\ 9&3&0&8&4&3 \\ 6&9&8&0&6&8 \\ 4&3&4&6&0&6 \\ 11&6&3&8&6&0 \end{smallmatrix}\right)$ & 27 \\[2pt]
-$G_{6,2}$ & 6002 & (6,7), (1,4), (6,3), (2,6), (6,8), (7,9) & $\left(\begin{smallmatrix} 0&6&4&4&1&2 \\ 6&0&5&2&6&8 \\ 4&5&0&5&5&6 \\ 4&2&5&0&4&6 \\ 1&6&5&4&0&1 \\ 2&8&6&6&1&0 \end{smallmatrix}\right)$ & 18 \\[2pt]
-$G_{6,3}$ & 6003 & (4,1), (10,10), (3,0), (1,6), (7,8), (5,1) & $\left(\begin{smallmatrix} 0&11&1&6&8&1 \\ 11&0&12&10&4&10 \\ 1&12&0&6&9&2 \\ 6&10&6&0&6&6 \\ 8&4&9&6&0&7 \\ 1&10&2&6&7&0 \end{smallmatrix}\right)$ & 28 \\[2pt]
+\textbf{Instância} & \textbf{Semente} & \textbf{Coordenadas das cidades} & \textbf{Ótimo} \\ \hline
+$G_{4,1}$ & 4001 & (2,0), (10,6), (3,1), (1,1)  & 21 \\[2pt]
+$G_{4,2}$ & 4002 & (10,0), (7,2), (3,8), (4,8)  & 22 \\[2pt]
+$G_{4,3}$ & 4003 & (1,1), (10,2), (8,1), (1,5)  & 22 \\[2pt]
+$G_{5,1}$ & 5001 & (2,6), (7,5), (0,5), (6,9), (4,4)  & 18 \\[2pt]
+$G_{5,2}$ & 5002 & (7,4), (10,8), (1,2), (5,1), (8,3)  & 24 \\[2pt]
+$G_{5,3}$ & 5003 & (10,7), (4,7), (6,7), (6,8), (4,6)  & 13 \\[2pt]
+$G_{6,1}$ & 6001 & (10,9), (3,8), (2,5), (10,3), (6,7), (2,2)  & 27 \\[2pt]
+$G_{6,2}$ & 6002 & (6,7), (1,4), (6,3), (2,6), (6,8), (7,9)  & 18 \\[2pt]
+$G_{6,3}$ & 6003 & (4,1), (10,10), (3,0), (1,6), (7,8), (5,1)  & 28 \\[2pt]
 \hline
 \end{tabular}}%
 \medskip
@@ -2588,20 +2438,82 @@ $G_{6,3}$ & 6003 & (4,1), (10,10), (3,0), (1,6), (7,8), (5,1) & $\left(\begin{sm
 \end{table}
 \FloatBarrier
 
-As coordenadas estão na ordem das cidades $0, 1, \ldots, n-1$, e cada
-elemento $W_{uv}$ da matriz é a distância euclidiana entre as cidades $u$
-e $v$, arredondada para o inteiro mais próximo. A semente é igual a
-$1000n + k$ e alimenta o gerador de números pseudoaleatórios da
-biblioteca NumPy, que sorteia as coordenadas. A instância só é aceita se
-não houver distância zero entre cidades diferentes, se a rota ótima for
-única e se a segunda melhor rota custar pelo menos uma unidade a mais.
-Caso contrário, o sorteio continua com o mesmo gerador até encontrar uma
-instância que atenda a esses critérios. Para repetir os
-experimentos, as instâncias podem ser geradas novamente pela função
-\texttt{criar\_instancias} do arquivo \texttt{qaoa\_tsp/cenarios.py}, no
-repositório do código, ou lidas diretamente do arquivo
-\texttt{experimentos/instancias.json}, que contém as mesmas matrizes da
-tabela. O mesmo repositório descreve os comandos para executar todos os
-experimentos com os parâmetros da Seção~\ref{sec:protocolo}.
+Na Tabela~\ref{tab:instancias-geradas}, cada distância $W_{uv}$ é a
+distância euclidiana entre as cidades $u$ e $v$, arredondada para o
+inteiro mais próximo, e a semente $1000n + k$ sorteia as coordenadas pela
+biblioteca NumPy. A instância só é aceita se não houver distância zero
+entre cidades diferentes, se a rota ótima for única e se a segunda melhor
+rota custar pelo menos uma unidade a mais. Caso contrário, o sorteio
+continua até encontrar uma instância que atenda a esses critérios.
+
+\section{Parâmetros da Configuração Base}\rotuloapendice{ap:parametros}
+
+O Quadro~\ref{quad:parametros} detalha a configuração base da
+Seção~\ref{sec:protocolo}, com o papel de cada parâmetro e o motivo do
+valor escolhido.
+
+\begin{quadro}[htb!]
+\caption{Parâmetros da configuração base}
+\label{quad:parametros}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{|L{2.3cm}|L{4.3cm}|L{2.3cm}|L{4.3cm}|}
+\hline
+\textbf{Parâmetro} & \textbf{O que controla} & \textbf{Valor} & \textbf{Motivo} \\ \hline
+Camadas ($p$) & Quantas vezes o par de operadores de custo e de mistura é aplicado (Equação~\ref{eq:fp}). & 4 & Valor intermediário: com mais camadas o QAOA pode se aproximar do ótimo, mas o circuito fica mais profundo e o otimizador precisa ajustar $2p$ ângulos. \\ \hline
+Penalidade ($A$) & Peso das restrições no Hamiltoniano (Equação~\ref{eq:htsp}). & $1{,}5\max(W_{uv})$ & Precisa ser maior que $B\max(W_{uv})$ para que o mínimo seja uma rota; a margem de 50\% evita que as penalidades dominem o custo. \\ \hline
+Otimizador & Método que ajusta os ângulos $\gamma$ e $\beta$. & COBYLA \cite{powell1994cobyla} & Livre de gradiente e adequado a paisagens não convexas. \\ \hline
+Avaliações & Número máximo de cálculos do valor esperado durante a otimização. & 300 & Limita o tempo de cada execução e é igual para todos os modelos, o que torna a comparação justa. \\ \hline
+Ângulos iniciais & Ponto de partida do otimizador. & sorteados em $[-\pi, \pi]$ & A paisagem tem muitos mínimos locais, e o sorteio evita favorecer um ponto de partida. \\ \hline
+\textit{Shots} & Número de amostras da medição final. & 8192 & Estima uma probabilidade com desvio-padrão abaixo de 0,6 ponto percentual. \\ \hline
+Sementes & Sorteio dos ângulos iniciais e das amostras. & 42, 7, 13, 21 e 99 (42, 7 e 13 com 15 ou 16 \qubits) & Repetir cada configuração mostra quanto o resultado varia com o ponto de partida e permite reproduzir as execuções. \\ \hline
+Regularização ($\varepsilon$), só em M10 & Quanto o estado inicial do WS-QAOA pode se aproximar da relaxação contínua (Seção~\ref{sec:analise-trabalhos}). & 0,25 & Valor intermediário entre partir da relaxação ($\varepsilon = 0$) e partir da superposição uniforme ($\varepsilon = 0{,}5$). \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor, com base em \citeonline{farhi2014qaoa} e \citeonline{lucas2014ising}.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
+
+No Experimento~3, além do COBYLA, foram comparados os otimizadores de
+Nelder-Mead \cite{nelder1965simplex}, de Powell \cite{powell1964efficient},
+SPSA \cite{spall1992spsa} e ADAM \cite{kingma2015adam}, com o mesmo
+limite de avaliações. Além do sorteio da configuração base, foram
+comparados o sorteio dentro dos intervalos $\gamma \in [0, 2\pi)$ e
+$\beta \in [0, \pi)$ da Seção~\ref{sec:qaoa}, ângulos constantes, uma
+rampa linear, em que $\gamma$ cresce e $\beta$ decresce ao longo das
+camadas, e a construção camada a camada, em que a otimização com $p$
+camadas parte dos ângulos já otimizados com $p-1$ \cite{zhou2020qaoa}.
+
+\section{Métricas}\rotuloapendice{ap:metricas}
+
+O Quadro~\ref{quad:metricas} descreve as métricas registradas em cada
+execução, com a forma de cálculo e o trabalho que justifica o seu uso.
+
+\begin{quadro}[htb!]
+\caption{Métricas utilizadas}
+\label{quad:metricas}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{|L{2.4cm}|L{4.3cm}|L{3.6cm}|L{2.9cm}|}
+\hline
+\textbf{Métrica} & \textbf{Como é calculada} & \textbf{O que indica} & \textbf{Referência} \\ \hline
+Taxa de rotas válidas & Fração dos \textit{shots} que são rotas válidas. & Quanto o circuito respeita as restrições do TSP. & \citeonline{wang2020xy}; \citeonline{bartschi2020grover} \\ \hline
+Probabilidade da rota ótima & Fração dos \textit{shots} na rota ótima, conferida pela probabilidade exata do vetor de estado. & Chance de o algoritmo devolver a melhor rota em uma medição. & \citeonline{ruan2020qaoa}; \citeonline{gong2022hamilton} \\ \hline
+Custo esperado & Valor esperado do Hamiltoniano, com penalidades, ao final da otimização. & Quanto o otimizador conseguiu reduzir a função que minimiza. & \citeonline{farhi2014qaoa} \\ \hline
+CNOTs e profundidade & Contagem de portas CNOT e de camadas de portas do circuito, após a conversão para as portas CNOT, $R_z$, $\sqrt{X}$ e $X$. & Custo de executar o circuito em um processador real. & \citeonline{preskill2018quantum}; \citeonline{wang2020xy} \\ \hline
+Avaliações e tempo & Número de cálculos do valor esperado e tempo da otimização. & Custo computacional da execução. & \citeonline{zhou2020qaoa} \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
 
 \end{document}
