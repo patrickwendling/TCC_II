@@ -377,7 +377,6 @@ apresenta-se o QAOA (Seção~\ref{sec:qaoa}) e, por fim, o TSP e as suas
 formulações quânticas (Seção~\ref{sec:tsp}), que servem de base para as
 codificações avaliadas nos experimentos deste trabalho.
 
-
 \subsection{Computação Quântica}
 \label{sec:cq-historico}
 
@@ -432,7 +431,6 @@ Nesta seção, cada propriedade é apresentada com a notação usada no
 restante do trabalho e, ao final, descreve-se como as portas e os
 circuitos quânticos manipulam essas propriedades para executar um
 algoritmo como o QAOA.
-
 
 \subsubsection{O \qubit e a Superposição Quântica}
 
@@ -517,7 +515,6 @@ torno dos eixos $x$ e $z$ \cite{nielsen2010quantum}.
 
 \subsubsection{Emaranhamento Quântico}
 \label{sec:emaranhamento}
-
 
 O emaranhamento é a segunda propriedade fundamental da Computação
 Quântica. Um sistema de dois ou mais \qubits encontra-se emaranhado quando
@@ -635,7 +632,6 @@ controle está em $\ket{1}$, o que estabelece uma correlação entre os dois.
 O resultado é o estado emaranhado $\ket{\Phi^+}$ da Equação~\ref{eq:bell}.
 Em apenas duas portas, o exemplo reúne os dois recursos explorados pelo
 QAOA, a superposição e o emaranhamento.
-
 
 \subsection{Algoritmo Variacional QAOA}
 \label{sec:qaoa}
@@ -1132,52 +1128,8 @@ porque o custo de simular um vetor de estado dobra a cada \qubit
 acrescentado, enquanto, em um processador quântico, o tempo depende do
 número de portas e de medições \cite{nielsen2010quantum}.
 
-% O \textit{Qiskit} oferece duas primitivas de simulação, usadas em
-% momentos diferentes de cada execução. Durante a execução dos
-% experimentos, cada vez que o otimizador clássico precisa do valor esperado
-% do custo (Equação~\ref{eq:fp}), esse valor é calculado pela primitiva
-% \textit{StatevectorEstimator}, que obtém o vetor de estado completo do
-% circuito e calcula o valor esperado de forma exata, sem a flutuação que
-% existiria se ele fosse estimado a partir de um número finito de
-% medições. Depois que o otimizador encerra a busca, o circuito com os
-% ângulos finais é medido pela primitiva \textit{StatevectorSampler}, que
-% sorteia um número fixo de amostras (\textit{shots}) da distribuição de
-% probabilidade do estado, como ocorreria em um processador real; essas
-% amostras são usadas no cálculo das métricas de qualidade descritas na
-% Seção~\ref{sec:protocolo}. Como a simulação não inclui o ruído dos
-% processadores atuais, os resultados mostram o comportamento do algoritmo
-% em condições ideais, de modo que as diferenças observadas entre as
-% configurações se devem apenas ao estado inicial, ao \mixer, à codificação
-% e aos parâmetros, e não a erros do \hardware \cite{preskill2018quantum}.
-
 \subsection{Modelos Avaliados nos Experimentos}
 \label{sec:referencia}
-
-% A codificação de referência de \citeonline{lucas2014ising} baseia-se em $n^2$ \qubits e o \qubit de índice $i \cdot n + t$ indica se a cidade $i$ ocupa a posição $t$. O
-% Hamiltoniano da Equação~\ref{eq:htsp} é construído com $B = 1$ e
-% $A = 1{,}5 \max(W_{uv})$ e convertido em operadores de Pauli pela
-% substituição $x = (1 - \sigma^z)/2$. No circuito, cada termo
-% $c\,\sigma^z_k$ gera uma rotação $R_z(2\gamma c)$ e cada termo
-% $c\,\sigma^z_k\sigma^z_l$ gera a sequência CNOT, $R_z(2\gamma c)$ e CNOT.
-% Há duas configurações: a superposição uniforme com o \mixer X, que
-% corresponde ao QAOA de \citeonline{farhi2014qaoa}, e o estado de Dicke
-% com uma excitação por posição \cite{bartschi2019dicke} com o \mixer XY de
-% grafo completo na forma particionada, que corresponde ao XY-QAOA
-% \cite{wang2020xy}. No segundo caso, o estado fica sempre no subespaço com
-% uma cidade por posição, que tem $n^n$ \textit{strings}, das quais $n!$
-% são rotas.
-
-% Ao conferir a referência de \citeonline{lucas2014ising}, encontrou-se um erro no termo linear das
-% restrições. Na expansão de $A(1 - \sum_i x_i)^2$, cada variável recebe o
-% coeficiente linear $-A$, e o código usava esse valor diretamente como
-% coeficiente de $\sigma^z$. Com $x = (1 - \sigma^z)/2$, porém, um termo
-% $-A\,x$ corresponde a $+\tfrac{A}{2}\sigma^z$ mais uma constante, de
-% modo que o sinal e a escala estavam trocados e o operador não
-% representava o custo da rota. Com o coeficiente corrigido, o
-% Hamiltoniano passou a ser igual ao custo com penalidades mais uma
-% constante em todas as $2^{n^2}$ \textit{strings}. Todas os experimentos
-% deste trabalho usam a versão corrigida, e a anterior ficou apenas para o
-% teste de equivalência com a referência.
 
 Com base nos trabalhos da Seção~\ref{sec:trabalhos} e no código de
 referência \cite{muller2026referencia}, que usa a formulação de
@@ -1238,24 +1190,6 @@ do WS-QAOA vem do problema da codificação por arestas com o custo e a
 penalidade de grau, resolvido com o SciPy, e o valor base de
 $\varepsilon$ é 0,25.
 
-% Por isso, a penalidade foi aplicada como $C \prod_{e} x_e$ sobre as arestas de cada ciclo que pode se
-% formar em um subconjunto de 3 a $n/2$ cidades, com $C = n\max(W_{uv})$,
-% valor que não é menor que o custo de nenhuma rota. O produto de três
-% variáveis gera termos com três operadores $\sigma^z$, aplicados no
-% circuito com a mesma ideia do termo de dois \qubits: duas CNOTs em cascata
-% acumulam a paridade dos três \qubits em um deles, uma rotação $R_z$ aplica
-% a fase e as mesmas CNOTs, em ordem inversa, desfazem a operação. Com
-% quatro ou cinco cidades não há como formar dois subciclos com grau 2, e
-% esse termo só aparece com seis cidades, quando dois triângulos podem
-% cobrir todos os vértices.
-
-% Esse problema é convexo e foi resolvido com o SciPy.
-% Cada valor $c_i$ obtido é limitado ao intervalo $[\varepsilon, 1 -
-% \varepsilon]$ e convertido no ângulo $\theta_i = 2\arcsin\sqrt{c_i}$ da
-% rotação que prepara o \qubit $i$ \cite{egger2021warmstart}. O
-% Hamiltoniano de custo é o mesmo de M5, e o valor base de $\varepsilon$ é
-% 0,25, variado no Experimento~6.
-
 Além dos dez modelos, foram experimentadas quatro variantes de M4, para
 avaliar escolhas do XY-QAOA discutidas por \citeonline{wang2020xy}: o
 \mixer em anel, o \mixer simultâneo, o estado inicial formado por uma
@@ -1284,35 +1218,6 @@ simulação adotado foi de 16 \qubits, em função do tempo de simulação, as
 instâncias de cinco cidades só entram na codificação por arestas e na de
 cidade fixa, e as de seis cidades só são consideradas no modelo de
 arestas, que é onde a restrição de subciclo ocorre.
-
-% O número de cidades usado em cada codificação foi limitado pelo custo da
-% simulação. Um simulador de vetor de estado guarda uma amplitude complexa
-% para cada uma das $2^q$ configurações de $q$ \qubits, e cada amplitude
-% ocupa 16 \textit{bytes} \cite{nielsen2010quantum}. Com 16 \qubits, o vetor
-% ocupa 1~MB; com 25, como exigiria a codificação $n^2$ com cinco cidades,
-% ocupa 512~MB; e, com 36, como na mesma codificação com seis cidades,
-% cerca de 1~TB. O tempo de cada avaliação cresce na mesma proporção. No
-% ambiente da Seção~\ref{sec:ambiente}, uma camada do circuito com 16
-% \qubits levou cerca de 0,15~s por avaliação, e uma execução completa, de
-% até quatro minutos. Com 25 \qubits, cada avaliação seria cerca de 500
-% vezes mais lenta, e uma única execução com quatro camadas e 300
-% avaliações levaria mais de um dia, o que tornaria inviável repetir as
-% configurações com várias sementes. Adotou-se, por isso, o limite de 16
-% \qubits para os circuitos formados por portas e de 10 \qubits para os
-% modelos que usam matrizes cheias (M7 a M9), cujas matrizes têm
-% $2^{2q}$ elementos. Com esse limite, a codificação $n^2$ pode ser usada
-% até quatro cidades, a de cidade fixa até cinco e a de arestas até seis
-% cidades (15 \qubits). As instâncias de seis cidades entram apenas na
-% codificação por arestas, que é também a única em que a restrição de
-% subciclo aparece.
-
-% Cada execução de um modelo depende de um conjunto de parâmetros. Para que
-% o efeito de cada um pudesse ser isolado, definiu-se uma configuração
-% base, alterada em um parâmetro de cada vez nos experimentos. A
-% configuração base repete os valores do código de referência, para que os
-% resultados possam ser comparados com ele, e é apresentada no
-% Quadro~\ref{quad:parametros}, com o papel de cada parâmetro e o motivo do
-% valor escolhido.
 
 Para isolar o efeito de cada escolha, foi definida uma configuração base,
 que repete os parâmetros do código de referência: $p = 4$,
@@ -1391,14 +1296,12 @@ rotas (22,2\%). Nos modelos que só produzem rotas válidas, a linha de base
 é a chance de sortear a rota ótima entre todas as rotas, de 1 em 12
 (8,3\%) com cinco cidades.
 
-
 %=======================================================================
 %          5 APRESENTAÇÃO E ANÁLISE DE RESULTADOS / 6 CONSIDERAÇÕES FINAIS
 %=======================================================================
 
 \section{Apresentação e Análise de Resultados}
 \label{sec:resultados}
-
 
 Esta seção apresenta e analisa os resultados dos experimentos descritos
 na Seção~\ref{sec:protocolo}. Os sete experimentos do
@@ -1908,7 +1811,7 @@ entre 0,5\% e 2,0\%, próxima da linha de base de 0,8\%. Nessa faixa, as
 diferenças entre os \mixers não se distinguem da variação causada pelo
 próprio otimizador. Isso fica claro na comparação com e sem a penalidade
 de posição: como o Experimento~1 mostrou que os dois circuitos produzem o
-mesmo estado, as diferenças entre os dois circuitos só podem vir do otimizador. Com a
+mesmo estado, as diferenças nos resultados só podem vir do otimizador. Com a
 mesma semente, o COBYLA percorre o mesmo caminho nos dois casos até a
 23.ª avaliação, quando diferenças de arredondamento separam as duas
 execuções, e as médias terminam em 2,0\% e 1,5\%. As colunas de custo
@@ -2217,7 +2120,6 @@ otimizador.
 \vspace{1.5em}
 \noindent{\footnotesize $\blacktriangleright$\ \textbf{Uso de Inteligência Artificial:} de acordo com o guia de uso de Inteligência Artificial adotado pela UNISINOS \cite{sampaio2024diretrizes}, este trabalho utilizou ferramentas de LLM na revisão do texto (ortografia, gramática, coesão e condensação de seções), no apoio à redação e à organização das seções, na geração, revisão e correção de código \LaTeX{} e Python, na conferência dos resultados dos experimentos e no apoio à organização e formatação de referências bibliográficas. Após o uso dessas ferramentas, o autor revisou e editou o conteúdo em conformidade com o método científico, assumindo total responsabilidade pelo conteúdo da publicação.}
 
-
 %=======================================================================
 % Referências
 %=======================================================================
@@ -2335,8 +2237,6 @@ No Quadro~\ref{quad:portas}, as portas de um \qubit correspondem a
 rotações da Esfera de Bloch, e a CNOT, junto com essas rotações, permite
 construir qualquer operação, inclusive os operadores de custo e de mistura
 do QAOA \cite{nielsen2010quantum}.
-
-
 
 \section{Enquadramento Metodológico}\rotuloapendice{ap:metodologia}
 
