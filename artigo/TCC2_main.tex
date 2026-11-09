@@ -330,16 +330,7 @@ objetivo geral é analisar o algoritmo QAOA aplicado ao TSP, de forma a obter
 o melhor conjunto de técnicas que permita sua solução eficiente,
 identificando suas características, as principais evoluções propostas pela
 literatura e o impacto dessas variações na qualidade da formulação quântica
-do TSP. Para isso, definem-se os seguintes objetivos específicos:
-\begin{alineas}
-    \item identificar e analisar, por meio de revisão bibliográfica
-    sistemática, as principais variações do QAOA propostas para o TSP,
-    descrevendo os fundamentos de cada abordagem, suas contribuições em
-    relação ao QAOA e as limitações que cada uma busca superar;
-    \item analisar quantitativamente as variações identificadas, por meio
-    de simulação computacional no \textit{framework} \textit{Qiskit}, de
-    forma a comparar o desempenho das diferentes técnicas na resolução do
-    TSP.
+do TSP. Para isso, definem-se os seguintes objetivos específicos: (i) identificar e analisar, por meio de revisão bibliográfica sistemática, as principais variações do QAOA propostas para o TSP, descrevendo os fundamentos de cada abordagem, suas contribuições em relação ao QAOA e as limitações que cada uma busca superar; e (ii) analisar quantitativamente as variações identificadas, por meio de simulação computacional no \textit{framework} \textit{Qiskit}, de forma a comparar o desempenho das diferentes técnicas na resolução do TSP.
 \end{alineas}
 
 O interesse pelo QAOA vem, em boa parte, de o algoritmo dividir o trabalho entre
@@ -1342,6 +1333,8 @@ O Quadro~\ref{quad:verificacoes} apresenta as verificações
 feitas no Hamiltoniano e nos circuitos, com o que a teoria prevê e o
 resultado obtido em cada uma.
 
+GILBERTO: melhore a coluna de resultado.
+
 \begin{quadro}[htb!]
 \caption{Verificações da implementação}
 \label{quad:verificacoes}
@@ -1371,6 +1364,8 @@ dois casos que a própria teoria prevê. Com $A = 0{,}5\max(W_{uv})$, a
 penalidade fica abaixo da condição de \citeonline{lucas2014ising}. Na
 formulação de \citeonline{gong2022hamilton}, usada em M6, a penalidade
 controla apenas o número de arestas e não garante um ciclo.
+
+GILBERTO: fidelidade 1? 100 porcento?
 
 \colorbox{cinza}{Resultado observável 2}: as previsões sobre os circuitos se
 confirmaram. Os estados que deveriam ser iguais tiveram fidelidade 1 e o
