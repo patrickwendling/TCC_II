@@ -1336,7 +1336,9 @@ Hamiltoniano \cite{lucas2014ising}, aos circuitos
 etapa da análise, pois, se o Hamiltoniano, o circuito ou a amostragem de
 algum modelo estivessem incorretos, as diferenças observadas nos
 experimentos seguintes poderiam vir de um erro de implementação, e não do
-algoritmo. O Quadro~\ref{quad:verificacoes} apresenta as verificações
+algoritmo. 
+
+O Quadro~\ref{quad:verificacoes} apresenta as verificações
 feitas no Hamiltoniano e nos circuitos, com o que a teoria prevê e o
 resultado obtido em cada uma.
 
@@ -1374,62 +1376,59 @@ controla apenas o número de arestas e não garante um ciclo.
 confirmaram. Os estados que deveriam ser iguais tiveram fidelidade 1 e o
 número de CNOTs coincidiu com o previsto.
 
-Para verificar a amostragem, os ângulos finais de M1 e M2 em $W_3$, com
-$p = 4$, foram medidos novamente com 1024 a 16384 \textit{shots}, sem
-nova otimização. A Tabela~\ref{tab:shots} compara o desvio observado com
-o desvio previsto pela teoria. O desvio observado é o desvio-padrão, entre
-as cinco sementes, da diferença entre a probabilidade da rota ótima
-estimada e a exata. O desvio previsto é $\sqrt{q(1-q)/N}$, em que $q$ é a
-probabilidade exata e $N$ é o número de \textit{shots}. A coluna
-$\Delta$ é a diferença entre os dois. Além disso, nas 1188 execuções, a
-probabilidade medida se afastou da exata em mais de três desvios-padrão
-em apenas 4 (0,34\%), proporção próxima dos 0,27\% esperados pela teoria.
+% Para verificar a amostragem, os ângulos finais de M1 e M2 em $W_3$, com
+% $p = 4$, foram medidos novamente com 1024 a 16384 \textit{shots}, sem
+% nova otimização. A Tabela~\ref{tab:shots} compara o desvio observado com
+% o desvio previsto pela teoria. O desvio observado é o desvio-padrão, entre
+% as cinco sementes, da diferença entre a probabilidade da rota ótima
+% estimada e a exata. A coluna $\Delta$ é a diferença entre os dois. Além disso, nas 1188 execuções, a
+% probabilidade medida se afastou da exata em mais de três desvios-padrão
+% em apenas 4 (0,34\%), proporção próxima dos 0,27\% esperados pela teoria.
 
-\begin{table}[htb!]
-\caption{Desvio da probabilidade estimada em função do número de \textit{shots}}
-\label{tab:shots}
-\centering
-\footnotesize
-\sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.25}%
-\begin{tabular}{ccccccc}
-\hline
-& \multicolumn{3}{c}{\textbf{M1 (Hadamard + X)}} & \multicolumn{3}{c}{\textbf{M2 (Dicke + XY)}} \\
-\textbf{\textit{Shots}} & \textbf{\shortstack{Observado\\(p.p.)}} & \textbf{\shortstack{Previsto\\(p.p.)}} & \textbf{\shortstack{$\Delta$\\(p.p.)}}
-& \textbf{\shortstack{Observado\\(p.p.)}} & \textbf{\shortstack{Previsto\\(p.p.)}} & \textbf{\shortstack{$\Delta$\\(p.p.)}} \\ \hline
-1024  & 0,37 & 0,39 & $-$0,02 & 1,56 & 1,49 & $+$0,07 \\
-2048  & 0,16 & 0,28 & $-$0,12 & 0,53 & 1,06 & $-$0,53 \\
-4096  & 0,12 & 0,19 & $-$0,07 & 0,32 & 0,75 & $-$0,43 \\
-8192  & 0,12 & 0,14 & $-$0,02 & 0,34 & 0,53 & $-$0,19 \\
-16384 & 0,04 & 0,10 & $-$0,06 & 0,38 & 0,37 & $+$0,01 \\ \hline
-\end{tabular}}%
-\medskip
-\begin{minipage}{\wd\figbox}
-\usebox{\figbox}\par\medskip
-\fonte{Elaborado pelo autor.}
-\end{minipage}
-\end{table}
-\FloatBarrier
+% \begin{table}[htb!]
+% \caption{Desvio da probabilidade estimada em função do número de \textit{shots}}
+% \label{tab:shots}
+% \centering
+% \footnotesize
+% \sbox{\figbox}{%
+% \renewcommand{\arraystretch}{1.25}%
+% \begin{tabular}{ccccccc}
+% \hline
+% & \multicolumn{3}{c}{\textbf{M1 (Hadamard + X)}} & \multicolumn{3}{c}{\textbf{M2 (Dicke + XY)}} \\
+% \textbf{\textit{Shots}} & \textbf{\shortstack{Observado\\(p.p.)}} & \textbf{\shortstack{Previsto\\(p.p.)}} & \textbf{\shortstack{$\Delta$\\(p.p.)}}
+% & \textbf{\shortstack{Observado\\(p.p.)}} & \textbf{\shortstack{Previsto\\(p.p.)}} & \textbf{\shortstack{$\Delta$\\(p.p.)}} \\ \hline
+% 1024  & 0,37 & 0,39 & $-$0,02 & 1,56 & 1,49 & $+$0,07 \\
+% 2048  & 0,16 & 0,28 & $-$0,12 & 0,53 & 1,06 & $-$0,53 \\
+% 4096  & 0,12 & 0,19 & $-$0,07 & 0,32 & 0,75 & $-$0,43 \\
+% 8192  & 0,12 & 0,14 & $-$0,02 & 0,34 & 0,53 & $-$0,19 \\
+% 16384 & 0,04 & 0,10 & $-$0,06 & 0,38 & 0,37 & $+$0,01 \\ \hline
+% \end{tabular}}%
+% \medskip
+% \begin{minipage}{\wd\figbox}
+% \usebox{\figbox}\par\medskip
+% \fonte{Elaborado pelo autor.}
+% \end{minipage}
+% \end{table}
+% \FloatBarrier
 
-\colorbox{cinza}{Resultado observável 3}: na Tabela~\ref{tab:shots}, o
-desvio observado diminui à medida que o número de \textit{shots} aumenta,
-de 0,37 para 0,04 p.p. no M1 e de 1,56 para 0,38 p.p. no M2, como prevê a
-teoria. A diferença $\Delta$ é negativa ou próxima de zero em todas as
-linhas, ou seja, a amostragem não errou mais do que o previsto.
+% \colorbox{cinza}{Resultado observável 3}: na Tabela~\ref{tab:shots}, o
+% desvio observado diminui à medida que o número de \textit{shots} aumenta, como prevê a
+% teoria. A diferença $\Delta$ é próxima de zero em todas as
+% linhas, ou seja, a amostragem não errou mais do que o previsto.
 
-\colorbox{cinza}{Resultado observável 4}: no M2 com 1024 \textit{shots}, o
-desvio observado ficou 0,07 p.p. acima do previsto. Como o desvio
-observado é calculado com apenas cinco execuções, mesmo sem erro na
-amostragem o seu valor pode ficar entre 0,35 e 1,67 vez o previsto, com
-95\% de confiança. O valor de 1,56 p.p. corresponde a 1,05 vez o
-previsto e está dentro dessa faixa.
+% \colorbox{cinza}{Resultado observável 4}: no M2 com 1024 \textit{shots}, o
+% desvio observado ficou 0,07 p.p. acima do previsto. Como o desvio
+% observado é calculado com apenas cinco execuções, mesmo sem erro na
+% amostragem o seu valor pode ficar entre 0,35 e 1,67 vez o previsto, com
+% 95\% de confiança. O valor de 1,56 p.p. corresponde a 1,05 vez o
+% previsto e está dentro dessa faixa.
 
-\colorbox{cinza}{Resultado observável 5}: com 8192 \textit{shots}, valor
-usado em todas as execuções, o desvio observado foi de 0,12 p.p. no M1 e
-de 0,34 p.p. no M2, abaixo do previsto. Com esse número de amostras, o
-maior desvio previsto é de 0,55 p.p., quando a probabilidade é de 50\%.
-Por isso, diferenças menores que cerca de 1 p.p. entre duas configurações
-não podem ser atribuídas ao modelo.
+% \colorbox{cinza}{Resultado observável 5}: com 8192 \textit{shots}, valor
+% usado em todas as execuções, o desvio observado foi de 0,12 p.p. no M1 e
+% de 0,34 p.p. no M2, abaixo do previsto. Com esse número de amostras, o
+% maior desvio previsto é de 0,55 p.p., quando a probabilidade é de 50\%.
+% Por isso, diferenças menores que cerca de 1 p.p. entre duas configurações
+% não podem ser atribuídas ao modelo.
 
 A seguir, o Experimento~2 avalia as duas configurações do código de
 referência, o QAOA (Hadamard e \mixer X) e o XY-QAOA (Dicke e \mixer XY),
@@ -1439,18 +1438,7 @@ influência do estado inicial em relação ao \mixer, foram feitas quatro
 combinações entre os dois estados iniciais e os dois \mixers na instância
 $W_3$, com $p$ de 1 a 8. Inicialmente, busca-se saber se alguma
 combinação tem resultado melhor que o das configurações do código de
-referência. A troca
-foi feita apenas entre essas duas configurações porque, nos demais
-modelos, o estado inicial e o \mixer dependem um do outro. Os \mixers de
-Grover e de troca de arestas só funcionam a partir da superposição das
-rotas válidas, e o \mixer do WS-QAOA é adaptado ao seu próprio estado
-inicial.
-
-A Tabela~\ref{tab:cruzado} apresenta a taxa de rotas válidas de cada
-combinação, com a média de cinco execuções. Como $W_3$ tem uma única
-rota, essa taxa é também a probabilidade de medir a rota ótima. A linha
-de base é a fração de rotas no espaço em que cada estado inicial começa
-(Seção~\ref{sec:protocolo}).
+referência. A tabela a seguir apresenta os resultados obtidos.
 
 \begin{table}[htb!]
 \caption{Rotas válidas em $W_3$ para cada combinação de estado inicial e \textit{mixer}}
@@ -1476,8 +1464,20 @@ Dicke & XY (M2)  & 38,2 & 45,8 & 52,2 & 54,7 & 77,8 & 74,8 & 22,2 \\ \hline
 \end{table}
 \FloatBarrier
 
-\colorbox{cinza}{Resultado observável 1}: na Tabela~\ref{tab:cruzado},
-nenhuma combinação superou as configurações do código de referência.
+% A troca
+% foi feita apenas entre essas duas configurações porque, nos demais
+% modelos, o estado inicial e o \mixer dependem um do outro. Os \mixers de
+% Grover e de troca de arestas só funcionam a partir da superposição das
+% rotas válidas, e o \mixer do WS-QAOA é adaptado ao seu próprio estado
+% inicial.
+
+A Tabela~\ref{tab:cruzado} apresenta a taxa de rotas válidas de cada
+combinação, com a média de cinco execuções. Como $W_3$ tem uma única
+rota, essa taxa é também a probabilidade de medir a rota ótima. A linha
+de base é a fração de rotas no espaço em que cada estado inicial começa
+(Seção~\ref{sec:protocolo}).
+
+\colorbox{cinza}{Resultado observável 1}: nenhuma combinação superou as configurações do código de referência.
 Partindo da superposição uniforme, com qualquer um dos dois \mixers, a taxa
 de rotas válidas ficou entre 0,5\% e 1,8\%, próxima da linha de base de
 1,2\%. Com o \mixer XY, esse resultado era esperado, pois, na superposição
@@ -1494,90 +1494,105 @@ fora do subespaço com uma cidade por posição \cite{wang2020xy}.
 forma clara o M2, que passou de 38,2\% com $p = 1$ para 77,8\% com
 $p = 6$, sem ganho com $p = 8$.
 
-Como nenhuma combinação superou as do código de referência, a análise
-seguiu apenas com os modelos M1 a M4, em todas as instâncias e com $p$ de
-1 a 8. A Tabela~\ref{tab:camadas} apresenta a probabilidade de medir a
-rota ótima de cada modelo e a linha de base, que é a chance de sortear a
-rota ótima no espaço em que o modelo trabalha. Nas instâncias geradas, o valor é a
-média das três instâncias de cada tamanho. Os valores são médias de cinco
-execuções em $W_3$ e em $W_4$ com a cidade fixa e de três execuções nos
-demais casos. M1 e M2 aparecem apenas em $W_4$, pois os seus valores em
-$W_3$ estão na Tabela~\ref{tab:cruzado} e, com cinco cidades, exigiriam
-25 \qubits.
+GILBERTO: Se não houve melhoria, então o experimento terminou. Não tem motivo para fazer a análise abaixo
+GILBERTO: ajuste o quadro de experimentos como o objetivo de cada um.
+GILBERTO: RETIREI TUDO QUE ESTÁ EMBAIXO. DIFÍCIL ISSO!
+
+% Como nenhuma combinação superou as do código de referência, a análise
+% seguiu apenas com os modelos M1 a M4, em todas as instâncias e com $p$ de
+% 1 a 8. A Tabela~\ref{tab:camadas} apresenta a probabilidade de medir a
+% rota ótima de cada modelo e a linha de base. 
+% \begin{table}[htb!]
+% \caption{Probabilidade da rota ótima de M1 a M4 por instância e número de camadas}
+% \label{tab:camadas}
+% \centering
+% \footnotesize
+% \sbox{\figbox}{%
+% \renewcommand{\arraystretch}{1.25}%
+% \begin{tabular}{llccccccc}
+% \hline
+% & & \multicolumn{6}{c}{\textbf{Rota ótima (\%), por número de camadas}} & \\
+% \textbf{Modelo} & \textbf{Instância} & \textbf{$p = 1$} & \textbf{$p = 2$} & \textbf{$p = 3$} & \textbf{$p = 4$} & \textbf{$p = 6$} & \textbf{$p = 8$} & \textbf{\shortstack{Linha de\\base (\%)}} \\ \hline
+% M1 & $W_4$ & 0,0 & 0,1 & 0,0 & 0,1 & 0,0 & 0,0 & 0,01 \\
+% M2 & $W_4$ & 3,4 & 2,2 & 3,4 & 6,9 & 1,0 & 8,3 & 3,1 \\
+% M3 & $W_3$ & 24,2 & 26,3 & 50,6 & 54,7 & 67,4 & 66,4 & 12,5 \\
+% M3 & $W_4$ & 0,5 & 0,5 & 1,3 & 0,3 & 0,7 & 0,5 & 0,4 \\
+% M3 & $G_{4,k}$ & 0,4 & 0,6 & 1,0 & 0,9 & 0,6 & 0,4 & 0,4 \\
+% M3 & $G_{5,k}$ & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,003 \\
+% M4 & $W_3$ & 78,8 & 97,5 & 100,0 & 100,0 & 100,0 & 100,0 & 50,0 \\
+% M4 & $W_4$ & 11,1 & 5,8 & 23,8 & 18,6 & 19,7 & 33,3 & 7,4 \\
+% M4 & $G_{4,k}$ & 8,5 & 9,9 & 18,8 & 17,5 & 20,7 & 25,3 & 7,4 \\
+% M4 & $G_{5,k}$ & 1,0 & 1,1 & 0,9 & 1,6 & 2,0 & 1,8 & 0,8 \\ \hline
+% \end{tabular}}%
+% \medskip
+% \begin{minipage}{\wd\figbox}
+% \usebox{\figbox}\par\medskip
+% \fonte{Elaborado pelo autor.}
+% \end{minipage}
+% \end{table}
+% \FloatBarrier
+
+% GILBERTO: qual o padrão para gerar número de experimentos? Vc não pode fazer 5 em um, 3 no outro...
+% GILBERTO: isso vc deveria escrever no início da seção. Pois está repetindo sempre! AJUSTE.
+% GILBERTO: aliás, não está nada claro isso! sei que há limitação do número de qubits, mas precisa deixar claro no texto
+% GILBERTO: sempre que peço para melhorar! Deves ser CLARO e ESCREVER MENOS.
+
+% Nas instâncias geradas, o valor é a
+% média das três instâncias de cada tamanho. Os valores são médias de cinco
+% execuções em $W_3$ e em $W_4$ com a cidade fixa e de três execuções nos
+% demais casos. M1 e M2 aparecem apenas em $W_4$, pois os seus valores em
+% $W_3$ estão na Tabela~\ref{tab:cruzado} e, com cinco cidades, exigiriam
+% 25 \qubits.
+
+% GILBERTO: sempre que começa uma análise, inicia em 1.
+
+% \colorbox{cinza}{Resultado observável 4}: na Tabela~\ref{tab:camadas}, o
+% QAOA com \mixer X (M1 e M3) ficou próximo da linha de base em todas as
+% instâncias com quatro cidades ou mais, com no máximo 1,3\% de
+% probabilidade da rota ótima, e ficou em 0,0\% com cinco cidades.
+
+% \colorbox{cinza}{Resultado observável 5}: com a cidade fixa, o XY-QAOA (M4)
+% ficou acima da linha de base em todos os casos, exceto em $W_4$ com
+% $p = 2$, mas a margem diminui com o número de cidades. O modelo chegou a
+% 100\% em $W_3$, a 33,3\% em $W_4$ e a 25,3\% nas instâncias de quatro
+% cidades, para uma linha de base de 7,4\%, e ficou entre 0,9\% e 2,0\% nas
+% de cinco cidades, para uma linha de base de 0,8\%.
+
+% \colorbox{cinza}{Resultado observável 6}: fixar a cidade 0 aumentou a
+% probabilidade da rota ótima do QAOA e do XY-QAOA nas instâncias em que as
+% duas codificações foram executadas. Em $W_3$, o QAOA passou de no máximo
+% 1,8\% (M1) para até 67,4\% (M3). Em $W_4$, o XY-QAOA passou de no máximo
+% 8,3\% (M2) para até 33,3\% (M4), e M2 ficou abaixo da linha de base de
+% 3,1\% com $p = 2$ e $p = 6$.
+
+% \colorbox{cinza}{Resultado observável 7}: o aumento de $p$ não melhorou os
+% resultados de forma contínua. Em $W_3$, M3 parou de melhorar a partir de
+% $p = 6$, e M4 chegou a 100\% já com $p = 3$. Nas instâncias de quatro
+% cidades, M4 passou de 8,5\% com $p = 1$ para 25,3\% com $p = 8$, mas, em
+% $W_4$, os valores de M2 e M4 oscilaram entre camadas vizinhas,
+% provavelmente porque, com até 300 avaliações, o otimizador tem mais
+% dificuldade para ajustar os ângulos à medida que o seu número cresce
+% \cite{zhou2020qaoa}.
+
+A tabela a seguir apresenta o Experimento 3, em que os resultados foram obtidos com a variação dos parâmetros
+de otimização.
+
+GILBERTO: VOCÊ ESTÁ REPETINDO NOVAMENTE TUDO! 
+GILBERTO: JÁ MENCIONEI QUE A ANÁLISE DEVE SER FEITA APÓS A TABELA. A INFORMAÇÃO ABAIXO É UM RESULTADO OBSERVÁVEL! ENTÃO, COLOQUE-A EMBAIXO DA TABELA (RESUMA!)
+% O Experimento~3 avalia como os parâmetros da configuração base afetam o
+% resultado: a penalidade $A$, o otimizador clássico, o número de
+% avaliações e a forma de escolher os ângulos iniciais. Cada parâmetro foi
+% variado isoladamente, com os demais na configuração base, primeiro em
+% $W_3$, com M1 e M2, e depois em $W_4$, com M3 e M4. Como o QAOA com
+% \mixer X ficou próximo da linha de base em todas as variações, com taxa
+% de rotas válidas entre 0,5\% e 3,5\% em $W_3$, a
+% Tabela~\ref{tab:fatores} apresenta os resultados do XY-QAOA, o modelo em
+% que as diferenças entre os valores de cada parâmetro aparecem.
+
+GILBERTO: por que a tabela agora está percentual? As outras não estavam com taxa?
 
 \begin{table}[htb!]
-\caption{Probabilidade da rota ótima de M1 a M4 por instância e número de camadas}
-\label{tab:camadas}
-\centering
-\footnotesize
-\sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.25}%
-\begin{tabular}{llccccccc}
-\hline
-& & \multicolumn{6}{c}{\textbf{Rota ótima (\%), por número de camadas}} & \\
-\textbf{Modelo} & \textbf{Instância} & \textbf{$p = 1$} & \textbf{$p = 2$} & \textbf{$p = 3$} & \textbf{$p = 4$} & \textbf{$p = 6$} & \textbf{$p = 8$} & \textbf{\shortstack{Linha de\\base (\%)}} \\ \hline
-M1 & $W_4$ & 0,0 & 0,1 & 0,0 & 0,1 & 0,0 & 0,0 & 0,01 \\
-M2 & $W_4$ & 3,4 & 2,2 & 3,4 & 6,9 & 1,0 & 8,3 & 3,1 \\
-M3 & $W_3$ & 24,2 & 26,3 & 50,6 & 54,7 & 67,4 & 66,4 & 12,5 \\
-M3 & $W_4$ & 0,5 & 0,5 & 1,3 & 0,3 & 0,7 & 0,5 & 0,4 \\
-M3 & $G_{4,k}$ & 0,4 & 0,6 & 1,0 & 0,9 & 0,6 & 0,4 & 0,4 \\
-M3 & $G_{5,k}$ & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,003 \\
-M4 & $W_3$ & 78,8 & 97,5 & 100,0 & 100,0 & 100,0 & 100,0 & 50,0 \\
-M4 & $W_4$ & 11,1 & 5,8 & 23,8 & 18,6 & 19,7 & 33,3 & 7,4 \\
-M4 & $G_{4,k}$ & 8,5 & 9,9 & 18,8 & 17,5 & 20,7 & 25,3 & 7,4 \\
-M4 & $G_{5,k}$ & 1,0 & 1,1 & 0,9 & 1,6 & 2,0 & 1,8 & 0,8 \\ \hline
-\end{tabular}}%
-\medskip
-\begin{minipage}{\wd\figbox}
-\usebox{\figbox}\par\medskip
-\fonte{Elaborado pelo autor.}
-\end{minipage}
-\end{table}
-\FloatBarrier
-
-\colorbox{cinza}{Resultado observável 4}: na Tabela~\ref{tab:camadas}, o
-QAOA com \mixer X (M1 e M3) ficou próximo da linha de base em todas as
-instâncias com quatro cidades ou mais, com no máximo 1,3\% de
-probabilidade da rota ótima, e ficou em 0,0\% com cinco cidades.
-
-\colorbox{cinza}{Resultado observável 5}: com a cidade fixa, o XY-QAOA (M4)
-ficou acima da linha de base em todos os casos, exceto em $W_4$ com
-$p = 2$, mas a margem diminui com o número de cidades. O modelo chegou a
-100\% em $W_3$, a 33,3\% em $W_4$ e a 25,3\% nas instâncias de quatro
-cidades, para uma linha de base de 7,4\%, e ficou entre 0,9\% e 2,0\% nas
-de cinco cidades, para uma linha de base de 0,8\%.
-
-\colorbox{cinza}{Resultado observável 6}: fixar a cidade 0 aumentou a
-probabilidade da rota ótima do QAOA e do XY-QAOA nas instâncias em que as
-duas codificações foram executadas. Em $W_3$, o QAOA passou de no máximo
-1,8\% (M1) para até 67,4\% (M3). Em $W_4$, o XY-QAOA passou de no máximo
-8,3\% (M2) para até 33,3\% (M4), e M2 ficou abaixo da linha de base de
-3,1\% com $p = 2$ e $p = 6$.
-
-\colorbox{cinza}{Resultado observável 7}: o aumento de $p$ não melhorou os
-resultados de forma contínua. Em $W_3$, M3 parou de melhorar a partir de
-$p = 6$, e M4 chegou a 100\% já com $p = 3$. Nas instâncias de quatro
-cidades, M4 passou de 8,5\% com $p = 1$ para 25,3\% com $p = 8$, mas, em
-$W_4$, os valores de M2 e M4 oscilaram entre camadas vizinhas,
-provavelmente porque, com até 300 avaliações, o otimizador tem mais
-dificuldade para ajustar os ângulos à medida que o seu número cresce
-\cite{zhou2020qaoa}.
-
-\subsubsection{Experimento 3: Parâmetros da Otimização}
-\label{sec:exp3}
-
-O Experimento~3 avalia como os parâmetros da configuração base afetam o
-resultado: a penalidade $A$, o otimizador clássico, o número de
-avaliações e a forma de escolher os ângulos iniciais. Cada parâmetro foi
-variado isoladamente, com os demais na configuração base, primeiro em
-$W_3$, com M1 e M2, e depois em $W_4$, com M3 e M4. Como o QAOA com
-\mixer X ficou próximo da linha de base em todas as variações, com taxa
-de rotas válidas entre 0,5\% e 3,5\% em $W_3$, a
-Tabela~\ref{tab:fatores} apresenta os resultados do XY-QAOA, o modelo em
-que as diferenças entre os valores de cada parâmetro aparecem.
-
-\begin{table}[htb!]
-\caption{Efeito dos parâmetros no XY-QAOA}
+\caption{Análise dos parâmetros no XY-QAOA}
 \label{tab:fatores}
 \centering
 \footnotesize
@@ -1614,6 +1629,12 @@ Avaliações  & 50  & 40,9\% & 50,6\% & 13,9\% \\
 \end{minipage}
 \end{table}
 \FloatBarrier
+
+GILBERTO: NEM VOU PERDER TEMPO LENDO. PODES COLOCAR COMO RESULTADOS OBSERVÁVEIS. 
+GILBERTO: NÃO TEM MOTIVO PARA TER ESSE MONTE DE TEXTO. VOCÊ ESTÁ PAGANDO O PREÇO POR 
+TER DELEGADO A ANÁLISE PARA A LLM. 
+
+GILBERTO: EU EXCLUIRIA TUDO!
 
 Na Tabela~\ref{tab:fatores}, cada bloco corresponde a um parâmetro, e a linha marcada como base é a configuração usada nos demais experimentos (Apêndice~\ref{ap:parametros}). As três
 colunas mostram, respectivamente, a taxa de rotas válidas de M2 em $W_3$
