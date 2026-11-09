@@ -1230,8 +1230,8 @@ parâmetro e o motivo do valor escolhido estão no
 Apêndice~\ref{ap:parametros}. Cada configuração foi executada cinco vezes,
 com as sementes 42, 7, 13, 21 e 99, que fixam os ângulos iniciais e a
 amostragem. Nas configurações com 15 ou 16 \qubits, em que cada execução
-leva minutos, foram feitas apenas três execuções, com as sementes 42, 7 e
-13. Os resultados são apresentados pela média dessas execuções e pelo
+leva minutos, e nas instâncias geradas com a cidade fixa, foram feitas
+apenas três execuções, com as sementes 42, 7 e 13. Os resultados são apresentados pela média dessas execuções e pelo
 desvio-padrão amostral, calculado sobre as mesmas $n = 5$ ou $n = 3$
 execuções. Como as execuções de uma mesma configuração diferem apenas
 pela semente, esse desvio mostra quanto o resultado muda conforme o
@@ -1252,7 +1252,7 @@ configuração base, conforme o Quadro~\ref{quad:experimentos}.
 \hline
 \textbf{Experimento} & \textbf{Pergunta} & \textbf{Modelos} & \textbf{Instâncias} & \textbf{Parâmetro variado} & \textbf{Execuções} \\ \hline
 1 & A simulação e a amostragem se comportam como a teoria prevê? & todos & todas & número de \textit{shots} (1024 a 16384) & todas, mais 50 reamostragens \\ \hline
-2 & Qual é o efeito do estado inicial, do \mixer e do número de camadas? & M1 a M4 & $W_3$, $W_4$, $G_{4,k}$, $G_{5,k}$ & $p$ (1 a 8); combinação de estado inicial e \mixer; instância & 250 \\ \hline
+2 & Qual é a influência do estado inicial, do \mixer e do número de camadas? & M1 a M4 & $W_3$, $W_4$, $G_{4,k}$, $G_{5,k}$ & $p$ (1 a 8); combinação de estado inicial e \mixer das configurações de referência, em $W_3$; instância & 504 \\ \hline
 3 & Como a penalidade, o otimizador, o número de avaliações e o ponto inicial afetam o resultado? & M1 a M4 & $W_3$, $W_4$ & $A$ (0,5 a 3 vezes $\max(W_{uv})$); otimizador; avaliações (50 a 600); ângulos iniciais & 288 \\ \hline
 4 & Preservar as restrições no \mixer melhora o resultado na codificação por arestas? & M5 a M9 & $W_4$, $G_{5,1}$, $G_{6,k}$ & $p$ (1 a 6); $A$ em M6 & 263 \\ \hline
 5 & As variantes do XY-QAOA mudam o resultado? & M4 e variantes & $G_{5,1}$ & \mixer, estado inicial e Hamiltoniano & 36 \\ \hline
@@ -1277,7 +1277,7 @@ instâncias mais baratas de simular, e os otimizadores e as estratégias de
 ângulo inicial comparados nesse experimento estão no
 Apêndice~\ref{ap:parametros}. Como algumas
 configurações da base aparecem em mais de um experimento, o total de
-execuções distintas foi de 934.
+execuções distintas foi de 1188.
 
 Em cada execução foram registradas métricas da qualidade da solução e do
 custo do circuito, descritas no Apêndice~\ref{ap:metricas}. As duas
@@ -1309,9 +1309,9 @@ Esta seção apresenta e analisa os resultados dos experimentos descritos
 na Seção~\ref{sec:protocolo}. Os sete experimentos do
 Quadro~\ref{quad:experimentos} foram executados no ambiente da
 Seção~\ref{sec:ambiente}, com os modelos M1 a M10 e as variantes de M4,
-totalizando 934 execuções, além de 50 reamostragens usadas no
+totalizando 1188 execuções, além de 50 reamostragens usadas no
 Experimento~1. Os experimentos estão disponíveis no
-Github\footnote{\url{https://github.com/patrickwendling/TCC_II}}.
+GitHub\footnote{\url{https://github.com/patrickwendling/TCC_II}}.
 
 % A Seção~\ref{sec:experimentos} apresenta os experimentos na ordem do
 % Quadro~\ref{quad:experimentos}. Para cada um, retoma-se a pergunta que o experimento procura responder, apresentam-se os resultados obtidos e, ao final, listam-se os resultados observáveis. As duas
@@ -1329,61 +1329,61 @@ Github\footnote{\url{https://github.com/patrickwendling/TCC_II}}.
 \subsection{Experimentos}
 \label{sec:experimentos}
 
-% Os experimentos foram organizados do mais básico ao mais específico. O
-% Experimento~1 confere se a simulação produz resultados coerentes com a
-% teoria, condição para que os demais possam ser comparados. Os
-% Experimentos~2 e 3 avaliam as configurações do código de referência,
-% representadas pelos modelos M1 a M4. Os Experimentos~4 a 6 avaliam as
-% variações da literatura implementadas neste trabalho, representadas pelos
-% modelos M5 a M10 e pelas variantes do XY-QAOA, e o Experimento~7 compara todos os modelos em uma mesma
-% instância.
-
-% \subsubsection{Experimento 1: Consistência entre Simulação e Teoria}
-% \label{sec:exp1}
-
-GILBERTO: como estamos com problema de páginas (por causa do LLM do texto), estou
-mudando a forma de apresentação. Será uma descrição de cada experimento, encadeando
-as análises... Veja a estrutura.
-
-GILBERTO: teoria de Lucas? Coloque a referência
-
 O Experimento~1 analisa se os resultados produzidos pela simulação são
-coerentes com o que a teoria prevê para cada modelo. Essa verificação é a
-primeira etapa da análise, pois, se o Hamiltoniano, a amostragem ou o
-circuito de algum modelo estivessem incorretos, as diferenças observadas
-nos experimentos seguintes poderiam vir de um erro de implementação, e
-não do algoritmo. Foram feitas quatro verificações sobre as 934
-execuções: o mínimo do Hamiltoniano de cada modelo, a amostragem, duas
-equivalências previstas pela teoria e o número de portas dos circuitos. A tabela a seguir 
-apresenta os resultados.
+coerentes com o que a teoria prevê para cada modelo, quanto ao mínimo do
+Hamiltoniano \cite{lucas2014ising}, aos circuitos
+\cite{nielsen2010quantum} e à amostragem. Essa verificação é a primeira
+etapa da análise, pois, se o Hamiltoniano, o circuito ou a amostragem de
+algum modelo estivessem incorretos, as diferenças observadas nos
+experimentos seguintes poderiam vir de um erro de implementação, e não do
+algoritmo. O Quadro~\ref{quad:verificacoes} apresenta as verificações
+feitas no Hamiltoniano e nos circuitos, com o que a teoria prevê e o
+resultado obtido em cada uma.
 
-% A primeira verificação calculou a energia de todas as \textit{strings}
-% de cada modelo. Em todas as formulações, o Hamiltoniano aplicado no
-% circuito difere do custo com penalidades apenas por uma constante e, com
-% $A \geq \max(W_{uv})$, o estado de menor energia é a rota ótima, como
-% prevê a condição de \citeonline{lucas2014ising}. Com
-% $A = 0{,}5\max(W_{uv})$, valor usado no Experimento~3, o mínimo passa a
-% ser uma \textit{string} que não é rota, tanto em $W_3$ quanto em $W_4$.
-% Já no Hamiltoniano de \citeonline{gong2022hamilton}, usado em M6, o
-% mínimo nunca é uma rota, para nenhum valor de $A$: a penalidade
-% $(\sum x_{ij} - n)^2$ exige apenas $n$ arestas, e um conjunto de $n$
-% arestas baratas que não forma um ciclo custa 2 unidades a menos que a
-% rota ótima, tanto em $W_4$ quanto em $G_{5,1}$.
+\begin{quadro}[htb!]
+\caption{Verificações da implementação}
+\label{quad:verificacoes}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.15}%
+\begin{tabular}{|L{3.9cm}|L{5.3cm}|L{4.6cm}|}
+\hline
+\textbf{Verificação} & \textbf{O que a teoria prevê} & \textbf{Resultado} \\ \hline
+Mínimo do Hamiltoniano ($A \geq \max(W_{uv})$) & É a rota ótima \cite{lucas2014ising}. & Confirmado, exceto em M6. \\ \hline
+Mínimo do Hamiltoniano ($A = 0{,}5\max(W_{uv})$) & Pode não ser uma rota \cite{lucas2014ising}. & Não é rota em $W_3$ e em $W_4$. \\ \hline
+Mínimo do Hamiltoniano de M6 & A penalidade só controla o número de arestas \cite{gong2022hamilton}. & Não é rota para nenhum $A$ testado. \\ \hline
+Dicke + XY com e sem a penalidade de posição; WS-QAOA ($\varepsilon = 0{,}5$) e M5 & Os dois pares produzem o mesmo estado, no WS-QAOA a menos do sinal de $\beta$ \cite{wang2020xy,egger2021warmstart}. & Fidelidade igual a 1 nos dois pares. \\ \hline
+CNOTs por camada & Duas por termo $\sigma^z\sigma^z$, quatro por termo de três \qubits e quatro por par do \mixer XY \cite{nielsen2010quantum}. & Coincide com o previsto em todos os modelos formados por portas. \\ \hline
+\end{tabular}}%
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\smallskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{quadro}
+\FloatBarrier
 
-% A segunda verificação comparou as frequências medidas com as
-% probabilidades exatas do vetor de estado. Com 8192 \textit{shots}, a
-% fração de amostras na rota ótima deve se afastar da probabilidade exata,
-% em média, $\sqrt{q(1-q)/N}$, em que $q$ é a probabilidade exata da rota
-% ótima e $N$ é o número de \textit{shots}, e só em 2 das 934 execuções a diferença
-% passou de três desvios-padrão, proporção esperada em um conjunto desse
-% tamanho. Para medir o efeito do número de amostras, os ângulos finais de
-% M1 e M2 em $W_3$, com $p = 4$, foram medidos novamente com 1024 a 16384
-% \textit{shots}, sem nova otimização. A Tabela~\ref{tab:shots} compara o
-% desvio observado entre a probabilidade estimada e a exata com o desvio
-% previsto pela teoria.
+\colorbox{cinza}{Resultado observável 1}: no Quadro~\ref{quad:verificacoes}, o
+mínimo do Hamiltoniano é a rota ótima em todas as formulações, exceto em
+dois casos que a própria teoria prevê. Com $A = 0{,}5\max(W_{uv})$, a
+penalidade fica abaixo da condição de \citeonline{lucas2014ising}. Na
+formulação de \citeonline{gong2022hamilton}, usada em M6, a penalidade
+controla apenas o número de arestas e não garante um ciclo.
 
-GILBERTO: coloque a unidade na coluna e não na fonte. É p.p.? Não é melhor colocar um "delta"
-que é a diferença entre p.p.?
+\colorbox{cinza}{Resultado observável 2}: as previsões sobre os circuitos se
+confirmaram. Os estados que deveriam ser iguais tiveram fidelidade 1 e o
+número de CNOTs coincidiu com o previsto.
+
+Para verificar a amostragem, os ângulos finais de M1 e M2 em $W_3$, com
+$p = 4$, foram medidos novamente com 1024 a 16384 \textit{shots}, sem
+nova otimização. A Tabela~\ref{tab:shots} compara o desvio observado com
+o desvio previsto pela teoria. O desvio observado é o desvio-padrão, entre
+as cinco sementes, da diferença entre a probabilidade da rota ótima
+estimada e a exata. O desvio previsto é $\sqrt{q(1-q)/N}$, em que $q$ é a
+probabilidade exata e $N$ é o número de \textit{shots}. A coluna
+$\Delta$ é a diferença entre os dois. Além disso, nas 1188 execuções, a
+probabilidade medida se afastou da exata em mais de três desvios-padrão
+em apenas 4 (0,34\%), proporção próxima dos 0,27\% esperados pela teoria.
 
 \begin{table}[htb!]
 \caption{Desvio da probabilidade estimada em função do número de \textit{shots}}
@@ -1392,15 +1392,16 @@ que é a diferença entre p.p.?
 \footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.25}%
-\begin{tabular}{ccccc}
+\begin{tabular}{ccccccc}
 \hline
-& \multicolumn{2}{c}{\textbf{M1 (Hadamard + X)}} & \multicolumn{2}{c}{\textbf{M2 (Dicke + XY)}} \\
-\textbf{\textit{Shots}} & \textbf{Observado} & \textbf{Previsto} & \textbf{Observado} & \textbf{Previsto} \\ \hline
-1024  & 0,37 & 0,39 & 1,56 & 1,49 \\
-2048  & 0,16 & 0,28 & 0,53 & 1,06 \\
-4096  & 0,12 & 0,19 & 0,32 & 0,75 \\
-8192  & 0,12 & 0,14 & 0,34 & 0,53 \\
-16384 & 0,04 & 0,10 & 0,38 & 0,37 \\ \hline
+& \multicolumn{3}{c}{\textbf{M1 (Hadamard + X)}} & \multicolumn{3}{c}{\textbf{M2 (Dicke + XY)}} \\
+\textbf{\textit{Shots}} & \textbf{\shortstack{Observado\\(p.p.)}} & \textbf{\shortstack{Previsto\\(p.p.)}} & \textbf{\shortstack{$\Delta$\\(p.p.)}}
+& \textbf{\shortstack{Observado\\(p.p.)}} & \textbf{\shortstack{Previsto\\(p.p.)}} & \textbf{\shortstack{$\Delta$\\(p.p.)}} \\ \hline
+1024  & 0,37 & 0,39 & $-$0,02 & 1,56 & 1,49 & $+$0,07 \\
+2048  & 0,16 & 0,28 & $-$0,12 & 0,53 & 1,06 & $-$0,53 \\
+4096  & 0,12 & 0,19 & $-$0,07 & 0,32 & 0,75 & $-$0,43 \\
+8192  & 0,12 & 0,14 & $-$0,02 & 0,34 & 0,53 & $-$0,19 \\
+16384 & 0,04 & 0,10 & $-$0,06 & 0,38 & 0,37 & $+$0,01 \\ \hline
 \end{tabular}}%
 \medskip
 \begin{minipage}{\wd\figbox}
@@ -1410,62 +1411,46 @@ que é a diferença entre p.p.?
 \end{table}
 \FloatBarrier
 
-GILBERTO: as observações devem ser feitas no formato abaixo, logo após uma tabela, quadro ou gráfico. 
-Ainda, como vc está verificando se a implementação de referência está correta, deves observar 
-as informações na tabela: com a variação dos shots o que mudou? Essa diferença em p.p. 
-(falta uma coluna com a diferença "delta"), nos diz o que? Por que no M2 o observado ficou
-acima? AJUSTES TODAS AS OBSERVAÇÕES ABAIXO! Seja simples no texto e direto.
+\colorbox{cinza}{Resultado observável 3}: na Tabela~\ref{tab:shots}, o
+desvio observado diminui à medida que o número de \textit{shots} aumenta,
+de 0,37 para 0,04 p.p. no M1 e de 1,56 para 0,38 p.p. no M2, como prevê a
+teoria. A diferença $\Delta$ é negativa ou próxima de zero em todas as
+linhas, ou seja, a amostragem não errou mais do que o previsto.
 
-\colorbox{cinza}{Resultado observável 1}: Na Tabela~\ref{tab:shots}, o desvio observado é o desvio-padrão, entre as cinco sementes, da diferença entre a probabilidade da rota ótima estimada pelas amostras e
-a probabilidade exata. Em todas os shots, o observado ficou no mesmo patamar ou abaixo do previsto, e a
-média das estimativas não mudou com o número de amostras. Com 8192
-\textit{shots}, o erro de amostragem fica abaixo de 0,6 pontos percentuais.
-GILBERTO: o que significa "abaixo de 0.6". O que isso implica? No M2, para 1024, o observado (1,56) ficou maior que o previsto. Então, não podes generalizar como está no observado abaixo.
+\colorbox{cinza}{Resultado observável 4}: no M2 com 1024 \textit{shots}, o
+desvio observado ficou 0,07 p.p. acima do previsto. Como o desvio
+observado é calculado com apenas cinco execuções, mesmo sem erro na
+amostragem o seu valor pode ficar entre 0,35 e 1,67 vez o previsto, com
+95\% de confiança. O valor de 1,56 p.p. corresponde a 1,05 vez o
+previsto e está dentro dessa faixa.
 
-GILBERTO: não deves mencionar sobre experimentos que não foram ainda verificados! Fale sobre essa tabela
-\colorbox{cinza}{Resultado observável 2}: as frequências medidas com 8192 \textit{shots}
-reproduzem as probabilidades exatas com erro abaixo de 0,6 ponto
-percentual, de modo que as diferenças entre modelos nos experimentos
-seguintes não se devem à amostragem.
+\colorbox{cinza}{Resultado observável 5}: com 8192 \textit{shots}, valor
+usado em todas as execuções, o desvio observado foi de 0,12 p.p. no M1 e
+de 0,34 p.p. no M2, abaixo do previsto. Com esse número de amostras, o
+maior desvio previsto é de 0,55 p.p., quando a probabilidade é de 50\%.
+Por isso, diferenças menores que cerca de 1 p.p. entre duas configurações
+não podem ser atribuídas ao modelo.
 
-GILBERTO: mas como vc conseguiu observar isso dado que não existe a informação de portas na tabela?
-\colorbox{cinza}{Resultado observável 3}: os circuitos têm o número de portas previsto pela
-teoria, e as equivalências esperadas entre modelos se confirmam, o que
-indica que a implementação corresponde às formulações descritas na
-Seção~\ref{sec:referencia}.
+A seguir, o Experimento~2 avalia as duas configurações do código de
+referência, o QAOA (Hadamard e \mixer X) e o XY-QAOA (Dicke e \mixer XY),
+nos modelos M1 a M4. O objetivo é analisar a influência do estado
+inicial, do \mixer e do número de camadas $p$. Para verificar a
+influência do estado inicial em relação ao \mixer, foram feitas quatro
+combinações entre os dois estados iniciais e os dois \mixers na instância
+$W_3$, com $p$ de 1 a 8. Inicialmente, busca-se saber se alguma
+combinação tem resultado melhor que o das configurações do código de
+referência. A troca
+foi feita apenas entre essas duas configurações porque, nos demais
+modelos, o estado inicial e o \mixer dependem um do outro. Os \mixers de
+Grover e de troca de arestas só funcionam a partir da superposição das
+rotas válidas, e o \mixer do WS-QAOA é adaptado ao seu próprio estado
+inicial.
 
-
-GILBERTO: retirei o texto abaixo porque é um monte de informação confusa. Você 
-vai precisar reescrever TUDO!
-% A terceira verificação testou duas equivalências previstas pela teoria,
-% comparando os estados produzidos por dois circuitos com os mesmos
-% ângulos. Com o estado de Dicke e o \mixer XY, retirar a penalidade de
-% posição não altera o estado, porque essa penalidade vale zero em todo o
-% subespaço com uma cidade por posição. Com $\varepsilon = 0{,}5$, o
-% WS-QAOA deve coincidir com o QAOA de \mixer X \cite{egger2021warmstart},
-% que, na mesma codificação por arestas, é o modelo M5.
-% Nos dois casos, a fidelidade entre os estados foi igual a 1. A quarta
-% verificação contou as portas CNOT dos circuitos: em todos os modelos,
-% o número cresceu linearmente com $p$ e coincidiu com a contagem teórica,
-% de duas CNOTs por termo $\sigma^z\sigma^z$ do Hamiltoniano e quatro por
-% par de \qubits do \mixer XY. Além dessas verificações, conferiu-se que,
-% em todas as execuções, o custo esperado ao final da otimização ficou
-% abaixo do custo do estado inicial, o que mostra que o otimizador reduziu
-% a função em todos os modelos.
-
-GILBERTO: estou criando o link para o segundo experimento... não usaremos
-mais subsubseções
-
-GILBERTO: muitas palavras fora de contexto "efeito", "papel", "peças", etc.
-GILBERTO: veja como ajustei o texto abaixo de ligação entre o experimento 1 e 2.
-
-A seguir, o Experimento~2 avalia as duas configurações do código de referência, o
-QAOA (Hadamard e \mixer X) e o XY-QAOA (Dicke e \mixer XY), para os modelos M1 a M4. O objetivo é analisar a influência do estado inicial, \mixer e o número de camadas $p$. De forma a verificar a influência do estado inicial em relação ao \mixer, foram feitas quatro combinações entre os estados iniciais e \mixers para a instância $W_3$. O objetivo é, inicialmente, verificar se alguma combinação possui resultado melhor ao que está nos códigos de referência. Os resultados são apresentados na Tabela~\ref{tab:cruzado}.
-
-GILBERTO: agora, observe o seguinte: por que somente o M1 e M4? Veja que os demais não fazem sentido fazer
-essa troca, certo? Então, deixe claro no texto. Penso que precisas melhorar essa explicação lá no quadro dos experimentos.
-
-GILBERTO: deves criar a tabela com o número de camadas variando! No lugar de Rotas válidas, coloque p = 1, depois p = 2, ... 
+A Tabela~\ref{tab:cruzado} apresenta a taxa de rotas válidas de cada
+combinação, com a média de cinco execuções. Como $W_3$ tem uma única
+rota, essa taxa é também a probabilidade de medir a rota ótima. A linha
+de base é a fração de rotas no espaço em que cada estado inicial começa
+(Seção~\ref{sec:protocolo}).
 
 \begin{table}[htb!]
 \caption{Rotas válidas em $W_3$ para cada combinação de estado inicial e \textit{mixer}}
@@ -1474,13 +1459,14 @@ GILBERTO: deves criar a tabela com o número de camadas variando! No lugar de Ro
 \footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.25}%
-\begin{tabular}{llcc}
+\begin{tabular}{llccccccc}
 \hline
-\textbf{Estado inicial} & \textbf{\textit{Mixer}} & \textbf{Rotas válidas} & \textbf{Linha de base aleatória} \\ \hline
-Hadamard & X (M1)  & 1,6 $\pm$ 1,3\% & 1,2\% \\
-Hadamard & XY      & 1,0 $\pm$ 0,5\% & 1,2\% \\
-Dicke    & X       & 14,4 $\pm$ 10,6\% & 22,2\% \\
-Dicke    & XY (M2) & 54,7 $\pm$ 15,6\% & 22,2\% \\ \hline
+& & \multicolumn{6}{c}{\textbf{Rotas válidas (\%), por número de camadas}} & \\
+\textbf{Estado inicial} & \textbf{\textit{Mixer}} & \textbf{$p = 1$} & \textbf{$p = 2$} & \textbf{$p = 3$} & \textbf{$p = 4$} & \textbf{$p = 6$} & \textbf{$p = 8$} & \textbf{\shortstack{Linha de\\base (\%)}} \\ \hline
+Hadamard & X (M1)  & 0,7 & 0,9 & 1,8 & 1,6 & 1,8 & 0,5 & 1,2 \\
+Hadamard & XY  & 1,3 & 1,6 & 1,4 & 1,0 & 0,8 & 0,9 & 1,2 \\
+Dicke & X  & 22,1 & 20,4 & 22,1 & 14,4 & 14,5 & 5,5 & 22,2 \\
+Dicke & XY (M2)  & 38,2 & 45,8 & 52,2 & 54,7 & 77,8 & 74,8 & 22,2 \\ \hline
 \end{tabular}}%
 \medskip
 \begin{minipage}{\wd\figbox}
@@ -1490,132 +1476,92 @@ Dicke    & XY (M2) & 54,7 $\pm$ 15,6\% & 22,2\% \\ \hline
 \end{table}
 \FloatBarrier
 
-GILBERTO: RESULTADOS OBSERVÁVEIS... Faça de forma simples.
-Pelos números da tabela acima, não houve melhoria, então, agora é fazer a análise com todas as demais
-instâncias do M1-M4 variando o p, certo?
+\colorbox{cinza}{Resultado observável 1}: na Tabela~\ref{tab:cruzado},
+nenhuma combinação superou as configurações do código de referência.
+Partindo da superposição uniforme, com qualquer um dos dois \mixers, a taxa
+de rotas válidas ficou entre 0,5\% e 1,8\%, próxima da linha de base de
+1,2\%. Com o \mixer XY, esse resultado era esperado, pois, na superposição
+uniforme, só 5,3\% das \textit{strings} têm uma cidade por posição, e o
+\mixer XY não altera essa fração \cite{wang2020xy}.
 
-GILBERTO: comentei todo o texto abaixo porque é geração LLM. Quero que vc escreva e use LLM para
-melhorar e/ou corrigir o seu texto.
+\colorbox{cinza}{Resultado observável 2}: o estado de Dicke só superou a
+linha de base de 22,2\% junto com o \mixer XY (M2). Com o \mixer X, a taxa
+ficou próxima da linha de base até $p = 3$ e caiu para 5,5\% com $p = 8$,
+porque o \mixer X altera os \qubits individualmente e leva o estado para
+fora do subespaço com uma cidade por posição \cite{wang2020xy}.
 
+\colorbox{cinza}{Resultado observável 3}: o aumento de $p$ só melhorou de
+forma clara o M2, que passou de 38,2\% com $p = 1$ para 77,8\% com
+$p = 6$, sem ganho com $p = 8$.
 
-% Como $W_3$ tem uma única rota, a taxa de rotas válidas da Tabela~\ref{tab:cruzado} é também a
-% probabilidade de medir a rota ótima. A linha de base é a fração de rotas
-% no espaço em que cada estado inicial começa: entre as $2^9 = 512$
-% \textit{strings} de 9 \qubits, 6 são rotas (1,2\%); no subespaço com uma
-% cidade por posição, preparado pelo estado de Dicke, 6 das 27
-% \textit{strings} são rotas (22,2\%). Partindo da superposição uniforme,
-% nenhum dos dois \mixers se afastou da linha de base. Com o \mixer XY, o
-% resultado era esperado, porque esse \mixer conserva o número de \qubits em
-% $\ket{1}$ de cada posição \cite{wang2020xy} e, portanto, não corrige as
-% \textit{strings} do estado inicial que já não têm uma cidade por posição.
-% Partindo do estado de Dicke com o \mixer X, a taxa ficou abaixo da linha
-% de base do subespaço, pois o \mixer X inverte \qubits individualmente e
-% leva o estado para fora desse subespaço. Somente o par Dicke e XY superou a linha de
-% base, chegando a 54,7\%, porque é a única combinação em que o estado
-% começa e permanece no subespaço com uma cidade por posição.
+Como nenhuma combinação superou as do código de referência, a análise
+seguiu apenas com os modelos M1 a M4, em todas as instâncias e com $p$ de
+1 a 8. A Tabela~\ref{tab:camadas} apresenta a probabilidade de medir a
+rota ótima de cada modelo e a linha de base, que é a chance de sortear a
+rota ótima no espaço em que o modelo trabalha. Nas instâncias geradas, o valor é a
+média das três instâncias de cada tamanho. Os valores são médias de cinco
+execuções em $W_3$ e em $W_4$ com a cidade fixa e de três execuções nos
+demais casos. M1 e M2 aparecem apenas em $W_4$, pois os seus valores em
+$W_3$ estão na Tabela~\ref{tab:cruzado} e, com cinco cidades, exigiriam
+25 \qubits.
 
+\begin{table}[htb!]
+\caption{Probabilidade da rota ótima de M1 a M4 por instância e número de camadas}
+\label{tab:camadas}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.25}%
+\begin{tabular}{llccccccc}
+\hline
+& & \multicolumn{6}{c}{\textbf{Rota ótima (\%), por número de camadas}} & \\
+\textbf{Modelo} & \textbf{Instância} & \textbf{$p = 1$} & \textbf{$p = 2$} & \textbf{$p = 3$} & \textbf{$p = 4$} & \textbf{$p = 6$} & \textbf{$p = 8$} & \textbf{\shortstack{Linha de\\base (\%)}} \\ \hline
+M1 & $W_4$ & 0,0 & 0,1 & 0,0 & 0,1 & 0,0 & 0,0 & 0,01 \\
+M2 & $W_4$ & 3,4 & 2,2 & 3,4 & 6,9 & 1,0 & 8,3 & 3,1 \\
+M3 & $W_3$ & 24,2 & 26,3 & 50,6 & 54,7 & 67,4 & 66,4 & 12,5 \\
+M3 & $W_4$ & 0,5 & 0,5 & 1,3 & 0,3 & 0,7 & 0,5 & 0,4 \\
+M3 & $G_{4,k}$ & 0,4 & 0,6 & 1,0 & 0,9 & 0,6 & 0,4 & 0,4 \\
+M3 & $G_{5,k}$ & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,003 \\
+M4 & $W_3$ & 78,8 & 97,5 & 100,0 & 100,0 & 100,0 & 100,0 & 50,0 \\
+M4 & $W_4$ & 11,1 & 5,8 & 23,8 & 18,6 & 19,7 & 33,3 & 7,4 \\
+M4 & $G_{4,k}$ & 8,5 & 9,9 & 18,8 & 17,5 & 20,7 & 25,3 & 7,4 \\
+M4 & $G_{5,k}$ & 1,0 & 1,1 & 0,9 & 1,6 & 2,0 & 1,8 & 0,8 \\ \hline
+\end{tabular}}%
+\medskip
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\medskip
+\fonte{Elaborado pelo autor.}
+\end{minipage}
+\end{table}
+\FloatBarrier
 
-% O efeito do número de camadas foi avaliado executando M1 a M4 em $W_3$
-% com $p$ de 1 a 8. O Gráfico~\ref{graf:w3} mostra a taxa de rotas válidas
-% em função de $p$, separando as duas codificações.
+\colorbox{cinza}{Resultado observável 4}: na Tabela~\ref{tab:camadas}, o
+QAOA com \mixer X (M1 e M3) ficou próximo da linha de base em todas as
+instâncias com quatro cidades ou mais, com no máximo 1,3\% de
+probabilidade da rota ótima, e ficou em 0,0\% com cinco cidades.
 
-% \begin{grafico}[htb!]
-%     \caption{Rotas válidas em $W_3$ em função do número de camadas}
-%     \label{graf:w3}
-%     \centering
-%     \begin{minipage}{\textwidth}
-%         \centering
-%         \includegraphics[width=\textwidth]{images/res_w3_camadas.pdf}
-%         \fonte{Elaborado pelo autor.}
-%     \end{minipage}
-% \end{grafico}
-% \FloatBarrier
+\colorbox{cinza}{Resultado observável 5}: com a cidade fixa, o XY-QAOA (M4)
+ficou acima da linha de base em todos os casos, exceto em $W_4$ com
+$p = 2$, mas a margem diminui com o número de cidades. O modelo chegou a
+100\% em $W_3$, a 33,3\% em $W_4$ e a 25,3\% nas instâncias de quatro
+cidades, para uma linha de base de 7,4\%, e ficou entre 0,9\% e 2,0\% nas
+de cinco cidades, para uma linha de base de 0,8\%.
 
-% No Gráfico~\ref{graf:w3}, cada painel corresponde a uma codificação: à esquerda, a codificação
-% completa, com 9 \qubits (M1 e M2); à direita, a codificação com a cidade
-% 0 fixa, com 4 \qubits (M3 e M4). As linhas mostram a média entre as cinco
-% sementes, a faixa sombreada mostra um desvio-padrão em torno da média, e
-% as linhas tracejadas indicam a linha de base aleatória de cada estado
-% inicial. Na codificação completa, o QAOA (M1) ficou entre 0,5\% e 1,8\%
-% para todos os valores de $p$, praticamente sobre a linha de base de
-% 1,2\%, enquanto o XY-QAOA (M2) subiu de 38\% com $p = 1$ para 78\% com
-% $p = 6$. Com a cidade fixa, o espaço de busca cai para 16
-% \textit{strings}, das quais 2 são rotas, e os dois modelos melhoram: o
-% QAOA (M3) passou de 24\% para 67\%, acima da linha de base de 12,5\%, e o
-% XY-QAOA (M4) chegou a 100\% a partir de $p = 3$. Em nenhum modelo houve
-% ganho de $p = 6$ para $p = 8$, provavelmente porque, com 300 avaliações
-% para ajustar 16 ângulos, o otimizador não consegue aproveitar as camadas
-% adicionais.
+\colorbox{cinza}{Resultado observável 6}: fixar a cidade 0 aumentou a
+probabilidade da rota ótima do QAOA e do XY-QAOA nas instâncias em que as
+duas codificações foram executadas. Em $W_3$, o QAOA passou de no máximo
+1,8\% (M1) para até 67,4\% (M3). Em $W_4$, o XY-QAOA passou de no máximo
+8,3\% (M2) para até 33,3\% (M4), e M2 ficou abaixo da linha de base de
+3,1\% com $p = 2$ e $p = 6$.
 
-% O mesmo comportamento aparece em $W_4$, mas com valores menores, porque o
-% espaço de busca cresce. Na codificação completa, com 16 \qubits, o QAOA
-% (M1) mediu no máximo 0,07\% de rotas válidas, para uma linha de base de
-% 0,037\%, e o XY-QAOA (M2) mediu entre 10,7\% e 13,3\% de rotas válidas e
-% de 3,4\% a 3,9\% da rota ótima, pouco acima da linha de base do
-% subespaço, de 9,4\% e 3,1\%. Com a cidade fixa, o tempo de cada execução
-% caiu de até cerca de 4 minutos para no máximo 16 segundos, e os
-% resultados melhoraram. A Tabela~\ref{tab:fixa} apresenta M3 e M4 com
-% $p = 4$ em $W_4$ e nas instâncias geradas de quatro e cinco cidades.
-
-% \begin{table}[htb!]
-% \caption{Resultados de M3 e M4 com a cidade fixa ($p = 4$)}
-% \label{tab:fixa}
-% \centering
-% \footnotesize
-% \sbox{\figbox}{%
-% \renewcommand{\arraystretch}{1.25}%
-% \begin{tabular}{lcccc}
-% \hline
-% & \multicolumn{2}{c}{\textbf{M3 (Hadamard + X)}} & \multicolumn{2}{c}{\textbf{M4 (Dicke + XY)}} \\
-% \textbf{Instância} & \textbf{Rotas válidas} & \textbf{Rota ótima} & \textbf{Rotas válidas} & \textbf{Rota ótima} \\ \hline
-% $W_4$      & 2,1\% & 0,1\% & 60,8\% & 21,6\% \\
-% $G_{4,1}$  & 3,2\% & 1,2\% & 51,6\% & 16,2\% \\
-% $G_{4,2}$  & 2,9\% & 1,3\% & 44,9\% & 21,1\% \\
-% $G_{4,3}$  & 1,1\% & 0,3\% & 55,5\% & 15,1\% \\
-% $G_{5,1}$  & 0,1\% & 0,0\% & 13,0\% & 2,0\% \\
-% $G_{5,2}$  & 0,1\% & 0,0\% & 16,8\% & 1,4\% \\
-% $G_{5,3}$  & 0,2\% & 0,0\% & 19,5\% & 1,4\% \\ \hline
-% \multicolumn{5}{l}{\textit{Linha de base aleatória}} \\
-% 4 cidades & 1,2\% & 0,4\% & 22,2\% & 7,4\% \\
-% 5 cidades & 0,04\% & 0,003\% & 9,4\% & 0,8\% \\ \hline
-% \end{tabular}}%
-% \medskip
-% \begin{minipage}{\wd\figbox}
-% \usebox{\figbox}\par\medskip
-% \fonte{Elaborado pelo autor.}
-% \end{minipage}
-% \end{table}
-% \FloatBarrier
-
-% Na Tabela~\ref{tab:fixa}, as colunas mostram a taxa de rotas válidas e a probabilidade de medir a rota ótima, em média entre três sementes, e as duas últimas linhas
-% mostram os valores que se obteriam sorteando uma \textit{string} no
-% espaço de cada modelo: todas as \textit{strings}, para M3, e o subespaço
-% com uma cidade por posição, para M4. Com quatro cidades, M4 mediu de
-% 45\% a 61\% de rotas válidas e de 15\% a 22\% da rota ótima, cerca de
-% duas a três vezes a linha de base do subespaço, enquanto M3 mediu de
-% 1,1\% a 3,2\% de rotas válidas, no máximo dois pontos percentuais acima da
-% sua linha de base de 1,2\%. Com cinco cidades e 16 \qubits, M4 continuou acima
-% da linha de base, com 13\% a 19\% de rotas válidas e até 2\% da rota
-% ótima, mas com uma margem bem menor, e M3 praticamente não mediu rotas.
-
-% Resultado observável 1: o estado inicial e o \mixer só produzem efeito
-% quando atuam juntos. Em $W_3$, com a superposição uniforme ou com o
-% \mixer X, as rotas válidas não superaram a linha de base aleatória.
-
-% Resultado observável 2: nas instâncias com quatro cidades ou mais, o
-% QAOA com \mixer X (M1 e M3) mediu no máximo 3,2\% de rotas válidas, a
-% poucos pontos percentuais da linha de base, enquanto o XY-QAOA (M2 e M4)
-% mediu de 11\% a 61\% e superou a linha de base em todas as instâncias,
-% com vantagem que diminui à medida que o número de cidades cresce.
-
-% Resultado observável 3: fixar a cidade 0 manteve a ordem entre os modelos
-% e melhorou os resultados de ambos, com tempo de execução reduzido de
-% minutos para segundos. Por isso, as variações de parâmetros em $W_4$ do Experimento~3 usam
-% M3 e M4.
-
-% Resultado observável 4: aumentar o número de camadas melhorou os
-% resultados até $p = 6$. Com o limite de 300 avaliações, $p = 8$ não trouxe
-% ganho.
+\colorbox{cinza}{Resultado observável 7}: o aumento de $p$ não melhorou os
+resultados de forma contínua. Em $W_3$, M3 parou de melhorar a partir de
+$p = 6$, e M4 chegou a 100\% já com $p = 3$. Nas instâncias de quatro
+cidades, M4 passou de 8,5\% com $p = 1$ para 25,3\% com $p = 8$, mas, em
+$W_4$, os valores de M2 e M4 oscilaram entre camadas vizinhas,
+provavelmente porque, com até 300 avaliações, o otimizador tem mais
+dificuldade para ajustar os ângulos à medida que o seu número cresce
+\cite{zhou2020qaoa}.
 
 \subsubsection{Experimento 3: Parâmetros da Otimização}
 \label{sec:exp3}
@@ -1979,7 +1925,7 @@ M10: WS-QAOA ($\varepsilon = 0{,}25$) & 10 & 2 & 10,3\% & 8,6 $\pm$ 7,8\% & 120 
 M4: XY-QAOA, cidade fixa & 16 & 4 & 13,0\% & 2,0 $\pm$ 1,6\% & 1104 & 193 \\
 M5: X com penalidades & 10 & 4 & 4,1\% & 0,7 $\pm$ 0,7\% & 240 & 7 \\
 M6: penalidade de Gong & 10 & 6 & 1,3\% & 0,2 $\pm$ 0,1\% & 540 & 14 \\
-M3: QAOA, cidade fixa & 16 & 4 & 0,1\% & 0,0 $\pm$ 0,0\% & 672 & 166 \\ \hline
+M3: QAOA, cidade fixa & 16 & 3 & 0,1\% & 0,0 $\pm$ 0,0\% & 504 & 134 \\ \hline
 \end{tabular}}%
 \medskip
 \begin{minipage}{\wd\figbox}
@@ -2002,7 +1948,7 @@ classicamente como matriz, sem circuito em portas apresentado pelos
 autores \cite{ruan2020qaoa}. Por isso, esses dois modelos tendem a ter os
 circuitos mais caros da tabela. O tempo reflete apenas o custo da
 simulação, que cresce com o número de \qubits: os modelos com 16 \qubits
-levaram mais de 160 segundos por execução, contra menos de 15 segundos
+levaram mais de 130 segundos por execução, contra menos de 15 segundos
 dos modelos com 10 \qubits formados por portas.
 
 Resultado observável 1: em $G_{5,1}$, os modelos que restringem a busca
@@ -2026,8 +1972,8 @@ O que mais pesou nos resultados foi a forma de tratar as restrições. Quando as
 o algoritmo mediu poucas rotas: com cinco cidades, no máximo 5,4\% das
 amostras foram rotas válidas e menos de 1\% foram a rota ótima, valores
 próximos aos de um sorteio entre as \textit{strings} (Experimentos~2 e
-4), mesmo com o otimizador reduzindo
-o custo esperado em todas as execuções (Experimento~1). Esse
+4), mesmo com o otimizador reduzindo o custo esperado nessas
+configurações. Esse
 comportamento corresponde à limitação apontada na Seção~\ref{sec:qaoa}:
 como o \mixer X não preserva o subespaço de soluções viáveis, a redução
 do custo esperado vem, em grande parte, de \textit{strings} com menos
@@ -2112,8 +2058,9 @@ o circuito no conjunto de rotas válidas. O \mixer de troca de arestas de
 mediram a rota ótima com probabilidade de 66\% e 30\% em uma instância de
 cinco cidades, contra 8,3\% de um sorteio entre as rotas, e o XY-QAOA de
 \citeonline{wang2020xy}, com o estado de Dicke e a cidade fixa, chegou a
-100\% de rotas válidas em $W_3$ e a cerca de 22\% de probabilidade da
-rota ótima em $W_4$, quase três vezes a de um sorteio no subespaço. Somam-se a essas técnicas as codificações que reduzem o número
+100\% de rotas válidas em $W_3$ e a 33\% de probabilidade da rota ótima
+em $W_4$, com $p = 8$, mais de quatro vezes a de um sorteio no
+subespaço. Somam-se a essas técnicas as codificações que reduzem o número
 de \qubits, com a cidade fixa ou por arestas, a escolha de uma penalidade
 de pelo menos $\max(W_{uv})$, os otimizadores livres de gradiente e, quando
 a relaxação contínua aponta uma boa rota, o WS-QAOA de
@@ -2393,7 +2340,7 @@ Otimizador & Método que ajusta os ângulos $\gamma$ e $\beta$. & COBYLA \cite{p
 Avaliações & Número máximo de cálculos do valor esperado durante a otimização. & 300 & Limita o tempo de cada execução e é igual para todos os modelos, o que torna a comparação justa. \\ \hline
 Ângulos iniciais & Ponto de partida do otimizador. & sorteados em $[-\pi, \pi]$ & A paisagem tem muitos mínimos locais, e o sorteio evita favorecer um ponto de partida. \\ \hline
 \textit{Shots} & Número de amostras da medição final. & 8192 & Estima uma probabilidade com desvio-padrão abaixo de 0,6 ponto percentual. \\ \hline
-Sementes & Sorteio dos ângulos iniciais e das amostras. & 42, 7, 13, 21 e 99 (42, 7 e 13 com 15 ou 16 \qubits) & Repetir cada configuração mostra quanto o resultado varia com o ponto de partida e permite reproduzir as execuções. \\ \hline
+Sementes & Sorteio dos ângulos iniciais e das amostras. & 42, 7, 13, 21 e 99 (42, 7 e 13 nos casos da Seção~\ref{sec:protocolo}) & Repetir cada configuração mostra quanto o resultado varia com o ponto de partida e permite reproduzir as execuções. \\ \hline
 Regularização ($\varepsilon$), só em M10 & Quanto o estado inicial do WS-QAOA pode se aproximar da relaxação contínua (Seção~\ref{sec:analise-trabalhos}). & 0,25 & Valor intermediário entre partir da relaxação ($\varepsilon = 0$) e partir da superposição uniforme ($\varepsilon = 0{,}5$). \\ \hline
 \end{tabular}}%
 \begin{minipage}{\wd\figbox}

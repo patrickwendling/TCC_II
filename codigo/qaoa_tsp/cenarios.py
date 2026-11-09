@@ -186,6 +186,11 @@ def baterias():
                                                         ["uniforme_pi", "dominios", "incremental"]) +
                              variar(REF, ["W3"], "ponto_inicial", ["rampa", "constante"], sementes=[42]))
     b["E7_W4"] = (1, "p", variar(REF, ["W4"], "p", [1, 3, 5], sementes=SEMENTES[:3]))
+    # combinações cruzadas e W4 com os mesmos valores de p da E1 (pedido na revisão de nov/2026)
+    b["E2_cruzado_camadas"] = (1, "p", [
+        cenario("farhi_n2", "W3", s, initialize=ini, mixer=mx, p=p)
+        for ini, mx in [("hadamard", "XY"), ("dicke", "X")] for p in [1, 2, 3, 6, 8] for s in SEMENTES])
+    b["E7_W4_camadas"] = (1, "p", variar(REF, ["W4"], "p", [2, 4, 6, 8], sementes=SEMENTES[:3]))
 
     # ---- fase 2: cidade 0 fixa contra n², mesmas condições da E1 (W3) e da E7 (W4)
     b["F2_fixa"] = (2, "p", variar(FIXA, ["W3"], "p", [1, 2, 3, 4, 6, 8]) +
@@ -202,6 +207,8 @@ def baterias():
                              variar(FIXA, ["W4"], "ponto_inicial", ["rampa", "constante"], sementes=[42]))
     b["F3_instancias"] = (3, "instancia", variar(FIXA, ["W4", "G4_1", "G4_2", "G4_3", "G5_1", "G5_2", "G5_3"],
                                                  "p", [4], sementes=SEMENTES[:3]))
+    b["F3_instancias_camadas"] = (3, "p", variar(FIXA, ["G4_1", "G4_2", "G4_3", "G5_1", "G5_2", "G5_3"],
+                                                 "p", [1, 2, 3, 6, 8], sementes=SEMENTES[:3]))
 
     # ---- fase 4: evoluções
     # G5_1 com a cidade 0 fixa: 4 cidades por posição (com 3, anel e grafo completo são iguais)
