@@ -325,9 +325,8 @@ os \textit{trade-offs} de cada escolha de operador de mistura, de estado
 inicial e de codificação do problema.
 
 Com base nesse contexto, este trabalho é norteado pela seguinte questão de
-pesquisa: quais técnicas permitem a resolução do TSP por meio do QAOA? O
-objetivo geral é analisar o algoritmo QAOA aplicado ao TSP, de forma a obter
-o melhor conjunto de técnicas que permita sua solução eficiente,
+pesquisa: quais as técnicas que permitem a resolução do TSP por meio do QAOA? Para 
+responder a questão des pesquisa, este trabalho tem como objetivo geral analisar o algoritmo QAOA aplicado ao TSP, de forma a obter o melhor conjunto de técnicas que permita sua solução eficiente,
 identificando suas características, as principais evoluções propostas pela
 literatura e o impacto dessas variações na qualidade da formulação quântica
 do TSP. Para isso, definem-se os seguintes objetivos específicos: (i) identificar e analisar, por meio de revisão bibliográfica sistemática, as principais variações do QAOA propostas para o TSP, descrevendo os fundamentos de cada abordagem, suas contribuições em relação ao QAOA e as limitações que cada uma busca superar; e (ii) analisar quantitativamente as variações identificadas, por meio de simulação computacional no \textit{framework} \textit{Qiskit}, de forma a comparar o desempenho das diferentes técnicas na resolução do TSP.
@@ -1400,11 +1399,9 @@ linha de base de 22,2\% com o \mixer XY (M2). Com o \mixer X, o percentual
 caiu para 5,5\% com $p = 8$, pois esse \mixer leva o estado para fora do
 subespaço com uma cidade por posição \cite{wang2020xy}.
 
-\colorbox{cinza}{Resultado observável 3}: o aumento de $p$ só melhorou de
-forma clara o M2, que passou de 38,2\% com $p = 1$ para 77,8\% com
-$p = 6$, sem ganho com $p = 8$.
+\colorbox{cinza}{Resultado observável 3}: o aumento de $p$ melhorou apenas o M2, que passou de 38,2\% com $p = 1$ para 77,8\% com $p = 6$, sem ganho com $p = 8$.
 
-A Tabela~\ref{tab:fatores} apresenta o Experimento~3, em que os
+A Tabela~\ref{tab:fatores} a seguir apresenta o Experimento~3, em que os
 resultados do XY-QAOA foram obtidos com a variação da penalidade e dos
 parâmetros de otimização.
 
@@ -1445,35 +1442,40 @@ Linha de base & & 22,2 & 22,2 & 7,4 \\ \hline
 \begin{minipage}{\wd\figbox}
 \usebox{\figbox}\par\medskip
 \fonte{Elaborado pelo autor.}\par\smallskip
-{\footnotesize Nota: M1 e M3 ficaram entre 0,5\% e 3,5\% de rotas válidas
-em todas as variações, perto da linha de base de 1,2\%, e por isso não
-aparecem na tabela. A rampa e os ângulos constantes, com uma única
-execução, não têm desvio-padrão.}
 \end{minipage}
 \end{table}
 \FloatBarrier
 
-\colorbox{cinza}{Resultado observável 1}: com $A = 0{,}5\max(W_{uv})$, o
+\colorbox{cinza}{Resultado observável 1}: M1 e M3 ficaram entre 0,5\% e 3,5\% de rotas válidas
+em todas as variações, perto da linha de base de 1,2\%, e por isso não
+aparecem na tabela. A rampa e os ângulos constantes, com uma única
+execução, não tiveram desvio-padrão.
+
+\colorbox{cinza}{Resultado observável 2}: com $A = 0{,}5\max(W_{uv})$, o
 percentual de rotas válidas caiu para 18,4\% em $W_3$, abaixo da linha de
 base, e para 42,0\% em $W_4$. A partir de $A = \max(W_{uv})$, aumentar a
 penalidade não trouxe ganho consistente.
 
-\colorbox{cinza}{Resultado observável 2}: nenhum dos otimizadores livres
+\colorbox{cinza}{Resultado observável 3}: nenhum dos otimizadores livres
 de gradiente (COBYLA, Nelder-Mead e Powell) foi o melhor nas três
-colunas, e o SPSA e o ADAM ficaram abaixo desses três em todas.
+rotas válidas e ótima, e o SPSA e o ADAM ficaram abaixo em todas as rotas.
 
-\colorbox{cinza}{Resultado observável 3}: mais avaliações melhoraram os
-resultados nas três colunas, com ganho decrescente. Em $W_3$, M2 passou
+GILBERTO: o que isso significa? 
+\colorbox{cinza}{Resultado observável 4}: mais avaliações melhoraram os
+resultados nas rotas, com ganho decrescente. Em $W_3$, M2 passou
 de 40,9\% com 50 avaliações para 54,7\% com 300 e 57,9\% com 600.
 
-\colorbox{cinza}{Resultado observável 4}: as estratégias de ângulo inicial
+\colorbox{cinza}{Resultado observável 5}: as estratégias de ângulo inicial
 mudaram a média em até 11 p.p. em relação ao sorteio em $[-\pi,\pi]$,
-menos que o desvio-padrão entre sementes, e nenhuma foi melhor nas três
-colunas.
+menos que o desvio-padrão entre sementes, e nenhuma foi melhor nas rotas.
 
-A Tabela~\ref{tab:arestas} apresenta o Experimento~4, que compara os
+GILBERTO: "com os que as..."?
+
+A seguir, a Tabela~\ref{tab:arestas} apresenta o Experimento~4, que compara os
 modelos que tratam as restrições por penalidades (M5 e M6) com os que as
 preservam no \mixer (M7 a M9).
+
+GILBERTO: veja o quadro de experimentos com o que vc colocou aqui. Onde estão todas as instâncias?
 
 \begin{table}[htb!]
 \caption{Rota ótima nos modelos M5 a M9, por número de camadas}
@@ -1513,9 +1515,11 @@ mediu entre 0,2\% e 0,5\% de rotas válidas, para uma linha de base de
 \end{table}
 \FloatBarrier
 
+GILBERTO: a nota vem como observação! ajuste em todas.
+
 \colorbox{cinza}{Resultado observável 1}: em $W_4$, M7, M8 e M9 mediram a
 rota ótima em 100\% das amostras já com $p = 1$, pois as duas outras
-rotas têm o mesmo custo, e uma camada basta \cite{bartschi2020grover}.
+rotas têm o mesmo custo, e uma camada é o suficiente \cite{bartschi2020grover}.
 Por isso, esses modelos só se diferenciam em $G_{5,1}$.
 
 \colorbox{cinza}{Resultado observável 2}: em $G_{5,1}$, os modelos que
@@ -1532,7 +1536,7 @@ base em $G_{5,1}$, o que é coerente com o mínimo do seu Hamiltoniano não
 ser uma rota (Experimento~1). Em $G_{6,k}$, M5 mediu poucas rotas válidas, e a
 penalidade de subciclo não pôde ser avaliada.
 
-A Tabela~\ref{tab:xy} apresenta o Experimento~5, com as variantes do
+A análise a seguir mostra os resultados do Experimento 5 com as variantes do
 XY-QAOA de cidade fixa (M4) em $G_{5,1}$.
 
 \begin{table}[htb!]
@@ -1589,12 +1593,14 @@ o desvio-padrão.
 completo, com rota ótima um pouco menor, de 0,5\% e 0,6\%, contra 2,0\%
 e 1,5\%.
 
+GILBERTO: "todas as amostras foram rotas"? rotas válidas?
+
 \colorbox{cinza}{Resultado observável 4}: partindo da rota fixa, a
 rota ótima não passou de 0,6\%. Com o \mixer em anel, todas as amostras foram rotas, mas nenhuma foi a ótima, e, nos
 demais, o desvio de cerca de 50 p.p. vem de sementes que ficaram na
 rota inicial.
 
-A Tabela~\ref{tab:ws} apresenta o Experimento~6, com o WS-QAOA (M10)
+Os resultados do Experimento~6 são apresentados na Tabela~\ref{tab:ws}, com o WS-QAOA (M10)
 para cada valor de $\varepsilon$ e de $p$.
 
 \begin{table}[htb!]
@@ -1643,12 +1649,17 @@ a 0,1 e 0,25.
 modelo equivale a M5 (Experimento~1) e ficou na mesma faixa de M5 na
 Tabela~\ref{tab:arestas}.
 
+GILBERTO: coloque o observável 4 junto com o 3, pois fala-se do erro. 
+
 \colorbox{cinza}{Resultado observável 4}: com $\varepsilon = 0$, os
 \qubits com valor relaxado 0 ou 1 não são alterados pelo \mixer
-\cite{egger2021warmstart}, o que não prejudicou o resultado, pois esses
+de \citeonline{egger2021warmstart}, o que não prejudicou o resultado, pois esses
 \qubits já estavam no valor da rota ótima.
 
-A Tabela~\ref{tab:comparacao} apresenta o Experimento~7, que compara os
+
+GILBERTO: "cada um no número de camadas"? texto ruim!
+
+A seguir, a Tabela~\ref{tab:comparacao} apresenta o Experimento~7, que compara os
 modelos em $G_{5,1}$, cada um no número de camadas com o melhor
 resultado.
 
@@ -1687,13 +1698,16 @@ vindo do estado inicial.}
 \FloatBarrier
 
 \colorbox{cinza}{Resultado observável 1}: apenas os modelos que
-restringem a busca às rotas válidas (M7 e M8) ficaram claramente acima
+restringem a busca às rotas válidas (M7 e M8) ficaram acima
 dos 8,3\% de um sorteio entre as 12 rotas, com 66,0\% e 30,4\%. M10, com
 8,6\% $\pm$ 7,8, ficou no mesmo nível desse sorteio.
 
 \colorbox{cinza}{Resultado observável 2}: os modelos que tratam as
 restrições, total ou parcialmente, por penalidades e sem a relaxação
 contínua (M3 a M6) mediram a rota ótima em no máximo 2,0\% das amostras.
+
+GILBERTO: novamente vc está citando no texto de forma errada. Ajustei alguns, mas não farei mais.
+
 
 \colorbox{cinza}{Resultado observável 3}: o custo em portas de M7 e M8,
 que não aparece na tabela, tende a ser alto, pois a preparação do estado de Grover exige $\mathcal{O}(n^3)$ portas
@@ -1708,21 +1722,21 @@ segundos por execução, contra no máximo 40 segundos dos modelos com 10
 \subsection{Discussões}
 \label{sec:discussoes}
 
-Esta seção resume os sete experimentos, relacionando cada um com os
-trabalhos da Seção~\ref{sec:trabalhos}, e, ao final, responde à questão
+
+Esta seção analisa os resultados obtidos dos experimentos com os trabalhos relacionados e, ao final, responde à questão
 de pesquisa.
 
-O Experimento~1 confirmou que a implementação segue a teoria. O mínimo do
+\colorbox{cinza}{Discussão 1}: o Experimento~1 confirmou que a implementação segue a teoria. O mínimo do
 Hamiltoniano foi a rota ótima com $A$ a partir de $\max(W_{uv})$, limite
 da condição de \citeonline{lucas2014ising}, e deixou de ser uma rota com
 $A = 0{,}5\max(W_{uv})$. A exceção foi a formulação de
-\citeonline{gong2022hamilton}, em que o mínimo não é rota para nenhum
+\citeonline{gong2022hamilton}, em que o mínimo não é a rota para nenhum
 $A$. Os circuitos equivalentes produziram o
-mesmo estado, e o erro da amostragem ficou abaixo do previsto. Assim, as
+mesmo estado, sendo que o erro da amostragem ficou abaixo do previsto. Assim, as
 diferenças entre os modelos vêm do algoritmo, e não da implementação.
 
-No Experimento~2, só o XY-QAOA de \citeonline{wang2020xy}, com o estado
-de Dicke, ficou claramente acima da linha de base entre as configurações
+\colorbox{cinza}{Discussão 2}: No Experimento~2, somente o XY-QAOA de \citeonline{wang2020xy}, com o estado
+de Dicke, ficou acima da linha de base entre as configurações
 do código de referência, chegando a 77,8\% de rotas válidas em $W_3$.
 Trocar apenas o estado inicial ou apenas o \mixer não ajudou, o que é
 coerente com a proposta de \citeonline{hadfield2019qaoa}, em que os dois
@@ -1731,8 +1745,10 @@ de \citeonline{farhi2014qaoa} vale para ângulos ótimos com
 $p \to \infty$, mas, com 300 avaliações, o ganho do XY-QAOA parou em $p = 6$, como
 esperado pela dificuldade de ajustar mais ângulos \cite{zhou2020qaoa}.
 
-No Experimento~3, com $A = 0{,}5\max(W_{uv})$, abaixo da condição de
-\citeonline{lucas2014ising}, o percentual de rotas válidas caiu, e, a
+GILBERTO: novamente citação errada
+
+\colorbox{cinza}{Discussão 3}: no Experimento~3, com $A = 0{,}5\max(W_{uv})$ abaixo da condição de
+\citeonline{lucas2014ising}, o percentual de rotas válidas caiu e, a
 partir de $\max(W_{uv})$, aumentar $A$ não trouxe ganho. Os
 otimizadores livres de gradiente ficaram à frente do SPSA
 \cite{spall1992spsa} e do ADAM \cite{kingma2015adam} com o mesmo número
@@ -1740,7 +1756,9 @@ de avaliações, e as estratégias de ângulo inicial, como a
 construção camada a camada de \citeonline{zhou2020qaoa}, mudaram a média
 menos que a variação entre sementes, cujo desvio-padrão chegou a 32 p.p.
 
-O Experimento~4 foi o que mais separou as abordagens. Preservar as
+GILBERTO: resposta confusa
+
+\colorbox{cinza}{Discussão 4}: o Experimento~4 foi o que mais separou as abordagens. Preservar as
 restrições no \mixer, como propõem \citeonline{bartschi2020grover} e
 \citeonline{ruan2020qaoa}, levou a rota ótima a 30,4\% e 66,0\% das
 amostras em $G_{5,1}$, respectivamente, enquanto os modelos com penalidades e \mixer X
@@ -1752,7 +1770,7 @@ das amostras, resultado compatível com o teste de cinco cidades de
 quatro pontos, não se transferiu para o ciclo, o que é coerente com o
 mínimo do seu Hamiltoniano não ser uma rota.
 
-No Experimento~5, as variantes do XY-QAOA com cinco cidades aumentaram
+\colorbox{cinza}{Discussão 5}: no Experimento~5, as variantes do XY-QAOA com cinco cidades aumentaram
 as rotas válidas, mas não a rota ótima, que ficou perto da linha de base.
 O grafo completo teve resultado um pouco melhor que o anel, como relatam
 \citeonline{wang2020xy}, e retirar a penalidade de posição reduziu o
@@ -1760,18 +1778,20 @@ circuito sem alterar o estado. Partindo de uma única rota, no lugar do
 estado de Dicke, a rota ótima não passou de 0,6\%, e parte das execuções
 ficou presa na rota inicial.
 
-No Experimento~6, o WS-QAOA de \citeonline{egger2021warmstart} partiu de
-um estado próximo da solução, como propõem os autores, mas quase todo o
+GILBERTO: não ficou clara a parte final
+
+\colorbox{cinza}{Discussão 6}: no Experimento~6, o WS-QAOA de \citeonline{egger2021warmstart} partiu de
+um estado próximo da solução, como propõem os autores, mas majoritariamente o
 resultado veio desse estado, e as camadas acrescentaram no máximo cerca
 de 13 p.p. Nas duas instâncias, a relaxação arredondada já era a rota
 ótima, o que afastou a limitação apontada na
 Seção~\ref{sec:analise-trabalhos}, e o modelo partiu, na prática, da
 resposta.
 
-O Experimento~7 reuniu a comparação em $G_{5,1}$. Só os modelos de
-\citeonline{ruan2020qaoa} e \citeonline{bartschi2020grover} ficaram
-claramente acima dos 8,3\% de um sorteio entre as rotas, e, com exceção
-do WS-QAOA, cujo resultado vem da relaxação, a ordem dos modelos
+GILBERTO: o início já está ruim! Ainda "Só?"
+
+\colorbox{cinza}{Discussão 7}: o Experimento~7 reuniu a comparação em $G_{5,1}$. Só os modelos de
+\citeonline{ruan2020qaoa} e \citeonline{bartschi2020grover} ficaram acima dos 8,3\% de um sorteio entre as rotas, e, com exceção do WS-QAOA, cujo resultado vem da relaxação, a ordem dos modelos
 acompanhou o quanto cada um preserva as restrições, como antecipava o
 Quadro~\ref{quad:comparacao}. A contrapartida é o custo. Os
 \mixers desses dois modelos foram aplicados como matrizes. Em um
@@ -1779,14 +1799,20 @@ processador real, a preparação do estado de Grover exige
 $\mathcal{O}(n^3)$ portas \cite{bartschi2020grover}, e o \mixer de
 troca de arestas foi proposto sem circuito em portas
 \cite{ruan2020qaoa}. O XY-QAOA, que tem circuito em portas, já passou de
-mil CNOTs com 16 \qubits. Circuitos desse tamanho estão além do que os processadores
+mil CNOTs com 16 \qubits. Circuitos com grande profundidade estão além do que os processadores
 \NISQ executam com fidelidade razoável \cite{preskill2018quantum}.
 
-Retomando a questão de pesquisa, quais técnicas permitem a resolução do
-TSP por meio do QAOA, os resultados indicam que são as que mantêm o
+GILBERTO: mantém o circuito?
+
+GILBERTO: sorteio? Linha base?
+
+GILBERTO: qual é a técnica que reduz o número de qubits?
+
+A partir das discussões realizadas e com os objetivos atingidos, foi possível responder a questão de pesquisa \textbf{Quais técnicas permitem a resolução do
+TSP por meio do QAOA?}. Os resultados indicam que são as técnicas que mantêm o
 circuito no conjunto de rotas válidas. O \mixer de troca de arestas de
 \citeonline{ruan2020qaoa} e o GM-QAOA de \citeonline{bartschi2020grover}
-foram os únicos a medir a rota ótima claramente acima de um sorteio entre
+foram os únicos a medir a rota ótima acima de um sorteio entre
 as rotas, e o XY-QAOA de \citeonline{wang2020xy}, que preserva parte das
 restrições, aumentou as rotas válidas. Somam-se a essas técnicas escolhas
 complementares, como codificações que reduzem o número de \qubits, uma
@@ -1796,8 +1822,12 @@ rota. O QAOA com o \mixer X e restrições tratadas por penalidades não
 resolveu o TSP com cinco cidades, em que mediu a rota
 ótima em menos de 1\% das amostras.
 
+GILBERTO: mas qual seria uma recomendação final?
+
 \section{Considerações Finais}
 \label{sec:conclusao}
+
+GILBERTO: não é objetivo geral mas a questão de pesquisa!
 
 Este trabalho analisou o QAOA aplicado ao TSP, reunindo as principais
 variações propostas na literatura e comparando-as por simulação em
@@ -1816,7 +1846,10 @@ Os resultados têm limitações. As instâncias são pequenas, a simulação é
 exata e não inclui ruído, os \mixers de Grover e de troca de arestas
 foram aplicados como matrizes, sem que o custo real dos seus circuitos
 fosse medido, as configurações mais caras usaram três sementes e o
-limite de 300 avaliações é baixo para circuitos com muitas camadas.
+limite de 300 avaliações é baixo para circuitos com muitas camadas. 
+Portanto, as conclusões deste trabalho estão restritas aos experimentos apresentados.
+
+GILBERTO: texto ruim abaixo.
 
 Como trabalhos futuros, propõe-se decompor os \mixers de Grover e de
 troca de arestas em portas, para medir a profundidade e o número de
