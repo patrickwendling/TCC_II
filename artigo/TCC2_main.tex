@@ -1246,7 +1246,7 @@ Quadro~\ref{quad:experimentos}.
 1 & Verificar se o Hamiltoniano, os circuitos e a amostragem seguem a teoria & todos & todas & nenhum & todas, mais 50 reamostragens \\ \hline
 2 & Avaliar a influência do estado inicial, do \mixer e do número de camadas nas configurações do código de referência & M1 e M2 & $W_3$ & combinação de estado inicial e \mixer, feita só em M1 e M2, pois nos demais modelos os dois dependem um do outro; $p$ (1 a 8) & 120 \\ \hline
 3 & Avaliar a influência da penalidade, do otimizador, do número de avaliações e dos ângulos iniciais & M1 a M4 & $W_3$, $W_4$ & $A$ (0,5 a 3 vezes $\max(W_{uv})$); otimizador; avaliações (50 a 600); ângulos iniciais & 288 \\ \hline
-4 & Avaliar se preservar as restrições no \mixer melhora o resultado na codificação por arestas & M5 a M9 & $W_4$, $G_{5,1}$, $G_{6,k}$ & $p$ (1 a 6); $A$ em M6 & 263 \\ \hline
+4 & Avaliar se preservar as restrições no \mixer melhora o resultado na codificação por arestas & M5 a M9 & $W_4$, $G_{5,1}$, $G_{6,k}$ & $p$ (1 a 6) e $A$ em M6 & 263 \\ \hline
 5 & Avaliar as variantes do XY-QAOA & M4 e variantes & $G_{5,1}$ & \mixer, estado inicial e Hamiltoniano & 36 \\ \hline
 6 & Medir quanto o WS-QAOA depende da relaxação contínua & M10 & $W_4$, $G_{5,1}$ & $\varepsilon$ (0 a 0,5) e $p$ & 120 \\ \hline
 7 & Comparar a probabilidade da rota ótima dos modelos & M3 a M8 e M10 & $G_{5,1}$ & melhor $p$ de cada modelo, com $p$ de 1 a 8 em M3 e M4 & 36, mais as dos anteriores \\ \hline
@@ -1415,192 +1415,133 @@ subespaço com uma cidade por posição \cite{wang2020xy}.
 forma clara o M2, que passou de 38,2\% com $p = 1$ para 77,8\% com
 $p = 6$, sem ganho com $p = 8$.
 
-A tabela a seguir apresenta o Experimento 3, em que os resultados foram obtidos com a variação dos parâmetros
-de otimização.
-
-GILBERTO: VOCÊ ESTÁ REPETINDO NOVAMENTE TUDO! 
-GILBERTO: JÁ MENCIONEI QUE A ANÁLISE DEVE SER FEITA APÓS A TABELA. A INFORMAÇÃO ABAIXO É UM RESULTADO OBSERVÁVEL! ENTÃO, COLOQUE-A EMBAIXO DA TABELA (RESUMA!)
-% O Experimento~3 avalia como os parâmetros da configuração base afetam o
-% resultado: a penalidade $A$, o otimizador clássico, o número de
-% avaliações e a forma de escolher os ângulos iniciais. Cada parâmetro foi
-% variado isoladamente, com os demais na configuração base, primeiro em
-% $W_3$, com M1 e M2, e depois em $W_4$, com M3 e M4. Como o QAOA com
-% \mixer X ficou próximo da linha de base em todas as variações, com taxa
-% de rotas válidas entre 0,5\% e 3,5\% em $W_3$, a
-% Tabela~\ref{tab:fatores} apresenta os resultados do XY-QAOA, o modelo em
-% que as diferenças entre os valores de cada parâmetro aparecem.
-
-GILBERTO: por que a tabela agora está percentual? As outras não estavam com taxa?
+A Tabela~\ref{tab:fatores} apresenta o Experimento~3, em que os
+resultados do XY-QAOA foram obtidos com a variação da penalidade e dos
+parâmetros de otimização.
 
 \begin{table}[htb!]
-\caption{Análise dos parâmetros no XY-QAOA}
+\caption{Rotas válidas e rota ótima no XY-QAOA para cada valor dos parâmetros}
 \label{tab:fatores}
 \centering
 \footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.05}%
+\setlength{\tabcolsep}{9pt}%
 \begin{tabular}{llccc}
 \hline
-& & \multicolumn{2}{c}{\textbf{Rotas válidas}} & \textbf{Rota ótima} \\
+& & \multicolumn{2}{c}{\textbf{Rotas válidas (\%)}} & \textbf{Rota ótima (\%)} \\
 \textbf{Parâmetro} & \textbf{Valor} & \textbf{M2, $W_3$} & \textbf{M4, $W_4$} & \textbf{M4, $W_4$} \\ \hline
-$A/\max(W_{uv})$ & 0,5 & 18,4\% & 42,0\% & 20,4\% \\
-            & 1   & 65,0\% & 48,7\% & 22,7\% \\
-            & 1,5 (base) & 54,7\% & 60,9\% & 18,6\% \\
-            & 2   & 63,1\% & 56,6\% & 27,7\% \\
-            & 3   & 52,6\% & 54,9\% & 19,1\% \\ \hline
-Otimizador  & COBYLA (base) & 54,7\% & 60,9\% & 18,6\% \\
-            & Nelder-Mead & 66,4\% & 47,5\% & 19,3\% \\
-            & Powell & 56,0\% & 60,3\% & 14,7\% \\
-            & SPSA & 13,0\% & 15,3\% & 4,3\% \\
-            & ADAM & 17,9\% & 42,1\% & 10,2\% \\ \hline
-Avaliações  & 50  & 40,9\% & 50,6\% & 13,9\% \\
-            & 100 & 46,7\% & 56,0\% & 15,4\% \\
-            & 300 (base) & 54,7\% & 60,9\% & 18,6\% \\
-            & 600 & 57,9\% & 61,4\% & 19,3\% \\ \hline
-Ângulos iniciais & sorteio em $[-\pi,\pi]$ (base) & 54,7\% & 60,9\% & 18,6\% \\
-            & sorteio nos intervalos & 59,3\% & 60,9\% & 23,9\% \\
-            & camada a camada & 60,5\% & 50,0\% & 11,6\% \\
-            & rampa & 62,1\% & 59,7\% & 24,7\% \\
-            & constantes & 60,9\% & 57,8\% & 16,1\% \\ \hline
+$A/\max(W_{uv})$ & 0,5 & 18,4 $\pm$ 12,7 & 42,0 $\pm$ 22,1 & 20,4 $\pm$ 17,5 \\
+            & 1   & 65,0 $\pm$ 16,4 & 48,7 $\pm$ 9,5 & 22,7 $\pm$ 6,2 \\
+            & 1,5 (base) & 54,7 $\pm$ 15,6 & 60,9 $\pm$ 7,6 & 18,6 $\pm$ 7,5 \\
+            & 2   & 63,1 $\pm$ 24,9 & 56,6 $\pm$ 9,2 & 27,7 $\pm$ 18,3 \\
+            & 3   & 52,6 $\pm$ 13,7 & 54,9 $\pm$ 8,1 & 19,1 $\pm$ 13,6 \\ \hline
+Otimizador  & COBYLA (base) & 54,7 $\pm$ 15,6 & 60,9 $\pm$ 7,6 & 18,6 $\pm$ 7,5 \\
+            & Nelder-Mead & 66,4 $\pm$ 10,7 & 47,5 $\pm$ 5,2 & 19,3 $\pm$ 5,1 \\
+            & Powell & 56,0 $\pm$ 24,8 & 60,3 $\pm$ 4,6 & 14,7 $\pm$ 20,7 \\
+            & SPSA & 13,0 $\pm$ 10,7 & 15,3 $\pm$ 9,5 & 4,3 $\pm$ 4,6 \\
+            & ADAM & 17,9 $\pm$ 9,5 & 42,1 $\pm$ 11,7 & 10,2 $\pm$ 11,7 \\ \hline
+Avaliações  & 50  & 40,9 $\pm$ 20,2 & 50,6 $\pm$ 8,7 & 13,9 $\pm$ 4,5 \\
+            & 100 & 46,7 $\pm$ 21,5 & 56,0 $\pm$ 10,3 & 15,4 $\pm$ 7,6 \\
+            & 300 (base) & 54,7 $\pm$ 15,6 & 60,9 $\pm$ 7,6 & 18,6 $\pm$ 7,5 \\
+            & 600 & 57,9 $\pm$ 15,6 & 61,4 $\pm$ 7,9 & 19,3 $\pm$ 7,8 \\ \hline
+Ângulos iniciais & sorteio em $[-\pi,\pi]$ (base) & 54,7 $\pm$ 15,6 & 60,9 $\pm$ 7,6 & 18,6 $\pm$ 7,5 \\
+            & sorteio nos intervalos & 59,3 $\pm$ 31,7 & 60,9 $\pm$ 11,7 & 23,9 $\pm$ 12,9 \\
+            & camada a camada & 60,5 $\pm$ 22,1 & 50,0 $\pm$ 12,3 & 11,6 $\pm$ 8,4 \\
+            & rampa & 62,1 & 59,7 & 24,7 \\
+            & constantes & 60,9 & 57,8 & 16,1 \\ \hline
+Linha de base & & 22,2 & 22,2 & 7,4 \\ \hline
 \end{tabular}}%
 \medskip
 \begin{minipage}{\wd\figbox}
 \usebox{\figbox}\par\medskip
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor.}\par\smallskip
+{\footnotesize Nota: M1 e M3 ficaram entre 0,5\% e 3,5\% de rotas válidas
+em todas as variações, perto da linha de base de 1,2\%, e por isso não
+aparecem na tabela. A rampa e os ângulos constantes, com uma única
+execução, não têm desvio-padrão.}
 \end{minipage}
 \end{table}
 \FloatBarrier
 
-GILBERTO: NEM VOU PERDER TEMPO LENDO. PODES COLOCAR COMO RESULTADOS OBSERVÁVEIS. 
-GILBERTO: NÃO TEM MOTIVO PARA TER ESSE MONTE DE TEXTO. VOCÊ ESTÁ PAGANDO O PREÇO POR 
-TER DELEGADO A ANÁLISE PARA A LLM. 
+\colorbox{cinza}{Resultado observável 1}: com $A = 0{,}5\max(W_{uv})$, o
+percentual de rotas válidas caiu para 18,4\% em $W_3$, abaixo da linha de
+base, e para 42,0\% em $W_4$. A partir de $A = \max(W_{uv})$, aumentar a
+penalidade não trouxe ganho consistente.
 
-GILBERTO: EU EXCLUIRIA TUDO!
+\colorbox{cinza}{Resultado observável 2}: nenhum dos otimizadores livres
+de gradiente (COBYLA, Nelder-Mead e Powell) foi o melhor nas três
+colunas, e o SPSA e o ADAM ficaram abaixo desses três em todas.
 
-Na Tabela~\ref{tab:fatores}, cada bloco corresponde a um parâmetro, e a linha marcada como base é a configuração usada nos demais experimentos (Apêndice~\ref{ap:parametros}). As três
-colunas mostram, respectivamente, a taxa de rotas válidas de M2 em $W_3$
-e a taxa de rotas válidas e a probabilidade da rota ótima de M4 em $W_4$.
-Antes de comparar as linhas, é preciso considerar a variação entre
-sementes, que é alta: o desvio-padrão da probabilidade da rota ótima
-ficou entre 5 e 25 pontos percentuais na maior parte das configurações,
-de modo que diferenças de poucos pontos não indicam, por si só, que um
-valor é melhor que outro.
+\colorbox{cinza}{Resultado observável 3}: mais avaliações melhoraram os
+resultados nas três colunas, com ganho decrescente. Em $W_3$, M2 passou
+de 40,9\% com 50 avaliações para 54,7\% com 300 e 57,9\% com 600.
 
-Na penalidade, o comportamento acompanha a condição de
-\citeonline{lucas2014ising}. Com $A = 0{,}5\max(W_{uv})$, o mínimo do
-Hamiltoniano deixa de ser uma rota (Experimento~1), e a taxa de rotas
-válidas caiu nas duas instâncias: para 18,4\% em $W_3$, abaixo da linha
-de base do subespaço, e de 60,9\% para 42,0\% em $W_4$. Em $W_3$, o custo
-esperado ao final da otimização ficou abaixo do custo ótimo, pois o
-otimizador encontrou \textit{strings} inválidas mais baratas que a
-rota. A partir de $A = \max(W_{uv})$, aumentar a penalidade não
-trouxe ganho consistente nas duas instâncias. Entre os otimizadores, os
-três livres de gradiente (COBYLA, Nelder-Mead e Powell) ficaram próximos
-entre si e bem acima do SPSA e do ADAM. Com 8 ângulos e 300 avaliações, o
-ADAM, que estima o gradiente por diferenças finitas, gasta 16 avaliações
-por passo e faz apenas 18 passos, e o SPSA avança com estimativas
-ruidosas do gradiente, que exigem mais iterações para convergir
-\cite{spall1992spsa}.
+\colorbox{cinza}{Resultado observável 4}: as estratégias de ângulo inicial
+mudaram a média em até 11 p.p. em relação ao sorteio em $[-\pi,\pi]$,
+menos que o desvio-padrão entre sementes, e nenhuma foi melhor nas três
+colunas.
 
-O número de avaliações melhorou os resultados de forma contínua, mas com
-ganho cada vez menor: de 50 para 300 avaliações, a taxa de rotas válidas
-de M2 em $W_3$ passou de 40,9\% para 54,7\%; de 300 para 600, chegou a
-57,9\%. As formas de escolher os ângulos iniciais mudaram pouco a média.
-A rampa e os ângulos constantes são determinísticos, de modo que foram
-executados com uma única semente e as suas diferenças em relação à base
-não são conclusivas.
+A Tabela~\ref{tab:arestas} apresenta o Experimento~4, que compara os
+modelos que tratam as restrições por penalidades (M5 e M6) com os que as
+preservam no \mixer (M7 a M9).
 
-Resultado observável 1: a penalidade precisa ser de pelo menos
-$\max(W_{uv})$. Abaixo disso, o otimizador favorece \textit{strings} inválidas e, acima, aumentar $A$ não melhora o resultado.
-
-Resultado observável 2: com o mesmo número de avaliações, os otimizadores
-livres de gradiente tiveram resultados semelhantes entre si e muito
-superiores aos do SPSA e do ADAM.
-
-Resultado observável 3: mais avaliações melhoram o resultado com ganho
-decrescente, e a forma de escolher os ângulos iniciais teve efeito menor
-que a variação entre sementes.
-
-\subsubsection{Experimento 4: Restrições no \textit{Mixer} e Codificação por Arestas}
-\label{sec:exp4}
-
-O Experimento~4 avalia as variações que usam a codificação por arestas e
-compara duas formas de tratar as restrições do TSP: por penalidades no
-Hamiltoniano, nos modelos M5 e M6, ou pelo próprio \mixer, que mantém o
-estado sempre no conjunto de rotas válidas, nos modelos M7 e M8. Os
-quatro modelos foram executados com $p$ de 1 a 6 em $W_4$ e em $G_{5,1}$,
-que tem 12 rotas e exige 10 \qubits nessa codificação. Em $W_4$, também foi executado o modelo M9, que aplica o \mixer de Grover com a cidade
-fixa.
-
-Em $W_4$, os modelos M7, M8 e M9 mediram a rota ótima em 100\% das
-amostras já com $p = 1$. Esse resultado decorre da estrutura da
-instância: das três rotas de $W_4$, as duas que não são ótimas têm o
-mesmo custo, de modo que o operador de custo aplica a mesma fase às duas
-e o estado fica restrito a um plano formado pela rota ótima e pela
-superposição das outras duas. Nesse plano, uma única camada é suficiente
-para girar toda a amplitude para a rota ótima, como ocorre na busca de
-Grover com fases ajustadas \cite{bartschi2020grover}. Na mesma
-instância, os modelos com penalidades ficaram bem abaixo: M5 mediu no
-máximo 24\% de rotas válidas e 12\% da rota ótima, e M6, no máximo 13\% e
-9\%, mesmo variando $A$ de 0,5 a 3 vezes $\max(W_{uv})$, para uma linha de
-base de 4,7\% e 1,6\% em um sorteio entre as $2^6$ \textit{strings}. Como
-os três modelos que preservam as restrições chegaram a 100\%, $W_4$ é
-simples demais para distinguir esses modelos, e a comparação foi feita em $G_{5,1}$. O Gráfico~\ref{graf:g5} mostra a probabilidade de
-medir a rota ótima nessa instância para cada modelo e número de camadas.
-
-\begin{grafico}[htb!]
-    \caption{Probabilidade da rota ótima em $G_{5,1}$ na codificação por arestas}
-    \label{graf:g5}
-    \centering
-    \begin{minipage}{\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{images/res_g5_camadas.pdf}
-        \fonte{Elaborado pelo autor.}
-    \end{minipage}
-\end{grafico}
+\begin{table}[htb!]
+\caption{Rota ótima nos modelos M5 a M9, por número de camadas}
+\label{tab:arestas}
+\centering
+\footnotesize
+\sbox{\figbox}{%
+\renewcommand{\arraystretch}{1.15}%
+\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{lcccccc}
+\hline
+& \multicolumn{5}{c}{\textbf{Rota ótima (\%), por número de camadas}} & \\
+\textbf{Modelo} & \textbf{$p = 1$} & \textbf{$p = 2$} & \textbf{$p = 3$} & \textbf{$p = 4$} & \textbf{$p = 6$} & \textbf{\shortstack{Linha de\\base (\%)}} \\ \hline
+\multicolumn{7}{l}{$W_4$ (6 \qubits, ou 9 em M9)} \\
+M5: X com penalidades & 1,0 $\pm$ 1,5 & 12,4 $\pm$ 11,1 & 12,3 $\pm$ 17,4 & 1,9 $\pm$ 2,2 & 7,9 $\pm$ 5,7 & 1,6 \\
+M6: penalidade de Gong & 7,3 $\pm$ 7,9 & 3,2 $\pm$ 4,5 & 2,0 $\pm$ 2,9 & 8,6 $\pm$ 10,1 & 4,1 $\pm$ 2,7 & 1,6 \\
+M7: troca de arestas & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 33,3 \\
+M8: Grover, arestas & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 33,3 \\
+M9: Grover, cidade fixa & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 100,0 $\pm$ 0,0 & 33,3 \\ \hline
+\multicolumn{7}{l}{$G_{5,1}$ (10 \qubits)} \\
+M5: X com penalidades & 0,4 $\pm$ 0,6 & 0,4 $\pm$ 0,8 & 0,7 $\pm$ 0,5 & 0,7 $\pm$ 0,7 & 0,4 $\pm$ 0,5 & 0,1 \\
+M6: penalidade de Gong & 0,1 $\pm$ 0,2 & 0,0 $\pm$ 0,1 & 0,1 $\pm$ 0,2 & 0,0 $\pm$ 0,0 & 0,2 $\pm$ 0,1 & 0,1 \\
+M7: troca de arestas & 16,3 $\pm$ 16,0 & 25,0 $\pm$ 18,5 & 41,9 $\pm$ 10,4 & 44,3 $\pm$ 9,3 & 66,0 $\pm$ 13,4 & 8,3 \\
+M8: Grover, arestas & 10,6 $\pm$ 2,1 & 11,8 $\pm$ 0,6 & 21,3 $\pm$ 18,3 & 25,9 $\pm$ 11,1 & 30,4 $\pm$ 11,7 & 8,3 \\ \hline
+\end{tabular}}%
+\medskip
+\begin{minipage}{\wd\figbox}
+\usebox{\figbox}\par\medskip
+\fonte{Elaborado pelo autor.}\par\smallskip
+{\footnotesize Nota: a linha de base é a chance de sortear a rota ótima
+entre as \textit{strings} (M5 e M6) ou entre as rotas (M7 a M9). Em
+$W_4$, com $p = 4$ e $A$ de 0,5 a 3 vezes $\max(W_{uv})$, M6 ficou entre
+0,7\% e 9,4\%. Em $G_{6,1}$ a $G_{6,3}$, com $p$ igual a 2 ou 4, M5
+mediu entre 0,2\% e 0,5\% de rotas válidas, para uma linha de base de
+0,18\%.}
+\end{minipage}
+\end{table}
 \FloatBarrier
 
-No Gráfico~\ref{graf:g5}, o eixo horizontal indica o número de camadas, e o vertical, a
-probabilidade de medir a rota ótima, em média entre cinco sementes, com a
-faixa de um desvio-padrão. A linha tracejada marca 8,3\%, a chance de
-obter a rota ótima sorteando uma das 12 rotas, que é a linha de base dos
-modelos M7 e M8, já que esses modelos só produzem rotas. Os dois modelos que
-preservam as restrições no \mixer cresceram com $p$ e ficaram acima dessa
-linha em todos os valores: o \mixer de troca de arestas (M7) foi de 16\%
-com $p = 1$ para 66\% com $p = 6$, e o \mixer de Grover (M8), de 11\% para
-30\%. Os modelos com penalidades ficaram abaixo de 1\% em todos os
-valores de $p$. O modelo M5 mediu entre 0,4\% e 0,7\% da rota ótima e
-entre 2,5\% e 5,4\% de rotas válidas, de quatro a sete vezes a linha de
-base de um sorteio entre as $2^{10}$ \textit{strings} (0,1\% para a rota
-ótima), mas muito abaixo de M7 e M8. O modelo M6 ficou entre 0,02\% e
-0,2\%, no nível da linha de base, resultado coerente com o
-Experimento~1, que mostrou que o mínimo do seu Hamiltoniano não é uma
-rota.
+\colorbox{cinza}{Resultado observável 1}: em $W_4$, M7, M8 e M9 mediram a
+rota ótima em 100\% das amostras já com $p = 1$, pois as duas outras
+rotas têm o mesmo custo, e uma camada basta \cite{bartschi2020grover}.
+Por isso, esses modelos só se diferenciam em $G_{5,1}$.
 
-As instâncias de seis cidades foram usadas para avaliar a penalidade de
-subciclo de M5, que só tem efeito a partir desse tamanho. Com 15
-\qubits e $p$ igual a 2 ou 4, M5 mediu entre 0,2\% e 0,5\% de rotas
-válidas, próximo da linha de base de 0,18\%. Entre as \textit{strings}
-medidas com grau 2 em todas as cidades, 12,4\% eram pares de triângulos,
-contra 14,3\% em um sorteio entre essas \textit{strings}. O Hamiltoniano
-está correto, pois o seu mínimo é a rota ótima (Experimento~1), mas, com
-até quatro camadas, o circuito não concentrou a probabilidade nas rotas
-e, por isso, a penalidade de subciclo quase não alterou a frequência de
-subciclos medidos.
+\colorbox{cinza}{Resultado observável 2}: em $G_{5,1}$, os modelos que
+preservam as restrições no \mixer (M7 e M8) ficaram acima da linha de
+base em todos os valores de $p$, chegando a 66,0\% e 30,4\% com $p = 6$,
+enquanto M5 e M6 ficaram abaixo de 1\%.
 
-Resultado observável 1: preservar as restrições no \mixer (M7 e M8)
-manteve a probabilidade da rota ótima acima da linha de base em todos os
-valores de $p$, chegando, com $p = 6$, a cerca de 8 e 4 vezes esse valor,
-enquanto os modelos com penalidades (M5 e M6) ficaram abaixo de 1\%.
+\colorbox{cinza}{Resultado observável 3}: em $G_{5,1}$, o \mixer de troca
+de arestas (M7) superou o de Grover (M8) com diferença maior que o
+desvio-padrão a partir de $p = 3$.
 
-Resultado observável 2: entre os modelos que preservam as restrições, o
-\mixer de troca de arestas (M7) superou o de Grover (M8) em todos os
-valores de $p$.
-
-Resultado observável 3: a penalidade sobre o número de arestas (M6) não
-garante que o mínimo do Hamiltoniano seja uma rota e, em $G_{5,1}$,
-deixou o modelo no nível da linha de base. A penalidade de subciclo (M5),
-embora correta, não teve efeito perceptível com até quatro camadas.
+\colorbox{cinza}{Resultado observável 4}: M6 ficou no nível da linha de
+base em $G_{5,1}$, o que é coerente com o mínimo do seu Hamiltoniano não
+ser uma rota (Experimento~1). Em $G_{6,k}$, M5 mediu poucas rotas válidas, e a
+penalidade de subciclo não pôde ser avaliada.
 
 \subsubsection{Experimento 5: Variantes do XY-QAOA}
 \label{sec:exp5}
