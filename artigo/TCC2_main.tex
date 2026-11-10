@@ -1063,7 +1063,8 @@ sobre a penalidade. As variações que garantem a viabilidade são também as
 de circuito mais caro, enquanto as mais baratas deixam parte das
 restrições para as penalidades. Nenhuma das variações resolve sozinha
 todas as limitações apontadas na Seção~\ref{sec:introducao}, e, por isso,
-todas foram implementadas e comparadas sobre as mesmas instâncias do TSP.
+todas foram implementadas e comparadas em instâncias do TSP de três a seis
+cidades.
 
 %=======================================================================
 %                     4 MATERIAIS E MÉTODOS
@@ -1229,7 +1230,9 @@ execuções. Como as execuções de uma mesma configuração diferem apenas
 pela semente, esse desvio mostra quanto o resultado muda conforme o
 ângulo inicial sorteado. O erro causado pela amostragem é menor: com 8192
 \textit{shots}, o desvio-padrão da probabilidade estimada de uma rota é
-de no máximo 0,55 ponto percentual (p.p.). Cada experimento tem um objetivo
+de no máximo 0,55 ponto percentual (p.p.). Para conferir esse erro, os
+ângulos otimizados de M1 e M2 em $W_3$ foram medidos novamente com 1024 a
+16384 \textit{shots}, em 50 reamostragens. Cada experimento tem um objetivo
 e altera um único parâmetro em relação à configuração base, conforme o
 Quadro~\ref{quad:experimentos}.
 
@@ -1273,7 +1276,7 @@ execuções distintas foi de 850.
 
 Em cada execução foram registradas métricas da qualidade da solução e do
 custo do circuito, descritas no Apêndice~\ref{ap:metricas}. As duas
-principais são a taxa de rotas válidas, fração das amostras que são rotas,
+principais são o percentual de rotas válidas, fração das amostras que são rotas,
 e a probabilidade da rota ótima, fração das amostras na melhor rota, que é
 a forma como \citeonline{ruan2020qaoa} e \citeonline{gong2022hamilton}
 relatam os seus resultados. Rotas que diferem apenas pelo ponto de partida
@@ -1301,22 +1304,8 @@ Esta seção apresenta e analisa os resultados dos experimentos descritos
 na Seção~\ref{sec:protocolo}. Os sete experimentos do
 Quadro~\ref{quad:experimentos} foram executados no ambiente da
 Seção~\ref{sec:ambiente}, com os modelos M1 a M10 e as variantes de M4,
-totalizando 850 execuções, além de 50 reamostragens usadas no
-Experimento~1. Os experimentos estão disponíveis no
+totalizando 850 execuções e 50 reamostragens. Os experimentos estão disponíveis no
 GitHub\footnote{\url{https://github.com/patrickwendling/TCC_II}}.
-
-% A Seção~\ref{sec:experimentos} apresenta os experimentos na ordem do
-% Quadro~\ref{quad:experimentos}. Para cada um, retoma-se a pergunta que o experimento procura responder, apresentam-se os resultados obtidos e, ao final, listam-se os resultados observáveis. As duas
-% métricas mais usadas na análise são a taxa de rotas válidas, que indica
-% quantas das amostras medidas são rotas, e a probabilidade da rota ótima,
-% que indica quantas são a melhor rota, ambas definidas na
-% Seção~\ref{sec:protocolo}. Os valores
-% apresentados são médias entre as sementes de cada configuração,
-% acompanhadas do desvio-padrão quando a variação entre sementes é
-% relevante para a análise, e são sempre comparados com a linha de base
-% aleatória definida na Seção~\ref{sec:protocolo}. Em seguida, a
-% Seção~\ref{sec:discussoes} discute os resultados em conjunto e os
-% relaciona com os trabalhos analisados na Seção~\ref{sec:trabalhos}.
 
 \subsection{Experimentos}
 \label{sec:experimentos}
@@ -1341,12 +1330,12 @@ realizadas.
 \begin{tabular}{|L{3.6cm}|L{5.2cm}|L{5.0cm}|}
 \hline
 \textbf{Verificação} & \textbf{O que a teoria prevê} & \textbf{Resultado} \\ \hline
-Mínimo do Hamiltoniano ($A \geq \max(W_{uv})$) & É a rota ótima \cite{lucas2014ising}. & Rota ótima em todos os modelos, exceto em M6. \\ \hline
+Mínimo do Hamiltoniano ($A \geq \max(W_{uv})$) & É a rota ótima se $A > \max(W_{uv})$ \cite{lucas2014ising}. & Rota ótima em todos os modelos, exceto em M6. \\ \hline
 Mínimo do Hamiltoniano com $A = 0{,}5\max(W_{uv})$ e em M6 & Pode não ser uma rota \cite{lucas2014ising,gong2022hamilton}. & Com $A = 0{,}5\max(W_{uv})$, não é rota em $W_3$ nem em $W_4$. Em M6, não é rota para nenhum $A$ testado. \\ \hline
 Dicke + XY com e sem a penalidade de posição & Produzem o mesmo estado \cite{wang2020xy}. & Estados idênticos, com fidelidade de 100\%. \\ \hline
 WS-QAOA ($\varepsilon = 0{,}5$) e M5 & Produzem o mesmo estado, a menos do sinal de $\beta$ \cite{egger2021warmstart}. & Estados idênticos, com fidelidade de 100\%. \\ \hline
 CNOTs por camada & Duas por termo $\sigma^z\sigma^z$, quatro por termo de três \qubits e quatro por par do \mixer XY \cite{nielsen2010quantum}. & Iguais às previstas em todos os modelos formados por portas. \\ \hline
-Amostragem com 8192 \textit{shots} & Desvio-padrão binomial de no máximo 0,55 p.p. & Em $W_3$, desvio de 0,12 p.p. em M1 e de 0,34 p.p. em M2, contra 0,14 e 0,53 p.p. previstos. \\ \hline
+Amostragem com 1024 a 16384 \textit{shots} & Desvio-padrão binomial, com 8192 \textit{shots}, de 0,14 p.p. (M1) e 0,53 p.p. (M2). & Abaixo do previsto em todos os números de \textit{shots}. Com 8192, 0,12 e 0,34 p.p. \\ \hline
 \end{tabular}}%
 \begin{minipage}{\wd\figbox}
 \usebox{\figbox}\par\smallskip
@@ -1366,9 +1355,9 @@ máxima entre dois estados \cite{nielsen2010quantum}, e o número de CNOTs
 foi igual ao previsto.
 
 \colorbox{cinza}{Resultado observável 3}: o desvio da amostragem ficou
-abaixo do previsto, que é de no máximo 0,55 p.p. Por isso, diferenças
-menores que cerca de 1 p.p., o dobro desse valor, não devem ser atribuídas
-ao modelo.
+abaixo do previsto em todos os números de \textit{shots}. Com 8192, o
+máximo previsto é de 0,55 p.p., e diferenças menores que cerca de 1 p.p.
+não devem ser atribuídas ao modelo.
 
 A seguir, o Experimento~2 avalia as duas configurações do código de
 referência, o QAOA (M1) e o XY-QAOA (M2), combinando os dois estados
@@ -1719,110 +1708,109 @@ segundos por execução, contra no máximo 40 segundos dos modelos com 10
 \subsection{Discussões}
 \label{sec:discussoes}
 
-Os experimentos permitem responder, em conjunto, às questões levantadas
-na Seção~\ref{sec:trabalhos} sobre as limitações do QAOA aplicado ao TSP.
-Nesta seção, os resultados são relacionados com essas limitações e com
-os trabalhos que propuseram cada variação, na seguinte ordem: o tratamento das restrições, a penalidade, o estado
-inicial, a otimização dos ângulos e o custo dos circuitos.
+Esta seção resume os sete experimentos, relacionando cada um com os
+trabalhos da Seção~\ref{sec:trabalhos}, e, ao final, responde à questão
+de pesquisa.
 
-O que mais pesou nos resultados foi a forma de tratar as restrições. Quando as restrições ficaram apenas nas penalidades, com o \mixer X,
-o algoritmo mediu poucas rotas: com cinco cidades, no máximo 5,4\% das
-amostras foram rotas válidas e menos de 1\% foram a rota ótima, valores
-próximos aos de um sorteio entre as \textit{strings} (Experimento~4), mesmo com o otimizador reduzindo o custo esperado nessas
-configurações. Esse
-comportamento corresponde à limitação apontada na Seção~\ref{sec:qaoa}:
-como o \mixer X não preserva o subespaço de soluções viáveis, a redução
-do custo esperado vem, em grande parte, de \textit{strings} com menos
-violações das restrições, e não de rotas. Quando as restrições foram
-levadas para o par estado inicial e \mixer, como propõem
-\citeonline{hadfield2019qaoa}, o desempenho mudou de escala. O XY-QAOA,
-que preserva apenas a restrição de uma cidade por posição, ficou em uma
-posição intermediária, como indicava o Quadro~\ref{quad:comparacao}. O
-GM-QAOA e o \mixer de troca de arestas, que preservam todas as
-restrições, tiveram os melhores resultados (Experimentos~4 e 7).
+O Experimento~1 confirmou que a implementação segue a teoria. O mínimo do
+Hamiltoniano foi a rota ótima com $A$ a partir de $\max(W_{uv})$, limite
+da condição de \citeonline{lucas2014ising}, e deixou de ser uma rota com
+$A = 0{,}5\max(W_{uv})$. A exceção foi a formulação de
+\citeonline{gong2022hamilton}, em que o mínimo não é rota para nenhum
+$A$. Os circuitos equivalentes produziram o
+mesmo estado, e o erro da amostragem ficou abaixo do previsto. Assim, as
+diferenças entre os modelos vêm do algoritmo, e não da implementação.
 
-Entre esses dois, o \mixer de troca de arestas foi superior em todos os
-valores de $p$. O \mixer de Grover mistura todas as rotas da mesma forma
-e diferencia os estados apenas pelo custo, de modo que rotas de mesmo
-custo recebem sempre a mesma probabilidade \cite{bartschi2020grover}. O
-\mixer de \citeonline{ruan2020qaoa}, ao contrário, liga apenas rotas que
-diferem pela troca de duas arestas, o que dá ao otimizador mais formas de
-redistribuir a amplitude entre rotas de custos próximos. Essa é uma
-explicação possível para a diferença, e confirmá-la exigiria instâncias
-maiores. O resultado de \citeonline{ruan2020qaoa}, em que a rota ótima foi
-a mais provável em um teste com cinco cidades e $p = 4$, foi reproduzido
-em $G_{5,1}$, em que a rota ótima teve 44\% de probabilidade com $p = 4$.
+No Experimento~2, só o XY-QAOA de \citeonline{wang2020xy}, com o estado
+de Dicke, ficou claramente acima da linha de base entre as configurações
+do código de referência, chegando a 77,8\% de rotas válidas em $W_3$.
+Trocar apenas o estado inicial ou apenas o \mixer não ajudou, o que é
+coerente com a proposta de \citeonline{hadfield2019qaoa}, em que os dois
+preservam o mesmo subespaço. A garantia
+de \citeonline{farhi2014qaoa} vale para ângulos ótimos com
+$p \to \infty$, mas, com 300 avaliações, o ganho do XY-QAOA parou em $p = 6$, como
+esperado pela dificuldade de ajustar mais ângulos \cite{zhou2020qaoa}.
 
-A penalidade se comportou como prevê \citeonline{lucas2014ising}: abaixo
-de $\max(W_{uv})$, o mínimo do Hamiltoniano deixa de ser uma rota e o
-otimizador favorece \textit{strings} inválidas. Acima desse valor, o mínimo está correto, mas aumentar $A$ não melhorou o resultado (Experimento~3). Uma
-explicação é que penalidades maiores aumentam a diferença de energia
-entre \textit{strings} válidas e inválidas e tornam a paisagem de
-otimização mais irregular, efeito apontado na Seção~\ref{sec:introducao}
-como uma das limitações do tratamento por penalidades. A formulação de
-\citeonline{gong2022hamilton}, que atingiu 99,59\% de probabilidade de
-encontrar a solução ótima em um problema de caminho com quatro pontos,
-não se transfere para o TSP: no ciclo, a penalidade sobre o número de
-arestas não garante que o mínimo seja uma rota (Experimento~1), e o
-modelo ficou no nível da linha de base em $G_{5,1}$ (Experimento~4). O resultado não
-contradiz os autores, que trataram outro problema, mas mostra que, para
-ciclos, a penalidade de grau é indispensável.
+No Experimento~3, com $A = 0{,}5\max(W_{uv})$, abaixo da condição de
+\citeonline{lucas2014ising}, o percentual de rotas válidas caiu, e, a
+partir de $\max(W_{uv})$, aumentar $A$ não trouxe ganho. Os
+otimizadores livres de gradiente ficaram à frente do SPSA
+\cite{spall1992spsa} e do ADAM \cite{kingma2015adam} com o mesmo número
+de avaliações, e as estratégias de ângulo inicial, como a
+construção camada a camada de \citeonline{zhou2020qaoa}, mudaram a média
+menos que a variação entre sementes, cujo desvio-padrão chegou a 32 p.p.
 
-O WS-QAOA reproduziu a ideia central de \citeonline{egger2021warmstart},
-de que partir de um estado próximo da solução reduz o trabalho do
-circuito, mas, nas instâncias testadas, quase todo o resultado veio da
-relaxação contínua (Experimento~6). Como a relaxação arredondada já era a
-rota ótima, o modelo partiu, na prática, da resposta. Em instâncias em
-que a relaxação não aponte a rota ótima, a vantagem tende a ser menor, e
-a escolha de $\varepsilon$ passa a ser decisiva.
+O Experimento~4 foi o que mais separou as abordagens. Preservar as
+restrições no \mixer, como propõem \citeonline{bartschi2020grover} e
+\citeonline{ruan2020qaoa}, levou a rota ótima a 30,4\% e 66,0\% das
+amostras em $G_{5,1}$, respectivamente, enquanto os modelos com penalidades e \mixer X
+ficaram abaixo de 1\%, mesmo com o M5 ficando de quatro a sete vezes acima
+do sorteio entre as \textit{strings}. Com $p = 4$, M7 mediu a rota ótima em 44,3\%
+das amostras, resultado compatível com o teste de cinco cidades de
+\citeonline{ruan2020qaoa}, em que a rota ótima foi a mais provável. A penalidade de
+\citeonline{gong2022hamilton}, que chegou a 99,59\% em um caminho de
+quatro pontos, não se transferiu para o ciclo, o que é coerente com o
+mínimo do seu Hamiltoniano não ser uma rota.
 
-Sobre a otimização dos ângulos, a garantia de \citeonline{farhi2014qaoa}
-vale para ângulos ótimos com $p \to \infty$. Com um orçamento fixo de
-avaliações e ângulos iniciais sorteados, aumentar $p$ deixou de ajudar a
-partir de $p = 6$ em $W_3$ (Experimento~2), e a variação entre sementes chegou a
-dezenas de pontos percentuais. Esses resultados concordam com a
-observação de \citeonline{zhou2020qaoa} de que a dificuldade de encontrar
-bons ângulos cresce com $p$. As estratégias de ponto inicial testadas,
-inspiradas nesse mesmo trabalho, não mudaram o quadro de forma
-consistente, e os otimizadores livres de gradiente foram os mais
-eficientes com o orçamento usado (Experimento~3).
+No Experimento~5, as variantes do XY-QAOA com cinco cidades aumentaram
+as rotas válidas, mas não a rota ótima, que ficou perto da linha de base.
+O grafo completo teve resultado um pouco melhor que o anel, como relatam
+\citeonline{wang2020xy}, e retirar a penalidade de posição reduziu o
+circuito sem alterar o estado. Partindo de uma única rota, no lugar do
+estado de Dicke, a rota ótima não passou de 0,6\%, e parte das execuções
+ficou presa na rota inicial.
 
-Por fim, há a questão da escala. Fixar a cidade de partida e codificar
-arestas reduziram o número de \qubits e tornaram possível simular cinco e
-seis cidades, mas os circuitos do XY-QAOA com 16 \qubits já passam de mil
-CNOTs (Experimento~5), e os \mixers que tiveram os melhores resultados
-seriam ainda mais caros em um processador real (Experimento~7). Circuitos
-desse tamanho estão além do que os processadores \NISQ executam com
-fidelidade razoável \cite{preskill2018quantum}, de modo que o ganho
-obtido por preservar as restrições tem, como contrapartida, um custo de
-circuito que ainda limita a aplicação prática dessas variações.
+No Experimento~6, o WS-QAOA de \citeonline{egger2021warmstart} partiu de
+um estado próximo da solução, como propõem os autores, mas quase todo o
+resultado veio desse estado, e as camadas acrescentaram no máximo cerca
+de 13 p.p. Nas duas instâncias, a relaxação arredondada já era a rota
+ótima, o que afastou a limitação apontada na
+Seção~\ref{sec:analise-trabalhos}, e o modelo partiu, na prática, da
+resposta.
+
+O Experimento~7 reuniu a comparação em $G_{5,1}$. Só os modelos de
+\citeonline{ruan2020qaoa} e \citeonline{bartschi2020grover} ficaram
+claramente acima dos 8,3\% de um sorteio entre as rotas, e, com exceção
+do WS-QAOA, cujo resultado vem da relaxação, a ordem dos modelos
+acompanhou o quanto cada um preserva as restrições, como antecipava o
+Quadro~\ref{quad:comparacao}. A contrapartida é o custo. Os
+\mixers desses dois modelos foram aplicados como matrizes. Em um
+processador real, a preparação do estado de Grover exige
+$\mathcal{O}(n^3)$ portas \cite{bartschi2020grover}, e o \mixer de
+troca de arestas foi proposto sem circuito em portas
+\cite{ruan2020qaoa}. O XY-QAOA, que tem circuito em portas, já passou de
+mil CNOTs com 16 \qubits. Circuitos desse tamanho estão além do que os processadores
+\NISQ executam com fidelidade razoável \cite{preskill2018quantum}.
+
+Retomando a questão de pesquisa, quais técnicas permitem a resolução do
+TSP por meio do QAOA, os resultados indicam que são as que mantêm o
+circuito no conjunto de rotas válidas. O \mixer de troca de arestas de
+\citeonline{ruan2020qaoa} e o GM-QAOA de \citeonline{bartschi2020grover}
+foram os únicos a medir a rota ótima claramente acima de um sorteio entre
+as rotas, e o XY-QAOA de \citeonline{wang2020xy}, que preserva parte das
+restrições, aumentou as rotas válidas. Somam-se a essas técnicas escolhas
+complementares, como codificações que reduzem o número de \qubits, uma
+penalidade de pelo menos $\max(W_{uv})$ quando parte das restrições fica
+fora do \mixer e otimizadores livres de gradiente. O WS-QAOA ajuda quando a relaxação contínua aponta uma boa
+rota. O QAOA com o \mixer X e restrições tratadas por penalidades não
+resolveu o TSP com cinco cidades, em que mediu a rota
+ótima em menos de 1\% das amostras.
 
 \section{Considerações Finais}
 \label{sec:conclusao}
 
 Este trabalho analisou o QAOA aplicado ao TSP, reunindo as principais
-variações propostas na literatura e comparando-as por simulação sobre as
-mesmas instâncias, de três a seis cidades. O primeiro objetivo específico
+variações propostas na literatura e comparando-as por simulação em
+instâncias de três a seis cidades. O primeiro objetivo específico
 foi atendido na Seção~\ref{sec:trabalhos}, que descreveu as variações e
 as limitações que cada uma busca superar, e o segundo, nas
 Seções~\ref{sec:metodos} e \ref{sec:resultados}, que implementaram
 essas variações em dez modelos e as compararam em sete experimentos.
-Quanto à questão de pesquisa,
-as técnicas que permitiram resolver o TSP com o QAOA foram as que mantêm
-o circuito no conjunto de rotas válidas. O \mixer de troca de arestas de
-\citeonline{ruan2020qaoa} e o GM-QAOA de \citeonline{bartschi2020grover}
-mediram a rota ótima com probabilidade de 66\% e 30\% em uma instância de
-cinco cidades, contra 8,3\% de um sorteio entre as rotas, e o XY-QAOA de
-\citeonline{wang2020xy}, com o estado de Dicke, foi a única configuração do
-código de referência a superar a linha de base, com até 77,8\% de rotas
-válidas em $W_3$. Somam-se a essas técnicas as codificações que reduzem o número
-de \qubits, com a cidade fixa ou por arestas, a escolha de uma penalidade
-de pelo menos $\max(W_{uv})$, os otimizadores livres de gradiente e, quando
-a relaxação contínua aponta uma boa rota, o WS-QAOA de
-\citeonline{egger2021warmstart}. O QAOA com \mixer X e restrições tratadas
-por penalidades, por outro lado, mediu poucas rotas válidas em todas as
-instâncias com quatro cidades ou mais, e, com cinco cidades, a rota ótima
-apareceu em menos de 1\% das amostras.
+Quanto ao objetivo geral, o melhor conjunto de técnicas identificado
+reúne as que mantêm o circuito no conjunto de rotas válidas, com as
+escolhas complementares discutidas na Seção~\ref{sec:discussoes}. Esse
+conjunto resolve as instâncias em que foi testado, mas ainda não de forma
+eficiente nos processadores atuais, pelo custo dos circuitos.
 
 Os resultados têm limitações. As instâncias são pequenas, a simulação é
 exata e não inclui ruído, os \mixers de Grover e de troca de arestas
@@ -2124,7 +2112,7 @@ execução, com a forma de cálculo e o trabalho que justifica o seu uso.
 \begin{tabular}{|L{2.4cm}|L{4.3cm}|L{3.6cm}|L{2.9cm}|}
 \hline
 \textbf{Métrica} & \textbf{Como é calculada} & \textbf{O que indica} & \textbf{Referência} \\ \hline
-Taxa de rotas válidas & Fração dos \textit{shots} que são rotas válidas. & Quanto o circuito respeita as restrições do TSP. & \citeonline{wang2020xy}; \citeonline{bartschi2020grover} \\ \hline
+Percentual de rotas válidas & Fração dos \textit{shots} que são rotas válidas. & Quanto o circuito respeita as restrições do TSP. & \citeonline{wang2020xy}; \citeonline{bartschi2020grover} \\ \hline
 Probabilidade da rota ótima & Fração dos \textit{shots} na rota ótima, conferida pela probabilidade exata do vetor de estado. & Chance de o algoritmo devolver a melhor rota em uma medição. & \citeonline{ruan2020qaoa}; \citeonline{gong2022hamilton} \\ \hline
 Custo esperado & Valor esperado do Hamiltoniano, com penalidades, ao final da otimização. & Quanto o otimizador conseguiu reduzir a função que minimiza. & \citeonline{farhi2014qaoa} \\ \hline
 CNOTs e profundidade & Contagem de portas CNOT e de camadas de portas do circuito, após a conversão para as portas CNOT, $R_z$, $\sqrt{X}$ e $X$. & Custo de executar o circuito em um processador real. & \citeonline{preskill2018quantum}; \citeonline{wang2020xy} \\ \hline
