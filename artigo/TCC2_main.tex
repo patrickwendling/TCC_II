@@ -1247,7 +1247,7 @@ Quadro~\ref{quad:experimentos}.
 2 & Avaliar a influência do estado inicial, do \mixer e do número de camadas nas configurações do código de referência & M1 e M2 & $W_3$ & combinação de estado inicial e \mixer, feita só em M1 e M2, pois nos demais modelos os dois dependem um do outro; $p$ (1 a 8) & 120 \\ \hline
 3 & Avaliar a influência da penalidade, do otimizador, do número de avaliações e dos ângulos iniciais & M1 a M4 & $W_3$, $W_4$ & $A$ (0,5 a 3 vezes $\max(W_{uv})$); otimizador; avaliações (50 a 600); ângulos iniciais & 288 \\ \hline
 4 & Avaliar se preservar as restrições no \mixer melhora o resultado na codificação por arestas & M5 a M9 & $W_4$, $G_{5,1}$, $G_{6,k}$ & $p$ (1 a 6) e $A$ em M6 & 263 \\ \hline
-5 & Avaliar as variantes do XY-QAOA & M4 e variantes & $G_{5,1}$ & \mixer, estado inicial e Hamiltoniano & 36 \\ \hline
+5 & Avaliar as variantes do XY-QAOA & M4 e variantes & $G_{5,1}$ & \mixer, estado inicial e penalidade de posição & 36 \\ \hline
 6 & Medir quanto o WS-QAOA depende da relaxação contínua & M10 & $W_4$, $G_{5,1}$ & $\varepsilon$ (0 a 0,5) e $p$ & 120 \\ \hline
 7 & Comparar a probabilidade da rota ótima dos modelos & M3 a M8 e M10 & $G_{5,1}$ & melhor $p$ de cada modelo, com $p$ de 1 a 8 em M3 e M4 & 36, mais as dos anteriores \\ \hline
 \end{tabular}}%
@@ -1378,7 +1378,7 @@ Tabela~\ref{tab:cruzado} apresenta o percentual de rotas válidas de cada
 combinação.
 
 \begin{table}[htb!]
-\caption{Percentual de rotas válidas em $W_3$ para cada combinação de estado inicial e \textit{mixer}}
+\caption{Rotas válidas em $W_3$ para cada combinação de estado inicial e \textit{mixer}}
 \label{tab:cruzado}
 \centering
 \footnotesize
@@ -1543,15 +1543,8 @@ base em $G_{5,1}$, o que é coerente com o mínimo do seu Hamiltoniano não
 ser uma rota (Experimento~1). Em $G_{6,k}$, M5 mediu poucas rotas válidas, e a
 penalidade de subciclo não pôde ser avaliada.
 
-\subsubsection{Experimento 5: Variantes do XY-QAOA}
-\label{sec:exp5}
-
-O Experimento~5 avalia escolhas internas do XY-QAOA discutidas por
-\citeonline{wang2020xy}: o tipo de \mixer, o estado inicial e a
-penalidade de posição. As variantes do modelo M4 foram executadas em
-$G_{5,1}$, com 16 \qubits, em que cada posição tem quatro cidades
-possíveis e os \mixers de anel e de grafo completo se diferenciam. A
-Tabela~\ref{tab:xy} apresenta as seis combinações com o estado de Dicke.
+A Tabela~\ref{tab:xy} apresenta o Experimento~5, com as variantes do
+XY-QAOA de cidade fixa (M4) em $G_{5,1}$.
 
 \begin{table}[htb!]
 \caption{Variantes do XY-QAOA em $G_{5,1}$ ($p = 4$)}
@@ -1559,157 +1552,116 @@ Tabela~\ref{tab:xy} apresenta as seis combinações com o estado de Dicke.
 \centering
 \footnotesize
 \sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.25}%
+\renewcommand{\arraystretch}{1.15}%
 \begin{tabular}{llcccc}
 \hline
-\textbf{\textit{Mixer}} & \textbf{Penalidade de posição} & \textbf{Rotas válidas} & \textbf{Rota ótima} & \textbf{CNOTs} & \textbf{Profundidade} \\ \hline
-Completo (M4)  & com & 13,0\% & 2,0\% & 1104 & 732 \\
-Completo       & sem & 14,8\% & 1,5\% & 912  & 659 \\
-Anel           & com & 14,2\% & 0,5\% & 976  & 516 \\
-Anel           & sem & 14,8\% & 0,6\% & 784  & 443 \\
-Simultâneo     & com & 17,0\% & 0,8\% & 2240 & 1900 \\
-Simultâneo     & sem & 17,3\% & 0,9\% & 2048 & 1827 \\ \hline
-\multicolumn{2}{l}{\textit{Linha de base aleatória}} & 9,4\% & 0,8\% & -- & -- \\ \hline
+\textbf{\textit{Mixer}} & \textbf{\shortstack{Penalidade\\de posição}} & \textbf{\shortstack{Rotas\\válidas (\%)}} & \textbf{\shortstack{Rota\\ótima (\%)}} & \textbf{CNOTs} & \textbf{Profundidade} \\ \hline
+\multicolumn{6}{l}{Estado inicial de Dicke} \\
+Completo (M4)  & com & 13,0 $\pm$ 2,5 & 2,0 $\pm$ 1,6 & 1104 & 732 \\
+Completo       & sem & 14,8 $\pm$ 1,3 & 1,5 $\pm$ 0,6 & 912  & 659 \\
+Anel           & com & 14,2 $\pm$ 1,0 & 0,5 $\pm$ 0,7 & 976  & 516 \\
+Anel           & sem & 14,8 $\pm$ 0,9 & 0,6 $\pm$ 0,8 & 784  & 443 \\
+Simultâneo     & com & 17,0 $\pm$ 1,1 & 0,8 $\pm$ 0,6 & 2240 & 1900 \\
+Simultâneo     & sem & 17,3 $\pm$ 1,3 & 0,9 $\pm$ 0,7 & 2048 & 1827 \\ \hline
+\multicolumn{6}{l}{Estado inicial com a rota fixa 0, 1, 2, 3, 4 (custo 27, a mais cara de $G_{5,1}$)} \\
+Completo       & com & 71,7 $\pm$ 49,1 & 0,1 $\pm$ 0,2 & 1056 & 713 \\
+Completo       & sem & 71,1 $\pm$ 50,0 & 0,6 $\pm$ 1,1 & 864  & 641 \\
+Anel           & com & 100,0 $\pm$ 0,0 & 0,0 $\pm$ 0,0 & 928  & 497 \\
+Anel           & sem & 100,0 $\pm$ 0,0 & 0,0 $\pm$ 0,0 & 736  & 425 \\
+Simultâneo     & com & 42,4 $\pm$ 49,9 & 0,6 $\pm$ 0,8 & 2192 & 1881 \\
+Simultâneo     & sem & 41,6 $\pm$ 50,6 & 0,5 $\pm$ 0,6 & 2000 & 1809 \\ \hline
+\multicolumn{2}{l}{Linha de base} & 9,4 & 0,8 & -- & -- \\ \hline
 \end{tabular}}%
 \medskip
 \begin{minipage}{\wd\figbox}
 \usebox{\figbox}\par\medskip
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor.}\par\smallskip
+{\footnotesize Nota: a linha de base é o sorteio entre as \textit{strings}
+com uma cidade por posição. O \mixer simultâneo foi implementado pela
+exponencial exata do Hamiltoniano XY, com síntese genérica de portas, e
+não pela construção de \citeonline{wang2020xy}, o que explica o maior
+número de CNOTs.}
 \end{minipage}
 \end{table}
 \FloatBarrier
 
-Na Tabela~\ref{tab:xy}, todas as variantes com o estado de Dicke superaram a linha de base de
-rotas válidas, entre 13\% e 17\%, mas a probabilidade da rota ótima ficou
-entre 0,5\% e 2,0\%, próxima da linha de base de 0,8\%. Nessa faixa, as
-diferenças entre os \mixers não se distinguem da variação causada pelo
-próprio otimizador. Isso fica claro na comparação com e sem a penalidade
-de posição: como o Experimento~1 mostrou que os dois circuitos produzem o
-mesmo estado, as diferenças nos resultados só podem vir do otimizador. Com a
-mesma semente, o COBYLA percorre o mesmo caminho nos dois casos até a
-23.ª avaliação, quando diferenças de arredondamento separam as duas
-execuções, e as médias terminam em 2,0\% e 1,5\%. As colunas de custo
-mostram, por outro lado, uma diferença real: o \mixer em anel exige menos
-CNOTs e menor profundidade que o de grafo completo, e retirar a
-penalidade de posição, desnecessária com Dicke e XY, reduz o circuito em
-cerca de 190 CNOTs. O \mixer simultâneo foi implementado como a
-exponencial exata do Hamiltoniano XY, convertida em portas por síntese
-genérica, e não pela construção eficiente de \citeonline{wang2020xy}, e
-por isso tem custo maior.
+\colorbox{cinza}{Resultado observável 1}: com o estado de Dicke, todas as
+variantes superaram a linha de base de rotas válidas, com 13,0\% a
+17,3\%, mas a rota ótima ficou entre 0,5\% e 2,0\%, próxima da linha de
+base de 0,8\%.
 
-Partindo de uma única rota fixa, em vez do estado de Dicke, os
-resultados pioraram. Com o \mixer de grafo completo, cerca de 71\% das
-amostras foram rotas válidas, mas a rota ótima apareceu em no máximo 0,6\% das amostras. Com o \mixer em anel, a otimização parou em ângulos nos quais
-o \mixer apenas troca cidades de posição, levando a rota inicial a outra
-rota, ou mantendo-a, sem nunca medir a rota ótima: como uma rota isolada não paga
-penalidade, qualquer mistura com outras \textit{strings} aumenta o custo
-esperado, o que cria esse mínimo local.
+\colorbox{cinza}{Resultado observável 2}: retirar a penalidade de
+posição, que não altera o estado (Experimento~1), reduziu o circuito em
+192 CNOTs em todos os \mixers, com diferenças nos resultados menores que
+o desvio-padrão.
 
-Resultado observável 1: com cinco cidades, nenhuma variante do XY-QAOA
-mediu a rota ótima com probabilidade claramente acima da linha de base, e
-as diferenças entre as variantes são da ordem da variação do otimizador.
+\colorbox{cinza}{Resultado observável 3}: com o estado de Dicke, o
+\mixer em anel exigiu menos CNOTs e menor profundidade que o de grafo
+completo, com rota ótima um pouco menor, de 0,5\% e 0,6\%, contra 2,0\%
+e 1,5\%.
 
-Resultado observável 2: o \mixer em anel e a remoção da penalidade de
-posição reduzem o número de CNOTs e a profundidade do circuito sem
-prejudicar o resultado.
+\colorbox{cinza}{Resultado observável 4}: partindo da rota fixa, a
+rota ótima não passou de 0,6\%. Com o \mixer em anel, todas as amostras foram rotas, mas nenhuma foi a ótima, e, nos
+demais, o desvio de cerca de 50 p.p. vem de sementes que ficaram na
+rota inicial.
 
-Resultado observável 3: partir de uma única rota, em vez da superposição
-do estado de Dicke, prende o otimizador em mínimos locais.
-
-\subsubsection{Experimento 6: WS-QAOA e Relaxação Contínua}
-\label{sec:exp6}
-
-O Experimento~6 avalia o WS-QAOA (M10) e, em especial, quanto do seu
-resultado vem da relaxação contínua usada para preparar o estado inicial.
-O modelo foi executado em $W_4$ e em $G_{5,1}$ com quatro valores do
-parâmetro de regularização $\varepsilon$, que limita os valores da
-relaxação ao intervalo $[\varepsilon, 1 - \varepsilon]$, e com 1, 2 e 4
-camadas. A Tabela~\ref{tab:ws} compara, para cada $\varepsilon$, a
-probabilidade de a rota ótima ser medida diretamente no estado inicial,
-antes de qualquer camada, com a probabilidade obtida ao final, no melhor
-valor de $p$.
+A Tabela~\ref{tab:ws} apresenta o Experimento~6, com o WS-QAOA (M10)
+para cada valor de $\varepsilon$ e de $p$.
 
 \begin{table}[htb!]
-\caption{Probabilidade da rota ótima no WS-QAOA (M10)}
+\caption{Rota ótima no WS-QAOA (M10), por $\varepsilon$ e número de camadas}
 \label{tab:ws}
 \centering
 \footnotesize
 \sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.25}%
+\renewcommand{\arraystretch}{1.15}%
 \begin{tabular}{ccccc}
 \hline
-& \multicolumn{2}{c}{\textbf{$W_4$}} & \multicolumn{2}{c}{\textbf{$G_{5,1}$}} \\
-\textbf{$\varepsilon$} & \textbf{Estado inicial} & \textbf{Final} & \textbf{Estado inicial} & \textbf{Final} \\ \hline
-0    & 82,0\% & 91,9\% & 59,3\% & 72,5\% \\
-0,1  & 53,1\% & 60,4\% & 30,9\% & 34,2\% \\
-0,25 & 17,8\% & 20,4\% & 5,6\%  & 8,6\%  \\
-0,5  & 1,6\%  & 14,6\% & 0,1\%  & 0,8\%  \\ \hline
+& & \multicolumn{3}{c}{\textbf{Rota ótima (\%), por número de camadas}} \\
+\textbf{$\varepsilon$} & \textbf{\shortstack{Estado inicial\\($p = 0$)}} & \textbf{$p = 1$} & \textbf{$p = 2$} & \textbf{$p = 4$} \\ \hline
+\multicolumn{5}{l}{$W_4$ (6 \qubits)} \\
+0    & 82,0 & 91,1 $\pm$ 4,6 & 88,5 $\pm$ 5,9 & 91,9 $\pm$ 7,1 \\
+0,1  & 53,1 & 56,7 $\pm$ 4,3 & 60,4 $\pm$ 14,9 & 40,7 $\pm$ 36,0 \\
+0,25 & 17,8 & 18,5 $\pm$ 2,4 & 20,4 $\pm$ 14,7 & 6,4 $\pm$ 13,2 \\
+0,5  & 1,6  & 0,2 $\pm$ 0,3 & 14,6 $\pm$ 12,6 & 5,5 $\pm$ 6,7 \\ \hline
+\multicolumn{5}{l}{$G_{5,1}$ (10 \qubits)} \\
+0    & 59,3 & 69,7 $\pm$ 7,9 & 72,5 $\pm$ 10,2 & 62,7 $\pm$ 28,3 \\
+0,1  & 30,9 & 32,1 $\pm$ 2,1 & 34,2 $\pm$ 3,1 & 30,7 $\pm$ 35,7 \\
+0,25 & 5,6  & 3,5 $\pm$ 3,4 & 8,6 $\pm$ 7,8 & 3,5 $\pm$ 5,1 \\
+0,5  & 0,1  & 0,3 $\pm$ 0,4 & 0,1 $\pm$ 0,1 & 0,8 $\pm$ 1,0 \\ \hline
 \end{tabular}}%
 \medskip
 \begin{minipage}{\wd\figbox}
 \usebox{\figbox}\par\medskip
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor.}\par\smallskip
+{\footnotesize Nota: nas duas instâncias, arredondar a relaxação
+contínua dá a rota ótima. Com $\varepsilon = 0{,}5$, o estado inicial é a
+superposição uniforme, e o seu valor é a linha de base.}
 \end{minipage}
 \end{table}
 \FloatBarrier
 
-Na Tabela~\ref{tab:ws}, o estado inicial já concentra probabilidade na
-rota ótima nas duas instâncias, porque arredondar a solução da relaxação
-contínua fornece essa rota. Quanto menor o $\varepsilon$, mais o estado inicial se
-aproxima dessa rota, e a probabilidade final acompanha a inicial: as
-camadas do circuito acrescentaram no máximo cerca de 13 pontos percentuais ao que
-o estado inicial já fornecia. Com $\varepsilon = 0$, os \qubits cujo
-valor relaxado é exatamente 0 recebem rotação nula e não são alterados
-pelo \mixer, situação que \citeonline{egger2021warmstart} evitam com a
-regularização. Aqui, isso não prejudicou o resultado porque esses
-\qubits já estavam no valor da rota ótima. Com $\varepsilon = 0{,}5$, o
-estado inicial volta a ser a superposição uniforme, o modelo se torna
-equivalente a M5 (Experimento~1), e os resultados ficaram na mesma faixa
-dos de M5.
+\colorbox{cinza}{Resultado observável 1}: quanto menor o $\varepsilon$,
+mais o estado inicial concentrou a rota ótima, com 82,0\% em $W_4$ e
+59,3\% em $G_{5,1}$ para $\varepsilon = 0$, antes de qualquer camada.
 
-Resultado observável 1: o desempenho do WS-QAOA é determinado
-principalmente pela qualidade da relaxação contínua. Quando a relaxação aponta a rota ótima, o modelo mede essa rota com alta probabilidade já no estado
-inicial.
+\colorbox{cinza}{Resultado observável 2}: as camadas acrescentaram no
+máximo cerca de 13 p.p. ao estado inicial, e a média chegou a ficar
+abaixo do estado inicial, como em $W_4$ com $p = 4$ e $\varepsilon$ igual
+a 0,1 e 0,25.
 
-Resultado observável 2: as camadas do QAOA acrescentaram pouco ao estado
-inicial, e o valor de $\varepsilon$ controla o compromisso entre partir
-perto da relaxação e permitir que o circuito se afaste desse ponto.
+\colorbox{cinza}{Resultado observável 3}: com $\varepsilon = 0{,}5$, o
+modelo equivale a M5 (Experimento~1) e ficou na mesma faixa de M5 na
+Tabela~\ref{tab:arestas}.
 
-\subsubsection{Experimento 7: Comparação entre os Modelos}
-\label{sec:exp7}
+\colorbox{cinza}{Resultado observável 4}: com $\varepsilon = 0$, os
+\qubits com valor relaxado 0 ou 1 não são alterados pelo \mixer
+\cite{egger2021warmstart}, o que não prejudicou o resultado, pois esses
+\qubits já estavam no valor da rota ótima.
 
-O Experimento~7 reúne os resultados anteriores para comparar os modelos
-em uma mesma instância, $G_{5,1}$, a maior em que quase todos cabem no
-limite de \qubits. Para cada modelo, considerou-se o número de camadas
-com a maior probabilidade média da rota ótima, na configuração base. No
-caso de M10, usou-se o $\varepsilon$ da configuração base, 0,25
-(Apêndice~\ref{ap:parametros}). O
-Gráfico~\ref{graf:comparacao} mostra essa probabilidade para cada modelo.
-
-\begin{grafico}[htb!]
-    \caption{Probabilidade da rota ótima em $G_{5,1}$ no melhor $p$ de cada modelo}
-    \label{graf:comparacao}
-    \centering
-    \begin{minipage}{\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{images/res_g5_comparacao.pdf}
-        \fonte{Elaborado pelo autor.}
-    \end{minipage}
-\end{grafico}
-\FloatBarrier
-
-No Gráfico~\ref{graf:comparacao}, cada barra corresponde a um modelo,
-ordenado do maior para o menor resultado. O número ao lado da barra
-indica a média e o valor de $p$ em que a média foi obtida, e a linha horizontal da barra mostra um
-desvio-padrão. A linha tracejada marca a probabilidade de 8,3\% de
-sortear a rota ótima entre as 12 rotas. Apenas os modelos que
-restringem a busca às rotas válidas (M7 e M8) ficaram claramente acima
-dessa referência, e M10 ficou no mesmo nível. Com $\varepsilon = 0$, M10
-chegaria a 72,5\% (Tabela~\ref{tab:ws}), mas, como mostrou o
-Experimento~6, esse valor vem quase todo do estado inicial preparado a
-partir da relaxação contínua, e não do circuito. Por isso, a comparação usa o valor base. A Tabela~\ref{tab:comparacao}
-completa a comparação com o número de \qubits, a taxa de rotas válidas e
-o custo de cada modelo.
+A Tabela~\ref{tab:comparacao} apresenta o Experimento~7, que compara os
+modelos em $G_{5,1}$, cada um no número de camadas com o melhor
+resultado.
 
 \begin{table}[htb!]
 \caption{Melhor resultado de cada modelo em $G_{5,1}$}
@@ -1718,49 +1670,51 @@ o custo de cada modelo.
 \footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.2}%
-\begin{tabular}{lcccccc}
+\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{lccccccc}
 \hline
-\textbf{Modelo} & \textbf{\textit{Qubits}} & \textbf{$p$} & \textbf{Rotas válidas}
-& \textbf{Rota ótima} & \textbf{CNOTs} & \textbf{Tempo (s)} \\ \hline
-M7: troca de arestas & 10 & 6 & 100\% & 66,0 $\pm$ 13,4\% & -- & 40 \\
-M8: Grover, arestas & 10 & 6 & 100\% & 30,4 $\pm$ 11,7\% & -- & 39 \\
-M10: WS-QAOA ($\varepsilon = 0{,}25$) & 10 & 2 & 10,3\% & 8,6 $\pm$ 7,8\% & 120 & 5 \\
-M4: XY-QAOA, cidade fixa & 16 & 4 & 13,0\% & 2,0 $\pm$ 1,6\% & 1104 & 193 \\
-M5: X com penalidades & 10 & 4 & 4,1\% & 0,7 $\pm$ 0,7\% & 240 & 7 \\
-M6: penalidade de Gong & 10 & 6 & 1,3\% & 0,2 $\pm$ 0,1\% & 540 & 14 \\
-M3: QAOA, cidade fixa & 16 & 3 & 0,1\% & 0,0 $\pm$ 0,0\% & 504 & 134 \\ \hline
+\textbf{Modelo} & \textbf{\textit{Qubits}} & \textbf{$p$} & \textbf{\shortstack{Rotas\\válidas (\%)}}
+& \textbf{\shortstack{Rota\\ótima (\%)}} & \textbf{\shortstack{Linha de\\base (\%)}} & \textbf{CNOTs} & \textbf{Tempo (s)} \\ \hline
+M7: troca de arestas & 10 & 6 & 100,0 & 66,0 $\pm$ 13,4 & 8,3 & -- & 40 \\
+M8: Grover, arestas & 10 & 6 & 100,0 & 30,4 $\pm$ 11,7 & 8,3 & -- & 39 \\
+M10: WS-QAOA ($\varepsilon = 0{,}25$) & 10 & 2 & 10,3 & 8,6 $\pm$ 7,8 & 0,1 & 120 & 5 \\
+M4: XY-QAOA, cidade fixa & 16 & 4 & 13,0 & 2,0 $\pm$ 1,6 & 0,8 & 1104 & 193 \\
+M5: X com penalidades & 10 & 4 & 4,1 & 0,7 $\pm$ 0,7 & 0,1 & 240 & 7 \\
+M6: penalidade de Gong & 10 & 6 & 1,3 & 0,2 $\pm$ 0,1 & 0,1 & 540 & 14 \\
+M3: QAOA, cidade fixa & 16 & 3 & 0,1 & 0,02 $\pm$ 0,03 & 0,003 & 504 & 134 \\ \hline
 \end{tabular}}%
 \medskip
 \begin{minipage}{\wd\figbox}
 \usebox{\figbox}\par\medskip
-\fonte{Elaborado pelo autor.}
+\fonte{Elaborado pelo autor.}\par\smallskip
+{\footnotesize Nota: a linha de base é a chance de sortear a rota ótima
+entre as rotas, em M7 e M8, e entre as \textit{strings} do espaço de cada
+modelo, nos demais. M7 e M8 aplicam o \mixer como matriz e, por isso, não
+têm contagem de CNOTs. M10 usa o $\varepsilon$ da configuração base. Com
+$\varepsilon = 0$, chegaria a 72,5\% (Tabela~\ref{tab:ws}), quase todo
+vindo do estado inicial.}
 \end{minipage}
 \end{table}
 \FloatBarrier
 
-Na Tabela~\ref{tab:comparacao}, a ordem dos modelos acompanha o quanto cada um preserva as restrições do
-TSP. Os modelos que só trabalham com rotas válidas (M7 e M8) lideram; o
-XY-QAOA (M4), que preserva uma das duas restrições, vem em seguida entre
-os modelos sem relaxação; e os modelos que dependem apenas de penalidades
-(M3, M5 e M6) ficam nas últimas posições. As colunas de custo mostram o
-outro lado dessa comparação. Os \mixers de M7 e M8 foram aplicados como
-matrizes e, por isso, não têm contagem de CNOTs, mas, em um processador
-real, a preparação do estado de Grover exige $\mathcal{O}(n^3)$ portas
-\cite{bartschi2020grover}, e o \mixer de troca de arestas é montado
-classicamente como matriz, sem circuito em portas apresentado pelos
-autores \cite{ruan2020qaoa}. Por isso, esses dois modelos tendem a ter os
-circuitos mais caros da tabela. O tempo reflete apenas o custo da
-simulação, que cresce com o número de \qubits: os modelos com 16 \qubits
-levaram mais de 130 segundos por execução, contra menos de 15 segundos
-dos modelos com 10 \qubits formados por portas.
+\colorbox{cinza}{Resultado observável 1}: apenas os modelos que
+restringem a busca às rotas válidas (M7 e M8) ficaram claramente acima
+dos 8,3\% de um sorteio entre as 12 rotas, com 66,0\% e 30,4\%. M10, com
+8,6\% $\pm$ 7,8, ficou no mesmo nível desse sorteio.
 
-Resultado observável 1: em $G_{5,1}$, os modelos que restringem a busca
-às rotas válidas mediram a rota ótima com probabilidade de 30\% a 66\%,
-contra no máximo 2\% dos modelos que tratam as restrições, total ou
-parcialmente, por penalidades (M3 a M6).
+\colorbox{cinza}{Resultado observável 2}: os modelos que tratam as
+restrições, total ou parcialmente, por penalidades e sem a relaxação
+contínua (M3 a M6) mediram a rota ótima em no máximo 2,0\% das amostras.
 
-Resultado observável 2: os modelos com melhor resultado são também os que
-teriam o maior custo de circuito em um processador real.
+\colorbox{cinza}{Resultado observável 3}: o custo em portas de M7 e M8,
+que não aparece na tabela, tende a ser alto, pois a preparação do estado de Grover exige $\mathcal{O}(n^3)$ portas
+\cite{bartschi2020grover}, e o \mixer de troca de arestas foi proposto
+sem construção em portas \cite{ruan2020qaoa}.
+
+\colorbox{cinza}{Resultado observável 4}: o tempo de simulação cresceu
+com o número de \qubits. Os modelos com 16 \qubits levaram mais de 130
+segundos por execução, contra no máximo 40 segundos dos modelos com 10
+\qubits.
 
 \subsection{Discussões}
 \label{sec:discussoes}
