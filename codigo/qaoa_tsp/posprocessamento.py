@@ -1,4 +1,4 @@
-# Pós-processamento do código de referência: medições -> rotas válidas -> rotas equivalentes juntas.
+# Pós-processamento: medições -> rotas válidas -> rotas equivalentes juntas.
 
 import numpy as np
 

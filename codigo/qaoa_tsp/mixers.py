@@ -1,8 +1,8 @@
 # Mixers U(B, beta). Cada um é uma função (qc, modelo, beta) que acrescenta as portas ao circuito.
 #
 #   X              RX(2 beta) em todos os qubits (Farhi et al., 2014)
-#   XY             XY de grafo completo particionado, par a par, como no código de
-#                  referência (inclusive o if W[u][v] != 0)
+#   XY             XY de grafo completo particionado, par a par (Wang et al., 2020);
+#                  pares de cidades com distância zero são pulados
 #   XY_anel        XY em anel particionado por paridade: pares pares, depois ímpares
 #   XY_simultaneo  exp(-i beta soma (XX + YY)) exata em cada posição (Wang et al., Seção IV-B)
 #   grover         I - (1 - e^{-i beta}) |F><F| (GM-QAOA, Bärtschi e Eidenbenz, 2020)
@@ -37,7 +37,7 @@ def mixer_xy(qc, modelo, beta):
             for b in range(a + 1, len(grupo)):
                 u, q1 = grupo[a]
                 v, q2 = grupo[b]
-                if modelo.W[u][v] != 0:                 # como no código de referência
+                if modelo.W[u][v] != 0:                 # pares com distância zero são pulados
                     qc.rxx(2 * beta, q1, q2)
                     qc.ryy(2 * beta, q1, q2)
 

@@ -1,14 +1,15 @@
-# Classe QAOATSP: mesma interface e mesmo fluxo do código de referência.
+# Classe QAOATSP: implementação de referência do QAOA para o TSP (Farhi et al., 2014,
+# com a formulação de Lucas, 2014).
 #
 # As três peças do QAOA (estado inicial, Hamiltoniano de custo e mixer) ficam em
-# módulos próprios e são escolhidas pelo nome, pelo mesmo dicionário de configuração
-# que o código de referência já usava. Chaves opcionais novas na configuração:
+# módulos próprios e são escolhidas pelo nome, por um dicionário de configuração.
+# Chaves opcionais na configuração:
 #   'hamiltonian'   formulação (padrão 'lucas', já com o termo linear corrigido)
-#   'fator_A'       A = fator_A * max(W) (padrão 1.5, o da referência)
+#   'fator_A'       A = fator_A * max(W) (padrão 1.5, o da configuração base)
 #   'fator_C'       peso da restrição de subciclo na codificação por arestas
 #   'epsilon'       regularização do WS-QAOA
 #
-# Esta classe é a codificação de Lucas com n² qubits (a da referência). As outras
+# Esta classe é a codificação de Lucas com n² qubits (modelo M1). As outras
 # codificações (posição fixa e arestas) estão em codificacoes.py, como subclasses.
 
 import itertools
@@ -102,10 +103,10 @@ class QAOATSP:
                 if i != j:
                     for t in range(n):
                         poli = poli + self.B * self.W[i][j] * x[i, t] * x[j, (t + 1) % n]
-        if nome in ("lucas", "lucas_referencia", "lucas_sem_posicao"):
+        if nome in ("lucas", "lucas_sem_posicao"):
             for i in range(n):        # cada cidade uma vez
                 poli = poli + self.A * (1 - sum((x[i, t] for t in range(n)), Polinomio())).quadrado()
-        if nome in ("lucas", "lucas_referencia"):
+        if nome == "lucas":
             for t in range(n):        # uma cidade por posição
                 poli = poli + self.A * (1 - sum((x[i, t] for i in range(n)), Polinomio())).quadrado()
         elif nome not in ("lucas_sem_posicao", "custo"):
@@ -237,7 +238,7 @@ class QAOATSP:
         return None
 
     def processar(self, counts):
-        # (soluções válidas, taxa de válidas em %) com a função do código de referência
+        # (soluções válidas, taxa de válidas em %) com o pós-processamento do pacote
         return processar_e_filtrar_resultados(counts, self.n_cidades, self.W)
 
     def indices_validos(self):

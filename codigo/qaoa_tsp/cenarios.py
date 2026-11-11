@@ -7,7 +7,7 @@
 #
 # As baterias estão divididas em fases (a fase 3 usa a cidade 0 fixa, que a fase 2
 # compara com o n²):
-#   fase 1  referência (Farhi e XY-QAOA, n² qubits): um fator por vez no W3, camadas no W4
+#   fase 1  M1 e M2 (Farhi e XY-QAOA, n² qubits): um fator por vez no W3, camadas no W4
 #   fase 2  cidade 0 fixa contra n², no W3 e no W4
 #   fase 3  os mesmos fatores da fase 1, no W4, com a cidade 0 fixa
 #   fase 4  evoluções (XY, arestas, Gong, Ruan, GM-QAOA, WS-QAOA)
@@ -28,8 +28,8 @@ SEMENTES = [42, 7, 13, 21, 99]
 # ------------------------------------------------------------------ modelos
 # nome: (codificação, estado inicial, mixer, Hamiltoniano, trabalho de origem)
 MODELOS = {
-    "farhi_n2":     ("n2", "hadamard", "X", "lucas", "Farhi et al. (2014), código de referência"),
-    "xy_n2":        ("n2", "dicke", "XY", "lucas", "Wang et al. (2020), código de referência"),
+    "farhi_n2":     ("n2", "hadamard", "X", "lucas", "Farhi et al. (2014), implementação de referência"),
+    "xy_n2":        ("n2", "dicke", "XY", "lucas", "Wang et al. (2020), codificação por posições"),
     "farhi_fixa":   ("fixa", "hadamard", "X", "lucas", "Farhi et al. (2014), cidade 0 fixa"),
     "xy_fixa":      ("fixa", "dicke", "XY", "lucas", "Wang et al. (2020), cidade 0 fixa"),
     "arestas_x":    ("arestas", "hadamard", "X", "arestas", "Ruan et al. (2020), penalidades de grau e subciclo"),
@@ -45,7 +45,7 @@ QUBITS = {"n2": lambda n: n * n, "fixa": lambda n: (n - 1) ** 2, "arestas": lamb
 LIMITE_QUBITS = 16
 LIMITE_QUBITS_DENSO = 10            # viaveis, grover e ruan usam matriz cheia
 
-# ------------------------------------------------------------------ configuração base (= referência)
+# ------------------------------------------------------------------ configuração base
 BASE = {
     "p": 4,
     "fator_A": 1.5,
@@ -96,10 +96,10 @@ def gerar_instancia(n, semente, lado=10):
 
 
 def criar_instancias(arquivo=ARQUIVO_INSTANCIAS):
-    # W3 e W4 da referência + 3 instâncias geradas para 4, 5 e 6 cidades
+    # W3 e W4 definidas para validar os modelos + 3 instâncias geradas para 4, 5 e 6 cidades
     inst = {
-        "W3": {"W": [[0, 2, 3], [2, 0, 7], [3, 7, 0]], "origem": "código de referência"},
-        "W4": {"W": [[0, 2, 3, 4], [2, 0, 7, 5], [3, 7, 0, 6], [4, 5, 6, 0]], "origem": "código de referência"},
+        "W3": {"W": [[0, 2, 3], [2, 0, 7], [3, 7, 0]], "origem": "definida"},
+        "W4": {"W": [[0, 2, 3, 4], [2, 0, 7, 5], [3, 7, 0, 6], [4, 5, 6, 0]], "origem": "definida"},
     }
     for n in (4, 5, 6):
         for k in range(1, 4):
@@ -172,7 +172,7 @@ FIXA = ["farhi_fixa", "xy_fixa"]
 
 def baterias():
     b = {}
-    # ---- fase 1: referência, um fator por vez no W3
+    # ---- fase 1: M1 e M2, um fator por vez no W3
     b["E1_camadas"] = (1, "p", variar(REF, ["W3"], "p", [1, 2, 3, 4, 6, 8]))
     b["E2_cruzado"] = (1, "initialize/mixer", [
         cenario(m, "W3", s, initialize=ini, mixer=mx)

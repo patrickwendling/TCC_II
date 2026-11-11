@@ -3,10 +3,8 @@
 # Os termos separados são o que o separador de fase usa para montar o circuito.
 #
 # Formulações:
-#   lucas              TSP de Lucas (2014). Na codificação n² é o código de referência
-#                      com o termo linear das restrições corrigido (-A -> +A/2).
-#   lucas_referencia   o código de referência como veio, com o termo linear errado.
-#                      Só para comparar (notebook base_orientador/..._PACOTE.ipynb).
+#   lucas              TSP de Lucas (2014). Na codificação n² é escrito à mão; nas
+#                      outras usa a conversão genérica.
 #   lucas_sem_posicao  Lucas sem a restrição "uma cidade por posição", que o
 #                      Dicke + XY já garante (Wang et al., 2020).
 #   custo              só o custo da rota, sem penalidade (para mixers que mantêm
@@ -53,8 +51,8 @@ def montar_paulis(linear, quadratic, n_qubits):
 
 
 def _lucas_n2(modelo, termo_linear_restricao):
-    # TSP de Lucas (2014) com n² qubits. É o _build_hamiltonian do código de referência,
-    # só trocando self por modelo; o termo linear das restrições vem como parâmetro.
+    # TSP de Lucas (2014) com n² qubits, escrito à mão (a implementação de referência,
+    # M1); o termo linear das restrições vem como parâmetro.
     n = modelo.n_cidades
     linear = defaultdict(float)
     quadratic = defaultdict(float)
@@ -115,16 +113,9 @@ def _generico(modelo, nome):
 def lucas(modelo):
     if modelo.codificacao == "n2":
         # A(1 - sum x)^2 = A - A sum x + 2A sum x x. O -A é coeficiente de x; com
-        # x = (1-Z)/2 o coeficiente de Z fica +A/2. O código de referência usava -A.
+        # x = (1-Z)/2 o coeficiente de Z fica +A/2.
         return _lucas_n2(modelo, modelo.A / 2)
     return _generico(modelo, "lucas")
-
-
-@HAMILTONIANOS.registrar("lucas_referencia")
-def lucas_referencia(modelo):
-    if modelo.codificacao != "n2":
-        raise ValueError("lucas_referencia só existe na codificação n²")
-    return _lucas_n2(modelo, -modelo.A)
 
 
 @HAMILTONIANOS.registrar("lucas_sem_posicao")

@@ -2,8 +2,8 @@
 #
 # Serve para as codificações novas (posição fixa e arestas): o problema é escrito
 # como no papel, em x, e a conversão x = (1 - Z)/2 é feita de forma genérica, para
-# qualquer grau. Assim não tem conta à mão (foi numa conta à mão que apareceu o
-# erro do termo linear no código de referência).
+# qualquer grau. Assim não tem conta à mão, que é onde costumam aparecer erros de
+# sinal no termo linear.
 #
 # Como x^2 = x, cada termo é guardado como um conjunto de variáveis.
 

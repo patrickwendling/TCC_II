@@ -1,11 +1,9 @@
-# Experimentos do código de referência, só organizados para poder crescer.
-# Com os valores padrão, rodar_experimentos() faz o mesmo que o bloco de
-# experimentos do notebook de referência e imprime a mesma saída.
+# Experimento inicial: a implementação de referência (M1, Farhi et al., 2014) e o
+# XY-QAOA (M2) em W3, com a configuração base. Serve para um teste rápido do pacote;
+# os experimentos do artigo ficam em cenarios.py e execucao.py.
 #
-# PARAMETROS: tudo o que o plano vai variar, com o valor que a referência usa.
-#   Os que a classe ainda não aceita (otimizador, ponto inicial) ficam só anotados.
-# METRICAS: o que vai ser medido. Por enquanto só o que a referência já calcula
-#   é preenchido; o resto fica em branco (None).
+# PARAMETROS: o que o plano varia, com o valor da configuração base.
+# METRICAS: o que é medido aqui; o resto fica em branco (None).
 
 import numpy as np
 from qiskit.primitives import StatevectorSampler
@@ -13,7 +11,7 @@ from qiskit.primitives import StatevectorSampler
 from .modelo import QAOATSP
 from .posprocessamento import processar_e_filtrar_resultados, agrupar_rotas_equivalentes
 
-# ------------------------------------------------------------------ instâncias da referência
+# ------------------------------------------------------------------ instâncias W3 e W4
 W3 = np.array([[0, 2, 3],
                [2, 0, 7],
                [3, 7, 0]], dtype=float)
@@ -23,7 +21,7 @@ W4 = np.array([[0, 2, 3, 4],
                [3, 7, 0, 6],
                [4, 5, 6, 0]], dtype=float)
 
-# ------------------------------------------------------------------ o que a referência roda
+# ------------------------------------------------------------------ o que o experimento inicial roda
 experiments = {
     3: {'p_layers': 4, 'distance': W3},
     # 4: {'p_layers': 7, 'distance': W4},
@@ -34,22 +32,22 @@ configurations = [
     {'initialize': 'dicke', 'mixer': 'XY', 'shots': 8192, 'max_iter': 300},
 ]
 
-# ------------------------------------------------------------------ parâmetros (padrão = referência)
+# ------------------------------------------------------------------ parâmetros (padrão = configuração base)
 PARAMETROS = {
     'seed': 42,                      # semente do ponto inicial dos ângulos
     'penalidade': True,              # True: A = fator_A * max(W); False: A = 1
     'fator_A': 1.5,
     'hamiltonian': 'lucas',
-    'seed_amostragem': None,         # None = sampler sem semente, como na referência
+    'seed_amostragem': None,         # None = sampler sem semente
     'otimizador': 'COBYLA',          # ainda fixo no optimize()
     'ponto_inicial': 'uniforme_pi',  # sorteio em [-pi, pi], ainda fixo no optimize()
 }
 
 # ------------------------------------------------------------------ métricas
 METRICAS = [
-    'taxa_validas',           # % de amostras que são rota (referência)
-    'rotas',                  # rotas únicas agrupadas (referência)
-    'energia',                # <H> final devolvido pelo optimize() (referência)
+    'taxa_validas',           # % de amostras que são rota
+    'rotas',                  # rotas únicas agrupadas
+    'energia',                # <H> final devolvido pelo optimize()
     'distancia_encontrada',   # (a) a definir
     'taxa_aproximacao',       # (c) a definir
     'prob_melhor_solucao',    # (d) a definir
@@ -59,7 +57,7 @@ METRICAS = [
 
 
 def rodar(n_vertices, data, configuration, **parametros):
-    # um experimento: mesma sequência do bloco da referência
+    # um experimento: monta o modelo, otimiza, amostra e agrupa as rotas
     par = {**PARAMETROS, **parametros}
     p_layers = data['p_layers']
     distance = data['distance']
@@ -88,8 +86,8 @@ def rodar(n_vertices, data, configuration, **parametros):
 
 
 def imprimir(resultado):
-    # mesma saída da referência
-    print(f"\nATENÇÃO AQUI (COLOCAR INFORMAÇÕES PARA SABER A AMOSTRAGEM): Taxa de Amostras Válidas: {resultado['taxa_validas']:.2f}%")
+    # resumo de um experimento
+    print(f"\nTaxa de amostras válidas: {resultado['taxa_validas']:.2f}%")
     print("Rotas Únicas (agrupadas) Encontradas:")
     for g in resultado['rotas'][:5]:
         print(f"Rota: {g['rota_canonica']} | Custo: {g['custo']} | "
@@ -98,7 +96,7 @@ def imprimir(resultado):
 
 
 def rodar_experimentos(experiments=experiments, configurations=configurations, **parametros):
-    # mesmo laço da referência: para cada configuração, cada instância
+    # para cada configuração, cada instância
     resultados = []
     for configuration in configurations:
         for n_vertices, data in experiments.items():

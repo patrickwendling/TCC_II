@@ -1,7 +1,6 @@
 # Testes do pacote qaoa_tsp. Rodar de dentro da pasta codigo:  python -m pytest testes -q
 #
 # O que é conferido:
-#   - o pacote reproduz a classe do notebook de referência (com o Hamiltoniano antigo)
 #   - a correção do termo linear: custo - H constante em todos os estados
 #   - as formulações novas (posição fixa, arestas) contra o custo calculado à mão
 #   - o estado de menor energia é a rota ótima quando a penalidade é suficiente
@@ -9,35 +8,22 @@
 #   - decodificação: cada rota válida é lida de volta como a mesma rota
 
 import itertools
-import json
 import math
-import os
 
 import numpy as np
 import pytest
 from qiskit import QuantumCircuit
-from qiskit.primitives import StatevectorSampler
 from qiskit.quantum_info import Operator, Statevector
 
 from qaoa_tsp import QAOATSP, QAOATSPPosicaoFixa, QAOATSPArestas
 from qaoa_tsp.estados_iniciais import vetor_viaveis
 
-PASTA = os.path.dirname(os.path.abspath(__file__))
-NOTEBOOK_REF = os.path.join(PASTA, "..", "base_orientador", "qaoa_fahri_adjusted_2_REFERENCIA.ipynb")
 
 W3 = np.array([[0, 2, 3], [2, 0, 7], [3, 7, 0]], dtype=float)
 W4 = np.array([[0, 2, 3, 4], [2, 0, 7, 5], [3, 7, 0, 6], [4, 5, 6, 0]], dtype=float)
 W5 = np.array([[0, 3, 4, 2, 7], [3, 0, 4, 6, 3], [4, 4, 0, 5, 8],
                [2, 6, 5, 0, 6], [7, 3, 8, 6, 0]], dtype=float)
 CFG = {'initialize': 'hadamard', 'mixer': 'X', 'shots': 2048, 'max_iter': 30}
-
-
-def referencia():
-    nb = json.load(open(NOTEBOOK_REF, encoding="utf-8"))
-    ns = {}
-    for celula in nb["cells"][:2]:
-        exec("".join(celula["source"]), ns)
-    return ns
 
 
 def custo_minimo(W):
@@ -48,33 +34,6 @@ def custo_minimo(W):
 
 def estado(modelo, gammas, betas):
     return np.asarray(Statevector.from_instruction(modelo._build_circuit(gammas, betas)).data)
-
-
-# ------------------------------------------------------------------ referência
-@pytest.mark.parametrize("ini,mx", [("hadamard", "X"), ("dicke", "XY")])
-@pytest.mark.parametrize("W", [W3, W4])
-@pytest.mark.parametrize("pen", [True, False])
-def test_igual_a_referencia_com_hamiltoniano_antigo(ini, mx, W, pen):
-    ref = referencia()
-    cfg = {**CFG, 'initialize': ini, 'mixer': mx}
-    a = ref['QAOATSP'](p_layers=2, distance=W, configuration=cfg, penalidade=pen)
-    b = QAOATSP(p_layers=2, distance=W, configuration={**cfg, 'hamiltonian': 'lucas_referencia'}, penalidade=pen)
-    assert a.hamiltonian == b.hamiltonian
-    assert a.linear_terms == b.linear_terms and a.quadratic_terms == b.quadratic_terms
-    g, be = [0.3, -0.7], [1.1, 0.4]
-    assert a._build_circuit(g, be) == b._build_circuit(g, be)
-
-
-def test_otimizacao_e_amostragem_iguais_a_referencia():
-    ref = referencia()
-    cfg = {**CFG, 'initialize': 'dicke', 'mixer': 'XY'}
-    a = ref['QAOATSP'](p_layers=2, distance=W3, configuration=cfg, seed=7)
-    b = QAOATSP(p_layers=2, distance=W3, configuration={**cfg, 'hamiltonian': 'lucas_referencia'}, seed=7)
-    ra, rb = a.optimize(), b.optimize()
-    assert ra['optimal_energy'] == rb['optimal_energy'] and a.historico == b.historico
-    a.sampler, b.sampler = StatevectorSampler(seed=1), StatevectorSampler(seed=1)
-    p = ra['optimal_params']
-    assert a.get_solution(p[:2], p[2:]) == b.get_solution(p[:2], p[2:])
 
 
 # ------------------------------------------------------------------ Hamiltonianos
@@ -100,20 +59,12 @@ def test_custo_menos_H_constante(Classe, form, W):
 
 
 def test_hamiltoniano_lucas_corrigido_igual_ao_generico():
-    # a versão escrita à mão (código de referência corrigido) bate com a conversão automática
+    # a versão escrita à mão (M1) bate com a conversão automática
     from qaoa_tsp.polinomio import para_ising
     for W in (W3, W4):
         m = QAOATSP(1, W, CFG)
         op, *_ = para_ising(m.polinomio("lucas"), m.qubit_de, m.n_qubits)
         assert np.allclose(op.to_matrix(sparse=True).diagonal(), m.hamiltonian.to_matrix(sparse=True).diagonal())
-
-
-def test_hamiltoniano_antigo_nao_e_o_custo():
-    m = QAOATSP(1, W3, {**CFG, 'hamiltonian': 'lucas_referencia'})
-    d = m.diagonal()
-    custo = np.array([m.custo_qubo(k) for k in range(2 ** m.n_qubits)])
-    assert not np.allclose(custo - d, (custo - d)[0])
-    assert int(np.argmin(d)) == 0                       # o estado de menor energia é tudo zero
 
 
 @pytest.mark.parametrize("Classe,form,W", [
@@ -188,7 +139,7 @@ def test_decodificacao(Classe, W):
             assert (m.decodificar(k) is not None) == (k in validos_set)
 
 
-def test_processar_igual_ao_da_referencia():
+def test_processar_igual_ao_generico():
     from qaoa_tsp.codificacoes import processar_generico
     m = QAOATSP(1, W4, CFG)
     rng = np.random.default_rng(0)
