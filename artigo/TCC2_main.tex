@@ -183,31 +183,33 @@ Universidade do Vale do Rio dos Sinos (UNISINOS)}
 % Resumo (100 a 250 palavras). Revisar ao final, com os resultados.
 %=======================================================================
 \begin{abstract}
-A Computação Quântica tem atraído interesse crescente no tratamento de
+
+GILBERTO: podes resumir isso!
+GILBERTO: veja que está desbalanceado o seu resumo. Precisa estar equilibrado (fruto de geração de LLM dá nisso)
+GILBERTO: conclusão é quase metade do resumo?
+
+\textbf{CONTEXTO}: A Computação Quântica tem atraído interesse crescente no tratamento de
 problemas de otimização combinatória classificados como \NP-difíceis,
 entre os quais o Problema do Caixeiro Viajante (TSP). Entre os algoritmos
 voltados aos processadores da era NISQ, destaca-se o \textit{Quantum
 Approximate Optimization Algorithm} (QAOA), que combina um circuito
-quântico parametrizado com um otimizador clássico. Aplicado ao TSP, o
+quântico parametrizado com um otimizador clássico. \textbf{PROBLEMA}: Aplicado ao TSP, o
 QAOA apresenta limitações ligadas ao estado inicial, ao operador de
 mistura e ao tratamento das restrições por penalidades, o que motivou
 variações como o GM-QAOA, o XY-QAOA, o WS-QAOA e codificações
-alternativas do problema. Este trabalho, de natureza
+alternativas do problema. \textbf{SOLUÇÃO}: o que vc fez?. \textbf{METODOLOGIA}: Este trabalho, de natureza
 aplicada e abordagem mista, sistematiza essas variações por revisão
 bibliográfica e as avalia por simulação em \textit{Qiskit}, com
 instâncias de três a seis cidades, comparando dez configurações do
 algoritmo quanto à proporção de rotas válidas medidas, à probabilidade de
-medir a rota ótima e ao custo do circuito. Os resultados indicam que,
+medir a rota ótima e ao custo do circuito. \textbf{CONCLUSÃO}: Os resultados indicam que,
 quando as restrições do problema são tratadas apenas por
 penalidades e o operador de mistura padrão é mantido, o QAOA mede
 poucas rotas válidas e, em uma instância de cinco cidades, mediu a
 rota ótima em menos de 1\% das amostras. As variações que
 preservam as restrições no estado inicial e no operador de mistura
-tiveram o melhor desempenho: na mesma instância, mediram a
-rota ótima em até 66\% das amostras, contra 8,3\% de uma escolha
-aleatória entre as rotas válidas. Conclui-se que preservar as restrições
-é necessário para aplicar o QAOA ao TSP, embora aumente o custo dos
-circuitos.
+tiveram o melhor desempenho com rota ótima em até 66\% das amostras, contra 8,3\% de uma escolha
+aleatória entre as rotas válidas. 
 
 \palavraschave{Computação Quântica. QAOA. Problema do Caixeiro Viajante. Otimização Combinatória.}
 \end{abstract}
@@ -332,21 +334,20 @@ identificando suas características, as principais evoluções propostas pela
 literatura e o impacto dessas variações na qualidade da formulação quântica
 do TSP. Para isso, definem-se os seguintes objetivos específicos: (i) identificar e analisar, por meio de revisão bibliográfica sistemática, as principais variações do QAOA propostas para o TSP, descrevendo os fundamentos de cada abordagem, suas contribuições em relação ao QAOA e as limitações que cada uma busca superar; e (ii) analisar quantitativamente as variações identificadas, por meio de simulação computacional no \textit{framework} \textit{Qiskit}, de forma a comparar o desempenho das diferentes técnicas na resolução do TSP.
 
-O interesse pelo QAOA vem, em boa parte, de o algoritmo dividir o trabalho entre
-um circuito quântico raso e um otimizador clássico, o que o torna
-executável no \hardware atual, e de ter garantia de convergência: à medida
-que o número de camadas $p$ do circuito cresce, o valor esperado da função
-de custo converge para o ótimo do problema \cite{farhi2014qaoa}. Aplicá-lo
-ao TSP permite avaliar algoritmos quânticos variacionais em um problema
-\NP-difícil de interesse prático e, ao mesmo tempo, expõe as limitações que
-surgem quando um algoritmo pensado para problemas genéricos encontra
-restrições rígidas, como a exigência de que a rota visite cada cidade
-exatamente uma vez. Reunir essas limitações e as respostas propostas na
-literatura, e medi-las sobre as mesmas instâncias do problema, é a
-contribuição que este trabalho pretende oferecer.
+% O interesse pelo QAOA vem, em boa parte, de o algoritmo dividir o trabalho entre
+% um circuito quântico raso e um otimizador clássico, o que o torna
+% executável no \hardware atual, e de ter garantia de convergência: à medida
+% que o número de camadas $p$ do circuito cresce, o valor esperado da função
+% de custo converge para o ótimo do problema \cite{farhi2014qaoa}. Aplicá-lo
+% ao TSP permite avaliar algoritmos quânticos variacionais em um problema
+% \NP-difícil de interesse prático e, ao mesmo tempo, expõe as limitações que
+% surgem quando um algoritmo pensado para problemas genéricos encontra
+% restrições rígidas, como a exigência de que a rota visite cada cidade
+% exatamente uma vez. Reunir essas limitações e as respostas propostas na
+% literatura, e medi-las sobre as mesmas instâncias do problema, é a
+% contribuição que este trabalho pretende oferecer.
 
-Além desta introdução, o artigo está organizado da seguinte forma. A
-Seção~\ref{sec:fundamentacao} apresenta os conceitos de Computação
+De forma a compreender a organização desse trabalho, além desta introdução, o artigo está organizado da seguinte forma. A Seção~\ref{sec:fundamentacao} apresenta os conceitos de Computação
 Quântica, o QAOA e o TSP, incluindo as suas formulações quânticas. A
 Seção~\ref{sec:trabalhos} trata dos trabalhos relacionados e da análise
 comparativa entre as variações do QAOA. A Seção~\ref{sec:metodos} descreve
@@ -554,45 +555,45 @@ probabilidade de medir uma solução de bom custo ao final do circuito
 \subsubsection{Portas e Circuitos Quânticos}
 \label{sec:cq}
 
-No modelo de circuitos, a computação é realizada por portas quânticas,
-operadores unitários ($U^\dagger U = I$) aplicados sobre um ou mais
-\qubits, o que garante que a norma do vetor de estado, e portanto a soma
-das probabilidades, seja preservada após cada operação
-\cite{nielsen2010quantum}. As principais portas utilizadas neste trabalho
-estão descritas no Apêndice~\ref{ap:portas}, com a função, a matriz e o
-símbolo de cada uma no circuito.
+% No modelo de circuitos, a computação é realizada por portas quânticas,
+% operadores unitários ($U^\dagger U = I$) aplicados sobre um ou mais
+% \qubits, o que garante que a norma do vetor de estado, e portanto a soma
+% das probabilidades, seja preservada após cada operação
+% \cite{nielsen2010quantum}. As principais portas utilizadas neste trabalho
+% estão descritas no Apêndice~\ref{ap:portas}, com a função, a matriz e o
+% símbolo de cada uma no circuito.
 
-As portas de Pauli ($X$, $Y$ e $Z$), associadas às matrizes $\sigma^x$,
-$\sigma^y$ e $\sigma^z$, são hermitianas ($A = A^\dagger$). Por terem
-autovalores reais, servem para representar grandezas físicas como a
-energia de um sistema e são a base para escrever os
-Hamiltonianos do QAOA \cite{nielsen2010quantum}. A partir das portas
-de Pauli definem-se as portas de rotação $R_x(\theta)$, $R_y(\theta)$ e
-$R_z(\theta)$, que giram o estado em torno dos eixos da Esfera de Bloch. No
-QAOA, o operador $e^{-i\beta\sigma^x_j}$ corresponde exatamente a uma
-rotação $R_x(2\beta)$ do \qubit $j$, e o operador $e^{-i\gamma c\,\sigma^z_j}$
-a uma rotação $R_z(2\gamma c)$. A porta de Hadamard cria superposições a
-partir da base computacional, como mostra a Equação~\ref{eq:hadamard},
-\begin{equation}
-H\ket{0} = \frac{\ket{0} + \ket{1}}{\sqrt{2}} = \ket{+},
-\qquad
-H\ket{1} = \frac{\ket{0} - \ket{1}}{\sqrt{2}} = \ket{-},
-\label{eq:hadamard}
-\end{equation}
-\myequations{Ação da porta de Hadamard}%
-e, aplicada a todos os $n$ \qubits de um registro em
-$\ket{0}^{\otimes n}$, produz a superposição uniforme sobre as $2^n$
-\textit{strings} binárias, ponto de partida do QAOA \cite{farhi2014qaoa}.
-A porta CNOT inverte o \qubit-alvo quando o \qubit-controle está em
-$\ket{1}$. A CNOT é capaz de criar emaranhamento e, junto com as rotações de
-um \qubit, forma um conjunto universal de portas. Com essa porta, um
-operador de dois \qubits como $e^{-i\gamma c\,\sigma^z_k\sigma^z_l}$ é implementado
-pela sequência CNOT, $R_z(2\gamma c)$, CNOT: a primeira CNOT leva a
-paridade dos dois \qubits para o \qubit-alvo, a rotação aplica a fase
-conforme essa paridade e a segunda CNOT desfaz a primeira
-\cite{nielsen2010quantum}.
+% As portas de Pauli ($X$, $Y$ e $Z$), associadas às matrizes $\sigma^x$,
+% $\sigma^y$ e $\sigma^z$, são hermitianas ($A = A^\dagger$). Por terem
+% autovalores reais, servem para representar grandezas físicas como a
+% energia de um sistema e são a base para escrever os
+% Hamiltonianos do QAOA \cite{nielsen2010quantum}. A partir das portas
+% de Pauli definem-se as portas de rotação $R_x(\theta)$, $R_y(\theta)$ e
+% $R_z(\theta)$, que giram o estado em torno dos eixos da Esfera de Bloch. No
+% QAOA, o operador $e^{-i\beta\sigma^x_j}$ corresponde exatamente a uma
+% rotação $R_x(2\beta)$ do \qubit $j$, e o operador $e^{-i\gamma c\,\sigma^z_j}$
+% a uma rotação $R_z(2\gamma c)$. A porta de Hadamard cria superposições a
+% partir da base computacional, como mostra a Equação~\ref{eq:hadamard},
+% \begin{equation}
+% H\ket{0} = \frac{\ket{0} + \ket{1}}{\sqrt{2}} = \ket{+},
+% \qquad
+% H\ket{1} = \frac{\ket{0} - \ket{1}}{\sqrt{2}} = \ket{-},
+% \label{eq:hadamard}
+% \end{equation}
+% \myequations{Ação da porta de Hadamard}%
+% e, aplicada a todos os $n$ \qubits de um registro em
+% $\ket{0}^{\otimes n}$, produz a superposição uniforme sobre as $2^n$
+% \textit{strings} binárias, ponto de partida do QAOA \cite{farhi2014qaoa}.
+% A porta CNOT inverte o \qubit-alvo quando o \qubit-controle está em
+% $\ket{1}$. A CNOT é capaz de criar emaranhamento e, junto com as rotações de
+% um \qubit, forma um conjunto universal de portas. Com essa porta, um
+% operador de dois \qubits como $e^{-i\gamma c\,\sigma^z_k\sigma^z_l}$ é implementado
+% pela sequência CNOT, $R_z(2\gamma c)$, CNOT: a primeira CNOT leva a
+% paridade dos dois \qubits para o \qubit-alvo, a rotação aplica a fase
+% conforme essa paridade e a segunda CNOT desfaz a primeira
+% \cite{nielsen2010quantum}.
 
-Um circuito quântico é uma sequência ordenada de portas aplicadas sobre um
+Um circuito quântico é uma sequência ordenada de portas (ver Apêndice~\ref{ap:portas}) sobre um
 registro, normalmente seguida de uma medição na base computacional. Como o
 resultado de cada medição é probabilístico, o circuito é executado muitas
 vezes (\textit{shots}) para estimar a distribuição de saída. A
@@ -1316,8 +1317,7 @@ por \citeonline{nielsen2010quantum}, e à amostragem. Essa verificação é a pr
 etapa da análise, pois, se o Hamiltoniano, o circuito ou a amostragem de
 algum modelo estivessem incorretos, as diferenças observadas nos
 experimentos seguintes poderiam vir de um erro de implementação, e não do
-algoritmo. O Quadro~\ref{quad:verificacoes} apresenta as verificações
-realizadas.
+algoritmo. O Quadro~\ref{quad:verificacoes} apresenta as verificações.
 
 \begin{quadro}[htb!]
 \caption{Verificações da implementação}
@@ -1364,6 +1364,8 @@ XY-QAOA (M2) e combina os dois estados iniciais com os dois \mixers em
 $W_3$. A Tabela~\ref{tab:cruzado} apresenta o percentual de rotas válidas
 de cada combinação.
 
+GILBERTO: coloque fundo verde claro a rota/modelo vencedora. Tem que aparecer na observação abaixo
+
 \begin{table}[htb!]
 \caption{Rotas válidas em $W_3$ para cada combinação de estado inicial e \textit{mixer}}
 \label{tab:cruzado}
@@ -1388,6 +1390,11 @@ Dicke & XY (M2)  & 38,2 & 45,8 & 52,2 & 54,7 & 77,8 & 74,8 & 22,2 \\ \hline
 \end{table}
 \FloatBarrier
 
+GILBERTO: agora que vc tirou os ruídos e textos mal feitos, veja que as suas observações não
+devem ser apenas leitura de tabela. Ex.: Na observação 3, podes concluir que o Dicke XY tem a melhor combinação. ENTENDEU? Alguma conclusão em uma observação precisa ser feita. ISSO VALE PARA TODOS!
+
+GILBERTO: na observação 1, podes concluir que os modelos não concentram nas rotas válidas para esse problema.
+
 \colorbox{cinza}{Resultado observável 1}: partindo da superposição
 uniforme, o percentual de rotas válidas ficou entre 0,5\% e 1,8\% com os
 dois \mixers, próximo da linha de base de 1,2\%. As diferenças entre X e
@@ -1400,10 +1407,14 @@ subespaço com uma cidade por posição \cite{wang2020xy}.
 
 \colorbox{cinza}{Resultado observável 3}: o aumento de $p$ melhorou apenas o M2, que passou de 38,2\% com $p = 1$ para 77,8\% com $p = 6$, sem ganho com $p = 8$.
 
-Como, no Experimento~2, o XY-QAOA foi o único a se afastar da linha de base, o
-Experimento~3 verifica se ajustar a penalidade e os parâmetros de
+Como no Experimento~2 o XY-QAOA foi o único a se afastar da linha de base, o
+Experimento~3 avalia se ajustar a penalidade e os parâmetros de
 otimização muda esse resultado nos quatro modelos da codificação por
 posições. A Tabela~\ref{tab:fatores} a seguir apresenta esses resultados.
+
+GILBERTO: aquela diferença é o desvio-padrão? Então coloque no label de Rotas algo como \%, símbolo de desvio-padrão amostral
+
+GILBERTO: coloque em fundo verde claro o vencedor. Tem que aparecer na observação abaixo
 
 \begin{table}[htb!]
 \caption{Rotas válidas e rota ótima na codificação por posições para cada valor dos parâmetros}
@@ -1450,6 +1461,10 @@ Linha de base & 1,2 & 22,2 & 1,2 & 22,2 & 7,4 \\ \hline
 \end{table}
 \FloatBarrier
 
+GILBERTO: concluir algo das observações caso não tenha feito! faça para todos os experimentos, senão fica só leitura de tabela
+
+GILBERTO:retire "no XY-QAOA", pois o experimento é sobre ele
+
 \colorbox{cinza}{Resultado observável 1}: com o \mixer X (M1 e M3),
 nenhuma variação tirou o percentual de rotas válidas da faixa da linha de
 base de 1,2\%, com valores entre 0,5\% e 3,5\%.
@@ -1474,6 +1489,8 @@ avaliações para 54,7\% com 300 e 57,9\% com 600.
 ângulo inicial mudaram a média em até 11 p.p. em relação ao sorteio da
 configuração base, menos que o desvio-padrão entre sementes. A rampa e os
 ângulos constantes, executados uma única vez, não têm desvio-padrão.
+
+GILBERTO: vc não pode falar sobre o experimento 2 aqui! já passou
 
 Os Experimentos~2 e 3 mostraram que preservar parte das restrições no
 \mixer melhora o resultado. A seguir, a Tabela~\ref{tab:arestas}
@@ -1520,6 +1537,8 @@ M5 em $G_{6,3}$ & -- & 0,00 $\pm$ 0,01 & -- & 0,04 $\pm$ 0,07 & -- & 0,003 \\ \h
 \end{table}
 \FloatBarrier
 
+GILBERTO: novamente observações sem conclusão. Veja a obs2
+
 \colorbox{cinza}{Resultado observável 1}: em $W_4$, M7, M8 e M9 mediram a
 rota ótima em 100\% das amostras já com $p = 1$, pois as duas outras
 rotas têm o mesmo custo, e uma camada é o suficiente
@@ -1543,6 +1562,9 @@ base.
 ($G_{6,k}$), o M5 mediu a rota ótima em menos de 0,1\% das amostras, o
 que não permite avaliar a penalidade de subciclo.
 
+GILBERTO: veja que as análises anteriores não permitiram concluir nada sobre. Ex.: quem venceu? O que é melhor?
+
+GILBERTO: quais restrições? Veja que a banca não conhece as restrições do TSP
 Como o XY-QAOA preserva uma das duas restrições, o Experimento~5
 avalia as variantes do M4 discutidas por \citeonline{wang2020xy}, em
 $G_{5,1}$. A análise a seguir mostra os resultados na
@@ -1582,6 +1604,11 @@ Simultâneo     & sem & 41,6 $\pm$ 50,6 & 0,5 $\pm$ 0,6 & 2000 & 1809 \\ \hline
 \end{table}
 \FloatBarrier
 
+GILBERTO: bem difícil entender o que se trata aqui.
+GILBERTO: na obs1 o que vc conclui? Será que vale a pena essa abordagem dado que está abaixo da linha base?
+GILBERTO: na tabela tem um Completo com M4 e outro sem, é isso?
+GILBERTO: síntese genérica de portas? Vc acha que a banca vai entender?
+
 \colorbox{cinza}{Resultado observável 1}: com o estado de Dicke, todas as
 variantes superaram a linha de base de rotas válidas, com 13,0\% a
 17,3\%, mas a rota ótima ficou entre 0,5\% e 2,0\%, próxima da linha de
@@ -1606,6 +1633,9 @@ de \citeonline{wang2020xy}.
 ótima não passou de 0,6\%. Com o \mixer em anel, todas as amostras foram
 rotas válidas, mas nenhuma foi a ótima, e, nos demais, o desvio de cerca
 de 50 p.p. vem de sementes que ficaram na rota inicial.
+
+GILBERTO: qual o propósito de colocar os experimentos 4 e 5 alteraram o mixer. Não tem utilidade!
+GILBERTO: não há necessidade de linha base?
 
 Os Experimentos~4 e 5 alteraram o \mixer. O Experimento~6 altera o estado
 inicial, com o WS-QAOA (M10), e os seus resultados são apresentados na
@@ -1664,6 +1694,13 @@ modelos em $G_{5,1}$, com o valor de $p$ em que cada modelo teve o melhor
 resultado. A seguir, a Tabela~\ref{tab:comparacao} reúne essa
 comparação.
 
+GILBERTO: vc fala na rota ótima? Se sim, mude o título para Rota ótimo para cada modelo em G5,1
+
+GILBERTO: diga acima que está em ordem de rota ótima
+
+GILBERTO: a questão é a seguinte: e os outros modelos? a banca não sabe pq vc não colocou
+GILBERTO: até sugiro colocar todos mesmo sabendo que haverá repetição de tipos M1, M2, M9
+
 \begin{table}[htb!]
 \caption{Melhor resultado de cada modelo em $G_{5,1}$}
 \label{tab:comparacao}
@@ -1692,6 +1729,8 @@ M3: QAOA, cidade fixa & 16 & 3 & 0,1 & 0,02 $\pm$ 0,03 & 0,003 & 504 & 134 \\ \h
 \end{table}
 \FloatBarrier
 
+GILBERTO: carece de conclusão novamente das observações
+
 \colorbox{cinza}{Resultado observável 1}: M7 e M8 mediram a rota ótima em
 66,0\% e 30,4\% das amostras, muito acima de 8,3\%, a linha de base dos modelos em que toda medição é uma rota. O M10, com $\varepsilon = 0{,}25$, ficou em 8,6\% $\pm$ 7,8, no nível desse valor. Com
 $\varepsilon = 0$, chegaria a 72,5\% (Tabela~\ref{tab:ws}), valor que vem
@@ -1711,6 +1750,18 @@ com o número de \qubits. Os modelos com 16 \qubits levaram mais de 130
 segundos por execução, contra no máximo 40 segundos dos modelos com 10
 \qubits.
 
+GILBERTO: cuidado com repetição do que foi nas observações com as discussões!
+GILBERTO: aqui é mais alto nível, ou seja, vincular com os trab relacionados e conclusões gerais
+
+GILBERTO: tem uma forma de escrita que me incomoda muito que vem do LLM:
+GILBERTO: em frases curtas, você tem colocado vírgula e depois "e". Isso é um exagero ortográfico!
+GILBERTO: está direto no texto dessa forma e a LLM gera assim.
+
+Ex.: Assim, as diferenças entre os modelos vêm do algoritmo, e não da implementação.
+Não é melhor escrever sem aquela vírgula antes do "e"?
+
+GILBERTO: excessos de vírgulas também! Não é uma leitura natural. 
+
 \subsection{Discussões}
 \label{sec:discussoes}
 
@@ -1727,10 +1778,12 @@ $A$. Os circuitos equivalentes produziram o mesmo estado, e o erro da
 amostragem ficou abaixo do previsto. Assim, as diferenças entre os
 modelos vêm do algoritmo, e não da implementação.
 
+GILBERTO: se vc colocou apenas a referência bibliográfica para citar o SPSA, sugiro que retire a referência (precisamos de espaço!)
+
 \colorbox{cinza}{Discussão 2}: no Experimento~2, somente o XY-QAOA de
 \citeonline{wang2020xy}, com o estado de Dicke, ficou acima da linha de
 base, chegando a 77,8\% de rotas válidas em $W_3$. A implementação de
-referência, com o \mixer X, ficou no nível da linha de base. Trocar isoladamente o estado inicial ou o \mixer não ajudou, o que está de
+referência, com o \mixer X, ficou no nível da linha de base. Trocar isoladamente o estado inicial ou o \mixer não melhorou, o que está de
 acordo com a proposta de \citeonline{hadfield2019qaoa}, em que os dois
 preservam o mesmo subespaço. A garantia de \citeonline{farhi2014qaoa}
 vale para ângulos ótimos com $p \to \infty$, mas, com 300 avaliações, o
@@ -1785,6 +1838,10 @@ circuito em portas, já passou de mil CNOTs com 16 \qubits. Circuitos com
 grande profundidade estão além do que os processadores \NISQ executam
 com fidelidade razoável \cite{preskill2018quantum}.
 
+GILBERTO: precisas resumir esse texto, pois não está claro qual a recomedação!
+GILBERTO: apenas cite os vencedores, pois não faz sentido citar o mixer X original.
+GILBERTO: a conclusão explica melhor do que aqui!
+
 A partir das discussões realizadas e com os objetivos atingidos, foi
 possível responder à questão de pesquisa: \textbf{Quais técnicas permitem
 a melhor resolução do TSP por meio do QAOA?} Os resultados indicam que
@@ -1807,6 +1864,10 @@ processador real, o custo do circuito em portas deve ser avaliado.
 
 \section{Considerações Finais}
 \label{sec:conclusao}
+
+GILBERTO: texto LLM! 
+Veja essa frase: "As instâncias são pequenas, e a simulação é exata, sem ruído."
+Nunca vi tanta vírgula e contradição. Precisas ler o conteúdo atentamente.
 
 Este trabalho analisou o QAOA aplicado ao TSP, reunindo as principais
 variações propostas na literatura e comparando-as por simulação em
