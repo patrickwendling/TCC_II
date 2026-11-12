@@ -223,6 +223,13 @@ def baterias():
                     variar(["arestas_gong"], ["W4"], "fator_A", [0.5, 1.0, 2.0, 3.0]))
     b["GM_grover"] = (4, "p", variar(["gm_arestas"], ["W4", "G5_1"], "p", [1, 2, 3, 4, 6]) +
                       variar(["gm_fixa"], ["W4"], "p", [1, 2, 3, 4, 6]))
+    # complemento da Tabela 4 (pedido na revisão de 11/2026): M6 com cada A em todos os p e
+    # M5 nas instâncias de seis cidades com p = 1, 3 e 6
+    b["EG_gong_A_camadas"] = (4, "fator_A", [c for pp in [1, 2, 3, 6]
+                                             for c in variar(["arestas_gong"], ["W4"], "fator_A",
+                                                             [0.5, 1.0, 2.0, 3.0], p=pp)])
+    b["ER_subciclo_camadas"] = (4, "p", variar(["arestas_x"], ["G6_1", "G6_2", "G6_3"], "p", [1, 3, 6],
+                                               sementes=SEMENTES[:3]))
     b["WS_warm_start"] = (4, "epsilon", [
         cenario("ws_arestas", i, s, epsilon=e, p=p)
         for i in ["W4", "G5_1"] for e in [0.0, 0.1, 0.25, 0.5] for p in [1, 2, 4] for s in SEMENTES])
