@@ -183,6 +183,7 @@ Universidade do Vale do Rio dos Sinos (UNISINOS)}
 %=======================================================================
 % Resumo (100 a 250 palavras)
 %=======================================================================
+GILBERTO: retire o título em inglês! 
 GILBERTO: ajustar o resumo e abstract
 GILBERTO: retire do modelo a palavra \"Resumo: \" e \"Abstract: \"
 GILBERTO: coloque em negrito aquelas palavras que havia informado:
@@ -255,10 +256,13 @@ Desde então, a área avançou de formulações teóricas a processadores com
 centenas de \qubits capazes de demonstrar vantagem computacional sobre
 sistemas clássicos em tarefas específicas
 \cite{arute2019quantum,zhong2020quantum}. Esses processadores, porém, ainda
-têm muito ruído e não corrigem os próprios erros. Por isso, boa parte da pesquisa na área se
-concentra nos algoritmos projetados para a era NISQ (\textit{Noisy
+têm muito ruído e não corrigem os próprios erros de forma eficiente. Por isso, as pesquisas na área se
+concentram nos algoritmos projetados para a era NISQ (\textit{Noisy
 Intermediate-Scale Quantum}), que podem ser executados no \hardware atual
 \cite{preskill2018quantum}.
+
+GILBERTO: da lista da bibliografia, inclua uma referência mais atual para o item acima! muitos artigos falam sobre NISQ
+
 
 Uma das áreas em que a Computação Quântica desperta maior expectativa é a
 otimização combinatória, que busca o elemento de melhor valor em um
@@ -268,7 +272,7 @@ Embora finito, esse conjunto cresce tipicamente de forma exponencial ou
 fatorial com o tamanho da entrada, e a busca se torna inviável em
 problemas de médio e grande porte, como o escalonamento de tarefas, o
 roteamento de veículos e a alocação de recursos
-\cite{papadimitriou1982combinatorial,garey1979computers}. Muitos desses
+\cite{garey1979computers, papadimitriou1982combinatorial}. Muitos desses
 problemas pertencem à classe \NP-difícil, para a qual não se conhece
 algoritmo determinístico polinomial que encontre a solução ótima em todos
 os casos \cite{garey1979computers}. \citeonline{karp1972reducibility}
@@ -297,34 +301,31 @@ otimização com aplicação real.
 Embora o QAOA tenha sido proposto como um \textit{framework} genérico, sua
 aplicação ao TSP esbarra em limitações estruturais. A primeira diz respeito
 ao estado inicial: a superposição uniforme não incorpora informação sobre a
-estrutura do problema. A segunda refere-se ao operador de mistura, que, ao inverter cada \qubit independentemente, conduz o sistema para fora do
+estrutura do problema. A segunda refere-se ao operador de mistura que conduz o sistema para fora do
 subespaço de rotas válidas. A terceira decorre do tratamento das restrições
 por penalidades, que ampliam a complexidade da paisagem de otimização e
 dificultam o ajuste dos parâmetros variacionais
 \cite{bartschi2020grover,wang2020xy,egger2021warmstart}. Essas limitações
-motivaram diversas variações do QAOA, mas a literatura sobre o tema se encontra fragmentada, já que cada
-publicação costuma apresentar uma variação
-isolada, comparada principalmente com a formulação de 2014, sem oferecer um
-panorama integrado das abordagens. Justifica-se, assim, uma análise que
-reúna essas contribuições em torno de uma mesma aplicação, o TSP, e avalie
+motivaram diversas variações do QAOA, mas a literatura sobre o tema se encontra fragmentada, dado que cada
+trabalho costuma apresentar uma variação isolada sem oferecer um panorama integrado das abordagens. Justifica-se, assim, uma análise que reúna essas contribuições em torno de uma mesma aplicação, o TSP, e avalie
 os \textit{trade-offs} de cada escolha de operador de mistura, de estado
 inicial e de codificação do problema.
 
 Com base nesse contexto, este trabalho é norteado pela seguinte questão de
-pesquisa: \textbf{Quais técnicas permitem a melhor resolução do
-TSP por meio do QAOA?} Para responder à questão de pesquisa, este trabalho tem como objetivo geral analisar o algoritmo QAOA aplicado ao TSP, de forma a obter o melhor conjunto de técnicas que permita sua solução eficiente,
+pesquisa: \textit{\textbf{Quais técnicas permitem a melhor resolução do
+TSP por meio do QAOA?}} Para responder à questão de pesquisa, este trabalho tem como objetivo geral analisar o algoritmo QAOA aplicado ao TSP, de forma a obter o melhor conjunto de técnicas que permita sua solução eficiente,
 identificando suas características, as principais variações propostas pela
 literatura e o impacto de cada uma na qualidade da formulação quântica
-do TSP. Para isso, definem-se os seguintes objetivos específicos: (i) identificar e analisar, por meio de revisão bibliográfica sistemática, as principais variações do QAOA propostas para o TSP, descrevendo os fundamentos de cada abordagem, suas contribuições em relação ao QAOA e as limitações que cada uma busca superar; e (ii) analisar quantitativamente as variações identificadas, por meio de simulação computacional no \textit{framework} \textit{Qiskit}, de forma a comparar o desempenho das diferentes técnicas na resolução do TSP.
+do TSP. Para isso, definem-se os seguintes objetivos específicos: (i) identificar e analisar, por meio de revisão bibliográfica sistemática, as principais variações do QAOA propostas para o TSP, descrevendo os fundamentos de cada abordagem, suas contribuições em relação ao QAOA e as limitações que cada uma busca superar; e (ii) analisar quantitativamente as variações identificadas, por meio de simulação computacional para comparar o desempenho das diferentes técnicas na resolução do TSP.
 
 De forma a compreender a organização deste trabalho, além desta introdução,
-o artigo se divide em cinco seções. A Seção~\ref{sec:fundamentacao} apresenta os conceitos de Computação
+o artigo se divide em mais cinco seções. A Seção~\ref{sec:fundamentacao} apresenta os conceitos de Computação
 Quântica, o QAOA e o TSP, incluindo as suas formulações quânticas. A
 Seção~\ref{sec:trabalhos} trata dos trabalhos relacionados e da análise
 comparativa entre as variações do QAOA. A Seção~\ref{sec:metodos} descreve
 os materiais e métodos, incluindo a implementação dos modelos avaliados e
-o processo de experimentação. A Seção~\ref{sec:resultados} apresenta e
-analisa os resultados dos experimentos, e a Seção~\ref{sec:conclusao}
+o processo de experimentação. A Seção~\ref{sec:resultados} apresenta,
+analisa e discute os resultados dos experimentos, e a Seção~\ref{sec:conclusao}
 traz as considerações finais.
 
 %=======================================================================
