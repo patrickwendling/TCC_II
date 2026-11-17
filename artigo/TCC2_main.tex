@@ -1590,7 +1590,7 @@ circuito sem melhorar o resultado.
 
 \colorbox{cinza}{Resultado observável 4}: o \mixer simultâneo teve o maior
 número de CNOTs porque foi convertido em portas automaticamente pelo
-\textit{Qiskit} e não pela construção mais econômica de
+\textit{Qiskit} e não pela construção com menos portas de
 \citeonline{wang2020xy}. Nessa forma, o \mixer simultâneo não trouxe vantagem.
 Assim, com o estado de Dicke, nenhuma variante foi a melhor em todas as
 métricas: a maior rota ótima ficou com a base, as maiores rotas válidas
@@ -1652,8 +1652,7 @@ em $G_{5,1}$, destacados em verde.
 \colorbox{cinza}{Resultado observável 2}: as camadas acrescentaram no
 máximo cerca de 13 p.p. ao estado inicial. Em alguns casos, a média
 chegou a cair abaixo do valor de partida, como em $W_4$ com $p = 4$ e $\varepsilon$ igual a 0,1 e
-0,25. O resultado do WS-QAOA vem quase todo do estado inicial e não do
-circuito.
+0,25. O resultado do WS-QAOA vem quase todo do estado inicial.
 
 \colorbox{cinza}{Resultado observável 3}: com $\varepsilon = 0{,}5$, o
 estado inicial é a superposição uniforme. Nesse caso, o modelo equivale ao
@@ -1661,7 +1660,7 @@ M5 (Experimento~1) e fica na mesma faixa do M5 na
 Tabela~\ref{tab:arestas}. Com $\varepsilon = 0$, os \qubits com valor
 relaxado 0 ou 1 não são alterados pelo \mixer de
 \citeonline{egger2021warmstart}. Isso não prejudicou o resultado, pois
-esses \qubits já estavam no valor da rota ótima.
+esses valores já eram os da rota ótima.
 
 Depois de avaliar cada variação separadamente, o Experimento~7 compara os
 modelos em $G_{5,1}$, cada um no valor de $p$ com o melhor resultado. A
@@ -1737,7 +1736,7 @@ de pesquisa.
 \colorbox{cinza}{Discussão 1}: a implementação reproduziu as previsões de
 \citeonline{lucas2014ising} para o Hamiltoniano e de
 \citeonline{nielsen2010quantum} para os circuitos, o que dá confiança às
-comparações seguintes.
+comparações.
 
 \colorbox{cinza}{Discussão 2}: o XY-QAOA de \citeonline{wang2020xy} foi o
 único modelo da codificação por posições acima da linha de base. Esse
@@ -1766,15 +1765,15 @@ pouco à frente do anel. Ainda assim, nenhuma variante superou a limitação
 do XY-QAOA, que preserva apenas uma das restrições.
 
 \colorbox{cinza}{Discussão 6}: o WS-QAOA de \citeonline{egger2021warmstart}
-dependeu quase inteiramente da relaxação contínua, que nas instâncias
-testadas já apontava a rota ótima. Assim, a limitação apontada na
+dependeu quase inteiramente da relaxação contínua, que já apontava a rota
+ótima nos testes. Assim, não foi possível avaliar a limitação da
 Seção~\ref{sec:analise-trabalhos}, de a relaxação não indicar uma rota
-válida, não pôde ser avaliada.
+válida.
 
 \colorbox{cinza}{Discussão 7}: com exceção do WS-QAOA, favorecido pelo
 estado inicial, a ordem dos modelos acompanhou o quanto cada um preserva
-as restrições, como indicava o Quadro~\ref{quad:comparacao}. O custo esperado
-dos circuitos dos melhores modelos, porém, ainda limita a sua execução nos
+as restrições, como indicava o Quadro~\ref{quad:comparacao}. A complexidade
+esperada dos circuitos dos melhores modelos, porém, ainda limita a sua execução nos
 processadores quânticos \NISQ \cite{preskill2018quantum}.
 
 Com base nessas discussões, retoma-se a questão de pesquisa que orientou
@@ -1784,15 +1783,13 @@ melhores técnicas são as que preservam todas as restrições do TSP no
 \mixer. O \mixer de troca de arestas de \citeonline{ruan2020qaoa} foi o
 vencedor, seguido pelo GM-QAOA de \citeonline{bartschi2020grover}.
 Recomenda-se usá-los com a codificação por arestas e um otimizador livre
-de gradiente, avaliando o custo do circuito em portas antes da execução
+de gradiente, avaliando o número de portas do circuito antes da execução
 em um processador real. Essas evidências, porém, não permitem generalizar
 as conclusões para o TSP como um todo e ficam restritas às instâncias
 avaliadas.
 
 \section{Considerações Finais}
 \label{sec:conclusao}
-
-GILBERTO: já retirei o termo "cara" por uso de recursos de hardware... ajustar!
 
 Este trabalho analisou o QAOA aplicado ao TSP. A
 Seção~\ref{sec:trabalhos} atendeu ao primeiro objetivo específico ao
@@ -1804,24 +1801,25 @@ melhor resolução do TSP por meio do QAOA são as que preservam todas as
 restrições no \mixer, principalmente o \mixer de troca de arestas e o
 GM-QAOA. Em $G_{5,1}$, os modelos com esses \mixers (M7 e M8) mediram a
 rota ótima em 66,0\% e 30,4\% das amostras, respectivamente, contra 8,3\% da linha de base, mas, segundo a
-literatura, os seus circuitos em portas são mais caros. A principal contribuição foi comparar as variações do QAOA nas
+literatura, os seus circuitos exigem mais recursos de \hardware. A principal contribuição foi comparar as variações do QAOA nas
 mesmas instâncias e com a mesma configuração, já que a literatura costuma
 avaliar cada uma isoladamente.
 
 Os resultados têm limitações. As instâncias têm no máximo seis cidades,
 a comparação final usou uma única instância de cinco cidades e a
 simulação não inclui ruído. Os \mixers de Grover e de troca de arestas
-foram aplicados como matrizes, sem que o custo dos seus circuitos em
-portas fosse medido. Cada configuração foi executada cinco vezes, ou três
+foram aplicados como matrizes, sem que o número de portas dos seus
+circuitos fosse medido. Cada configuração foi executada cinco vezes, ou três
 com 15 ou 16 \qubits, abaixo das 30 execuções usuais em análises
 estatísticas. O limite de 300 avaliações também pode ser
 baixo para circuitos com muitas camadas. Portanto, as conclusões deste trabalho estão restritas aos
 experimentos apresentados.
 
 Como trabalhos futuros, propõe-se decompor em portas os \mixers de Grover
-e de troca de arestas para medir o custo real dos seus circuitos. Também
-se propõe repetir os experimentos com mais instâncias, com modelos de
-ruído e em \hardware real. Outra proposta é avaliar o WS-QAOA em
+e de troca de arestas para medir o número de CNOTs e a profundidade dos
+seus circuitos. Também se propõe repetir os experimentos com mais instâncias,
+mais execuções e mais avaliações por configuração, com modelos de ruído e
+em \hardware real. Outra proposta é avaliar o WS-QAOA em
 instâncias em que a relaxação contínua não indique a rota ótima e
 implementar o \mixer XY simultâneo pela construção de
 \citeonline{wang2020xy}.
@@ -1877,7 +1875,7 @@ opostos \cite{nielsen2010quantum}.
 \section{Portas Quânticas}
 \rotuloapendice{ap:portas}
 
-O Quadro~\ref{quad:portas} apresenta as portas citadas na
+O Quadro~\ref{quad:portas} apresenta as portas que compõem os circuitos da
 Seção~\ref{sec:cq}, com a função, a matriz e o símbolo de cada uma.
 
 % Símbolos de circuito das portas, pré-renderizados para uso no quadro
