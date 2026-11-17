@@ -189,23 +189,20 @@ Universidade do Vale do Rio dos Sinos (UNISINOS)}
 \rotuloresumo{CONTEXTO}: A Computação Quântica tem atraído interesse para
 resolver problemas de otimização combinatória \NP-difíceis, como o
 Problema do Caixeiro Viajante (TSP). Um dos algoritmos mais estudados
-para esses problemas é o \textit{Quantum Approximate Optimization
+na Computação Quântica para esses problemas é o \textit{Quantum Approximate Optimization
 Algorithm} (QAOA), que combina um circuito quântico parametrizado com um
 otimizador clássico e é executável nos processadores atuais. \rotuloresumo{PROBLEMA}: No TSP, porém, o QAOA esbarra em
 limitações ligadas ao estado inicial, ao operador de mistura e ao
 tratamento das restrições por penalidades. Diversas variações foram
-propostas para contorná-las, mas costumam ser avaliadas isoladamente. \rotuloresumo{SOLUÇÃO}: Por isso, este trabalho comparou essas
-variações, como o GM-QAOA, o XY-QAOA, o WS-QAOA e a codificação
-por arestas, nas mesmas condições.
-\rotuloresumo{METODOLOGIA}: Para tanto, a pesquisa, aplicada e de
+propostas para contorná-las, mas costumam ser avaliadas isoladamente. \rotuloresumo{SOLUÇÃO}: Por isso, este trabalho comparou essas variações, como o GM-QAOA, o XY-QAOA, o WS-QAOA e a codificação
+por arestas, nas mesmas condições. \rotuloresumo{METODOLOGIA}: Para tanto, a pesquisa, aplicada e de
 abordagem mista, identificou as variações por revisão bibliográfica e
 implementou dez modelos do QAOA no \textit{Qiskit}, comparados em sete
-experimentos de simulação com instâncias de três a seis cidades quanto às rotas válidas, à rota ótima e ao número de portas.
-\rotuloresumo{CONCLUSÃO}: Na comparação final, com cinco cidades, os modelos que tratam todas
-as restrições por penalidades e partem da superposição uniforme mediram a
-rota ótima em menos de 1\% das amostras, enquanto os que preservam todas
-as restrições no operador de mistura alcançaram até 66\%, contra 8,3\% de
-uma escolha aleatória. O WS-QAOA superou esse valor porque a
+experimentos de simulação com instâncias de três a seis cidades quanto às rotas válidas, à rota ótima e ao número de portas. \rotuloresumo{CONCLUSÃO}: Ao analisar cinco cidades, os modelos que tratam todas
+as restrições por penalidades e partem da superposição uniforme, mediram a
+rota ótima em menos de 1\% das amostras, enquanto os modelos que preservam todas
+as restrições no operador de mistura alcançaram até 66\% de rotas válidas, contra 8,3\% de
+uma escolha aleatória. O WS-QAOA teve melhor desempenho porque a
 relaxação já indicava a rota ótima. Assim, preservar todas as restrições no operador de mistura foi a
 técnica mais eficaz nas instâncias avaliadas, embora exija
 mais recursos de \hardware, segundo a literatura.
