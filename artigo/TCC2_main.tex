@@ -367,26 +367,20 @@ polinomial e ameaça sistemas criptográficos como o RSA, e o de busca de
 exaustiva.
 
 No início do século XXI, a construção de processadores com poucos \qubits
-tornou-se viável experimentalmente, e o número de \qubits disponíveis
-chegou às centenas na segunda metade da década de 2010.
-\citeonline{preskill2018quantum} cunhou o termo \NISQ para designar a era
-atual, caracterizada por processadores com dezenas a algumas centenas de
-\qubits que ainda erram com frequência e não têm correção
-de erros eficiente. \citeonline{arute2019quantum} usaram o
-processador supercondutor Sycamore, de 53~\qubits, para executar em cerca
-de 200~segundos uma tarefa que, segundo os autores, levaria 10~mil anos no
-supercomputador clássico mais potente da época, marco denominado vantagem
-quântica. A vantagem quântica também foi demonstrada em processadores fotônicos, como o
-Jiuzhang, em 2020 \cite{zhong2020quantum}. Apesar desses marcos, os processadores
-atuais ainda têm as limitações da era \NISQ. Por isso, os algoritmos variacionais e híbridos, que usam o processador quântico apenas para
-preparar estados e executar circuitos de profundidade moderada e delegam a
-otimização dos parâmetros a um computador clássico, tornaram-se a principal
+tornou-se viável experimentalmente. \citeonline{preskill2018quantum}
+cunhou o termo \NISQ para designar a era atual, caracterizada por
+processadores com dezenas a algumas centenas de \qubits, cujas operações
+ainda são ruidosas e não contam com correção de erros eficiente.
+\citeonline{arute2019quantum} usaram o processador supercondutor
+Sycamore, de 53~\qubits, para executar em cerca de 200~segundos uma
+tarefa que, segundo os autores, levaria 10~mil anos no supercomputador
+clássico mais potente da época, marco denominado vantagem quântica. A
+vantagem quântica também foi demonstrada em processadores fotônicos,
+como o Jiuzhang, em 2020 \cite{zhong2020quantum}. Apesar desses marcos,
+as limitações da era \NISQ fizeram dos algoritmos variacionais e
+híbridos, como o QAOA de \citeonline{farhi2014qaoa}, a principal
 alternativa para obter resultados úteis no \hardware disponível
-\cite{preskill2018quantum}. O QAOA é um dos seus representantes mais
-conhecidos \cite{farhi2014qaoa}.
-
-GILBERTO: veja a vírgula acima... que usam o processador quântic paenas para...
-GILBERTO: está muito grande essa observação! ajustar
+\cite{preskill2018quantum,bharti2022nisq}.
 
 \subsection{Propriedades da Computação Quântica}
 \label{sec:propriedades}
@@ -394,14 +388,16 @@ GILBERTO: está muito grande essa observação! ajustar
 O funcionamento de um computador quântico decorre de propriedades da
 Mecânica Quântica que não têm equivalente na computação clássica: a
 superposição, o emaranhamento e a interferência \cite{nielsen2010quantum}.
-Nesta seção, cada propriedade é representada utilizando a notação de Dirac, também conhecida como notação \textit{bra-ket}. Após as propriedades, apresentam-se o conceito de circuito e portas quânticas.
+Nesta seção, as propriedades são descritas na notação de Dirac, também
+conhecida como notação \textit{bra-ket}. Ao final, apresentam-se os
+circuitos e as portas quânticas.
 
 \subsubsection{O \qubit e a Superposição Quântica}
 
 O \qubit é a menor unidade de informação de um computador quântico. O seu
-estado é descrito por um vetor unitário em um espaço de Hilbert complexo
-bidimensional $\mathcal{H} = \mathbb{C}^2$, sendo
-descrito na Equação~\ref{eq:qubit},
+estado é um vetor unitário em um espaço de Hilbert complexo
+bidimensional, $\mathcal{H} = \mathbb{C}^2$, escrito como na
+Equação~\ref{eq:qubit},
 \begin{equation}
 \ket{\psi} = \alpha\,\ket{0} + \beta\,\ket{1}, \quad
 \alpha,\beta \in \mathbb{C}, \quad |\alpha|^2 + |\beta|^2 = 1,
@@ -410,7 +406,7 @@ descrito na Equação~\ref{eq:qubit},
 \myequations{Combinação linear do estado de um \qubit}%
 em que $\ket{0}$ e $\ket{1}$ são os vetores da base computacional, análogos
 aos valores $0$ e $1$ do bit clássico, e $\alpha$ e $\beta$ são as
-amplitudes de probabilidade pertencentes aos números complexos \cite{nielsen2010quantum}. Ao se realizar uma
+amplitudes de probabilidade, pertencentes ao conjunto dos números complexos \cite{nielsen2010quantum}. Ao se realizar uma
 medição, obtém-se $0$ com probabilidade $|\alpha|^2$ ou $1$ com
 probabilidade $|\beta|^2$, e o sistema passa ao estado correspondente.
 Antes da medição, o \qubit não assume nenhum desses valores: permanece em
@@ -420,9 +416,10 @@ de um valor que já estaria definido, mas de uma indeterminação intrínseca
 à Mecânica Quântica \cite{nielsen2010quantum}. A superposição é a primeira
 das propriedades fundamentais da Computação Quântica.
 
-Quando a superposição é estendida para $n$ \qubits, o resultado é
-exponencial, pois o estado do registro está em um espaço de dimensão $2^n$
-e pode ser escrito como na Equação~\ref{eq:superposicao-n}:
+Quando a superposição é estendida para $n$ \qubits, o número de estados
+cresce exponencialmente, pois o estado do registro pertence a um espaço
+de dimensão $2^n$ e pode ser escrito como na
+Equação~\ref{eq:superposicao-n}:
 \begin{equation}
 \ket{\psi} = \sum_{z \in \{0,1\}^n} \alpha_z \, \ket{z}, \quad
 \sum_{z} |\alpha_z|^2 = 1.
@@ -473,7 +470,7 @@ de Bloch, representada na Figura~\ref{fig:bloch-sphere}.
 Na Figura~\ref{fig:bloch-sphere}, o polo norte corresponde ao estado $\ket{0}$, o polo
 sul ao estado $\ket{1}$, e qualquer ponto da superfície representa uma
 superposição válida, determinada pelos ângulos $\theta$ e $\varphi$. As
-portas quânticas correspondem a rotações dessa esfera, e a esfera de Bloch
+portas quânticas de um \qubit correspondem a rotações dessa esfera, o que
 ajuda a entender os operadores do QAOA, construídos a partir de rotações em
 torno dos eixos $x$, $y$ e $z$ \cite{nielsen2010quantum}.
 
@@ -508,8 +505,8 @@ custo.
 
 \subsubsection{Interferência Quântica}
 
-A interferência acontece porque as amplitudes são números complexos, com
-sinal e fase. Assim como ondas clássicas podem se somar ou se cancelar, as amplitudes de probabilidade
+A interferência é a terceira propriedade e acontece porque as amplitudes
+são números complexos, com sinal e fase. Assim como ondas clássicas podem se somar ou se cancelar, as amplitudes de probabilidade
 também interferem entre si: se dois caminhos computacionais levam ao mesmo
 estado final com amplitudes de sinais opostos, os dois caminhos se cancelam
 (interferência destrutiva). Se têm o mesmo sinal, as amplitudes se somam (interferência construtiva) \cite{nielsen2010quantum}. Os algoritmos
@@ -524,8 +521,9 @@ probabilidade de medir uma solução de bom custo ao final do circuito
 \subsubsection{Circuitos e Portas Quânticas}
 \label{sec:cq}
 
-Um circuito quântico é uma sequência ordenada de portas (ver Apêndice~\ref{ap:portas}) sobre um
-registro, normalmente seguida de uma medição na base computacional. Como o
+Para explorar essas propriedades, os algoritmos quânticos usam circuitos,
+sequências ordenadas de portas (ver Apêndice~\ref{ap:portas}) aplicadas a
+um registro e normalmente seguidas de uma medição na base computacional. Como o
 resultado de cada medição é probabilístico, o circuito é executado muitas
 vezes (\textit{shots}) para estimar a distribuição de saída. A
 profundidade, número de camadas de portas executadas em sequência, é uma
@@ -586,15 +584,12 @@ H_{\text{Ising}} = -\sum_{i<j} J_{ij}\,s_i\,s_j - \sum_i h_i\,s_i,
 em que $Q$ é uma matriz simétrica, $c$ um vetor de termos lineares,
 $J_{ij}$ as interações entre spins e $h_i$ os campos externos. As duas
 formas se relacionam pela substituição $x_i = (1 - s_i)/2$, e no circuito
-cada $s_i$ é trocado pelo operador $\sigma^z_i$. Assim, a menos de
-constantes, um termo $c\,x_i$ vira $-\tfrac{c}{2}\sigma^z_i$ e um termo
+cada $s_i$ é trocado pelo operador $\sigma^z_i$. Assim, descartando os termos constantes,
+que deslocam todas as energias por igual e não alteram a solução, um termo $c\,x_i$ vira $-\tfrac{c}{2}\sigma^z_i$ e um termo
 $c\,x_i x_j$ vira $\tfrac{c}{4}(\sigma^z_i\sigma^z_j - \sigma^z_i -
 \sigma^z_j)$. \citeonline{lucas2014ising} mostrou que os 21 problemas
 \NP-completos de \citeonline{karp1972reducibility} admitem essa
 formulação.
-
-GILBERTO: no parágrafo acima: a menos de constante?
-
 
 Dado um problema sobre \textit{strings} $z \in \{0,1\}^n$ com custo
 $C(z)$, o Hamiltoniano de custo $\hat{C}$ satisfaz
@@ -675,15 +670,15 @@ resultado depende do otimizador e do ponto de partida
 
 O principal resultado teórico do algoritmo é que, quando $p \to \infty$,
 o melhor valor de $F_p$ tende ao ótimo $\max_{z} C(z)$, propriedade
-herdada da conexão com o algoritmo adiabático. Para o MaxCut em grafos
-3-regulares, os autores mostraram ainda uma razão de aproximação de pelo
-menos $0{,}6924$ já com $p=1$ \cite{farhi2014qaoa}. Na prática, porém, com
+herdada da conexão com o algoritmo adiabático \cite{farhi2014qaoa}. Para
+o MaxCut em grafos 3-regulares, \citeonline{farhi2014qaoa} mostraram
+ainda uma razão de aproximação de pelo menos $0{,}6924$ já com $p=1$. Na prática, porém, com
 $p$ pequeno as aproximações tendem a ser fracas, e com $p$ grande o
 circuito fica mais sujeito a ruído \cite{preskill2018quantum}. A
 otimização dos ângulos também enfrenta mínimos locais \cite{zhou2020qaoa}. No caso do TSP, pesa sobretudo
 o fato de o \mixer $\hat{B}$ não preservar o subespaço de soluções
 viáveis, pois, ao inverter bits individualmente, gera estados que não são
-rotas.
+rotas \cite{bartschi2020grover,wang2020xy}.
 
 \subsection{Problema do Caixeiro Viajante}
 \label{sec:tsp}
@@ -722,7 +717,8 @@ a versão de decisão do problema é \NP-completa e a de otimização é
 \NP-difícil, de modo que, a
 menos que $\Pp = \NP$, não há algoritmo polinomial que o resolva em todos
 os casos \cite{garey1979computers}. Por isso, instâncias grandes são
-tratadas por heurísticas, que não garantem o ótimo.
+tratadas por heurísticas, que não garantem o ótimo
+\cite{johnson2002experimental}.
 
 Para resolver o TSP com o QAOA, a rota precisa ser codificada em \qubits e
 as restrições do problema precisam entrar no Hamiltoniano. A codificação
@@ -741,11 +737,11 @@ em que os dois primeiros termos penalizam violações das restrições, o
 terceiro soma o custo da rota e o índice $(j+1)\bmod n$ fecha o ciclo.
 Para que o estado de menor energia seja sempre uma rota válida, basta que
 as constantes satisfaçam $0 < B \max(W_{uv}) < A$ \cite{lucas2014ising}. A
-codificação completa usa $n^2$ \qubits, reduzidos a $(n-1)^2$ quando se
-fixa a cidade de partida. Ainda assim, dez cidades exigem 81 \qubits, e
-apenas $n!$ das $2^{n^2}$ \textit{strings} são rotas válidas.
-
-GILBERTO: provavelmente a parte final do texto está incorreta n! ... (ou não entendi)
+codificação completa usa $n^2$ \qubits, mas apenas $n!$ das $2^{n^2}$
+\textit{strings} são rotas válidas, uma para cada ordem das cidades, e
+cada rota aparece em $2n$ dessas \textit{strings}, uma para cada ponto de
+partida e sentido. Fixar a cidade de partida reduz o circuito a $(n-1)^2$
+\qubits, mas dez cidades ainda exigem 81 \qubits.
 
 Uma alternativa é codificar as arestas em vez das posições
 \cite{ruan2020qaoa}. Nesse caso, cada \qubit $x_{ij}$ indica se a aresta entre as
@@ -753,7 +749,7 @@ cidades $i$ e $j$ faz parte da rota, e bastam $n(n-1)/2$ \qubits. O
 custo passa a ser linear, e as restrições mudam: cada cidade deve ter
 exatamente duas arestas na rota e a rota não pode se dividir em ciclos
 menores, chamados subciclos. Com a primeira restrição escrita como
-penalidade ($x_{ij} = x_{ji}$), a formulação fica
+penalidade e com $x_{ij} = x_{ji}$, a formulação fica
 \begin{equation}
 \begin{gathered}
 H_{\text{arestas}} = \sum_{i<j} W_{ij}\,x_{ij}
