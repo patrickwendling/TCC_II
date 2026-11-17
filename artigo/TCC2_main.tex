@@ -783,8 +783,9 @@ Seção~\ref{sec:qaoa}, em especial o fato de o \mixer padrão gerar estados
 que não correspondem a rotas válidas. Esta seção analisa trabalhos que
 propõem variações do algoritmo para contornar essas limitações.
 Inicialmente, descreve-se o processo de pesquisa bibliográfica que
-orientou a seleção dos trabalhos; em
-seguida, analisa-se cada contribuição selecionada e, por fim, sumariza-se uma comparação entre as variações, que orienta a escolha das variações implementadas nos experimentos.
+orientou a seleção dos trabalhos; em seguida, analisa-se cada contribuição
+selecionada e, por fim, sumariza-se uma comparação que orienta a escolha
+dos modelos implementados nos experimentos.
 
 \subsection{Processo de Pesquisa}
 \label{sec:processo-pesquisa}
@@ -795,7 +796,7 @@ amplamente utilizado em física e computação; a IEEE
 Xplore\footnote{\url{https://ieeexplore.ieee.org}}, que reúne publicações
 de conferências e periódicos de engenharia e computação; e a
 ScienceDirect\footnote{\url{https://www.sciencedirect.com}}, que indexa
-periódicos revisados por pares. Foram empregados dois termos: \textit{``QAOA
+periódicos revisados por pares. Foram empregados dois termos de busca: \textit{``QAOA
 AND TSP''}, que recupera os trabalhos que aplicam o QAOA ao TSP, e
 \textit{``QAOA AND mixer''}, que captura a literatura sobre variações dos
 operadores de mistura, tema central das abordagens analisadas. Os
@@ -842,12 +843,13 @@ codificação do problema.
 \subsection{Análise dos Trabalhos Selecionados}
 \label{sec:analise-trabalhos}
 
-Os seis trabalhos selecionados alteram partes diferentes do QAOA. A
-formulação de \citeonline{lucas2014ising}, apresentada na
-Seção~\ref{sec:tsp}, codifica o TSP em \qubits e serve de base para os
-demais. O GM-QAOA e o XY-QAOA substituem o \mixer, o WS-QAOA modifica o
-estado inicial, e os trabalhos de \citeonline{ruan2020qaoa} e
-\citeonline{gong2022hamilton} mudam a forma de codificar as restrições.
+Dos seis trabalhos selecionados, a formulação de
+\citeonline{lucas2014ising}, apresentada na Seção~\ref{sec:tsp}, codifica
+o TSP em \qubits e serve de base para os demais. Os outros cinco alteram
+partes diferentes do QAOA: o GM-QAOA e o XY-QAOA substituem o \mixer, o WS-QAOA modifica o
+estado inicial, e a troca de arestas de \citeonline{ruan2020qaoa} e a
+penalidade de arestas de \citeonline{gong2022hamilton} mudam a forma de
+tratar as restrições.
 Cada variação é descrita a seguir quanto ao seu funcionamento, às
 vantagens em relação ao QAOA e às limitações quando aplicada ao TSP.
 
@@ -863,16 +865,15 @@ semelhante à difusão do algoritmo de \citeonline{grover1996fast}. Como o estad
 \mixer ficam restritos às soluções viáveis, todas as medições são rotas
 válidas, os termos de penalidade deixam de ser necessários e soluções de
 mesmo custo recebem a mesma probabilidade. A principal desvantagem é o
-custo para implementar o operador de difusão, que se torna proibitivo
+número de portas necessário para implementar o operador de difusão, que se torna proibitivo
 para instâncias grandes em \hardware ruidoso.
-
-GILBERTO: na análise abaixo, substitua o 'mais barata'
 
 \item \textbf{XY-QAOA --- \textit{Mixers} de Interação XY}:
 \citeonline{wang2020xy} propuseram preservar as restrições de forma local,
 com um \mixer que troca os valores de pares de \qubits, de 01 para 10 e
-vice-versa, sem alterar os pares 00 e 11. Essa troca mantém a quantidade
-de \qubits em 1. O circuito parte do estado W, a superposição dos estados
+vice-versa, sem alterar os pares 00 e 11. Essa troca mantém constante a quantidade
+de \qubits em 1 em cada grupo de \qubits, que no TSP corresponde a uma
+posição da rota. O circuito parte do estado W, a superposição dos estados
 com um único \qubit em 1 por grupo, também chamado de estado de Dicke com
 uma excitação. Com esse estado inicial e esse \mixer, o circuito permanece
 no subespaço com uma cidade por posição. Os autores compararam o \mixer em
@@ -880,7 +881,7 @@ anel, que liga apenas \qubits vizinhos, com o de grafo completo, que liga
 todos os pares, aplicados de forma exata (\mixer simultâneo) ou como
 produto das trocas de cada par (\mixer particionado). Nas simulações, o
 grafo completo teve resultados melhores que o anel \cite{wang2020xy}. A
-implementação é mais barata que a do GM-QAOA, mas, no TSP, o XY-QAOA
+implementação exige menos portas que a do GM-QAOA, mas, no TSP, o XY-QAOA
 preserva apenas a restrição de uma cidade por posição e deixa a de cada
 cidade aparecer uma vez a cargo das penalidades.
 
@@ -893,9 +894,11 @@ inicial, e um parâmetro de regularização $\varepsilon$, entre 0 e 0,5,
 limita o quanto o estado pode se aproximar da solução contínua. Com
 $\varepsilon = 0{,}5$, o algoritmo volta a ser o QAOA padrão. A vantagem
 é a convergência mais rápida, já que o circuito parte de um estado próximo
-da solução ótima \cite{egger2021warmstart}. Como limitação a solução contínua não garante uma rota válida e o estado inicial pode concentrar probabilidade em \textit{strings} inválidas.
+da solução ótima \cite{egger2021warmstart}. Como limitação, a solução contínua não garante uma rota
+válida e pode levar o estado inicial a concentrar probabilidade em
+\textit{strings} inválidas.
 
-\item \textbf{Codificação por arestas com restrições no \textit{mixer}}:
+\item \textbf{Troca de arestas --- codificação por arestas com restrições no \textit{mixer}}:
 \citeonline{ruan2020qaoa} usaram a codificação por arestas da
 Seção~\ref{sec:tsp}, com $n(n-1)/2$ \qubits, cerca de metade dos $n^2$ da
 codificação por posições. Em vez de penalidades, as restrições ficam no
@@ -907,7 +910,7 @@ foi a de maior probabilidade de medição \cite{ruan2020qaoa}. A limitação é
 que o \mixer é montado classicamente como uma matriz, sem que os autores
 apresentem o seu circuito em portas.
 
-\item \textbf{Penalidade no número de arestas}:
+\item \textbf{Penalidade de arestas --- caminho Hamiltoniano}:
 \citeonline{gong2022hamilton} trataram o problema do caminho Hamiltoniano,
 variação do TSP sem retorno à origem, e incluíram na função de custo uma
 penalidade sobre o número total de arestas da solução, mantendo o \mixer
@@ -922,10 +925,8 @@ ciclo, a formulação não foi avaliada no TSP.
 \label{sec:comparativa}
 
 O Quadro~\ref{quad:comparacao} compara as variações quanto ao \mixer, ao
-estado inicial, ao tratamento da viabilidade, ao custo de cada camada do
+estado inicial, ao tratamento da viabilidade, à complexidade de cada camada do
 circuito e à principal contribuição, tendo o QAOA como referência.
-
-GILBERTO: a banca vai perguntar porque as duas últimas do quadro não tem nome!
 
 \begin{quadro}[htb!]
 \caption{Comparativo entre as variações do QAOA aplicadas ao TSP}
@@ -934,10 +935,10 @@ GILBERTO: a banca vai perguntar porque as duas últimas do quadro não tem nome!
 \footnotesize
 \sbox{\figbox}{%
 \renewcommand{\arraystretch}{1.3}%
-\begin{tabular}{|L{1.9cm}|L{2.3cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|L{3.0cm}|}
+\begin{tabular}{|L{1.9cm}|L{2.3cm}|L{1.9cm}|L{1.9cm}|L{2.2cm}|L{2.7cm}|}
 \hline
 \textbf{Variante} & \textbf{\textit{Mixer}} & \textbf{Estado inicial}
-& \textbf{Viabilidade} & \textbf{Custo por camada}
+& \textbf{Viabilidade} & \textbf{Complexidade por camada}
 & \textbf{Principal contribuição} \\ \hline
 QAOA (2014)
 & Padrão (rotação $R_x$ em cada \qubit)
@@ -956,20 +957,20 @@ XY-QAOA (2020)
 & Estado W (Dicke)
 & Preservada por grupo
 & Profundidade $\mathcal{O}(\log n)$ a $\mathcal{O}(n)$
-& Preserva uma cidade por posição com circuito mais barato. \\ \hline
+& Preserva uma cidade por posição com menos portas que o GM-QAOA. \\ \hline
 WS-QAOA (2021)
 & Adaptado ao estado inicial
 & Solução contínua
 & Não garantida
 & $\mathcal{O}(n)$
 & Acelera a convergência partindo da solução contínua. \\ \hline
-\citeonline{ruan2020qaoa}
+Troca de arestas (2020)
 & Troca de duas arestas
 & Superposição das rotas válidas
 & Garantida
 & Polinomial, sem circuito em portas
 & Codificação por arestas com cerca de metade dos \qubits. \\ \hline
-\citeonline{gong2022hamilton}
+Penalidade de arestas (2022)
 & Padrão
 & Superposição uniforme
 & Não garantida (penalidade no número de arestas)
@@ -983,14 +984,11 @@ WS-QAOA (2021)
 \end{quadro}
 \FloatBarrier
 
-GILBERTO: de novo falando de caro e barato!
-
 O Quadro~\ref{quad:comparacao} mostra que cada variação aborda uma
-limitação do QAOA. O GM-QAOA, o XY-QAOA e o \mixer de
-\citeonline{ruan2020qaoa} atuam sobre a viabilidade, o WS-QAOA atua sobre
-o ponto de partida e a formulação de \citeonline{gong2022hamilton} atua
-sobre a penalidade. As variações que garantem a viabilidade são também as
-de circuito mais caro, enquanto as mais baratas deixam parte das
+limitação do QAOA. O GM-QAOA, o XY-QAOA e a troca de
+arestas atuam sobre a viabilidade, o WS-QAOA atua sobre o ponto de partida
+e a penalidade de arestas atua sobre a paisagem de otimização. As variações que garantem a viabilidade são também as de circuito mais
+complexo, enquanto as de circuito mais simples deixam parte das
 restrições para as penalidades. Como nenhuma das variações resolve sozinha
 todas as limitações apontadas na Seção~\ref{sec:introducao}, todas foram
 implementadas e comparadas em instâncias do TSP de três a seis
