@@ -1013,7 +1013,7 @@ A metodologia segue as classificações de \citeonline{gil2008metodos} e
 \citeonline{creswell2021pesquisa}, resumidas no
 Apêndice~\ref{ap:metodologia}. Quanto à natureza, a pesquisa é aplicada,
 porque se volta a um problema específico, a resolução do TSP por meio do
-QAOA \cite{gil2008metodos}. A abordagem é mista:
+QAOA \cite{gil2008metodos}. A abordagem é mista,
 sendo a qualitativa correspondente à revisão bibliográfica da
 Seção~\ref{sec:processo-pesquisa}, a partir da qual as variações do QAOA
 foram selecionadas, e a quantitativa, aos experimentos em simulação,
@@ -1036,7 +1036,8 @@ Os circuitos foram construídos e simulados no SDK \textit{Qiskit}, de
 SciPy 1.15.3. Durante a otimização, o valor
 esperado da Equação~\ref{eq:fp} é calculado pela primitiva
 \textit{StatevectorEstimator}, que opera sobre o vetor de estado e fornece
-o valor exato, sem ruído de amostragem. Após o processo de otimização, o
+o valor exato, sem ruído de amostragem, o que evita que esse ruído
+interfira no ajuste dos ângulos. Após o processo de otimização, o
 circuito com os ângulos finais é amostrado pela primitiva
 \textit{StatevectorSampler}, e essas amostras são a base para as métricas
 de desempenho. Os experimentos correspondem, portanto, a uma condição ideal,
@@ -1085,28 +1086,39 @@ M10 & arestas ($n(n-1)/2$) & relaxação contínua & adaptado ao estado inicial 
 \end{quadro}
 \FloatBarrier
 
-O Quadro~\ref{quad:modelos} mostra que os modelos diferem no estado inicial, no \mixer e no Hamiltoniano. O modelo M1 é a implementação de referência, e o M2 troca o estado inicial e o \mixer
+O Quadro~\ref{quad:modelos} mostra que os modelos diferem na codificação, no estado inicial, no
+\mixer e no Hamiltoniano. O modelo M1 é a implementação de referência, e o M2 troca o estado inicial e o \mixer
 pelos do XY-QAOA, com o \mixer XY aplicado par a par (particionado),
-ambos na codificação de \citeonline{lucas2014ising}. Os modelos M3 e M4 repetem essas configurações com a
+forma que se decompõe diretamente em portas de dois \qubits
+\cite{wang2020xy}. Os dois usam a codificação de
+\citeonline{lucas2014ising}. Os modelos M3 e M4 repetem essas configurações com a
 cidade 0 fixa na primeira posição. Como todo ciclo pode começar por
 qualquer cidade, essa escolha não exclui nenhuma rota, e as variáveis da
 cidade 0 e da posição 0 deixam de ser \qubits, de modo que o circuito
 passa de $n^2$ para $(n-1)^2$ \qubits, por exemplo de 16 para 9 com quatro
 cidades \cite{lucas2014ising}. Os modelos M5 a M8 e M10 usam a
-codificação por arestas da Equação~\ref{eq:harestas}. Em M5, a penalidade
-de subciclo descrita na Seção~\ref{sec:tsp} usa a constante $C = n\max(W_{uv})$
-e passa a atuar com seis cidades, quando dois triângulos podem cobrir todas as
-cidades. Em M6, as penalidades de grau e de subciclo dão lugar à
-penalidade de \citeonline{gong2022hamilton} sobre o número total de
-arestas. Como a decomposição dos \mixers de M7, M8 e M9 em portas não faz
+codificação por arestas da Equação~\ref{eq:harestas}. Quando há
+penalidade de grau, o peso $A$ é o mesmo da configuração base. Em M5, a
+penalidade de subciclo descrita na Seção~\ref{sec:tsp} usa a constante
+$C = n\max(W_{uv})$, limite superior do custo de qualquer rota, de modo que uma
+solução com subciclos nunca tem energia menor que uma rota válida. Essa
+penalidade passa a atuar com seis cidades, quando dois triângulos podem
+cobrir todas as cidades. Em M6, as penalidades de grau e de subciclo dão
+lugar à penalidade de \citeonline{gong2022hamilton} sobre o número total
+de arestas, $A(\sum_{i<j} x_{ij} - n)^2$, com o mesmo peso $A$. Como a decomposição dos \mixers de M7, M8 e M9 em portas não faz
 parte do objetivo deste trabalho, esses \mixers foram aplicados como
 matrizes montadas a partir da lista de rotas válidas. Isso impede contar as suas portas e limita esses modelos a 10 \qubits,
-porque a matriz cresce com o quadrado do vetor de estado: com 10 \qubits
-ocupa 16~MB e com os 15 \qubits da codificação por arestas com seis
-cidades, ocuparia 16~GB. Em M10, a solução contínua
-do WS-QAOA vem do problema da codificação por arestas com o custo e a
-penalidade de grau, resolvido com o SciPy, e o valor base de
-$\varepsilon$ é 0,25.
+porque a matriz cresce com o quadrado do vetor de estado. Com 10 \qubits,
+a matriz ocupa 16~MB e, com os 15 \qubits da codificação por arestas com
+seis cidades, ocuparia 16~GB. Em M10, a solução contínua
+do WS-QAOA vem da relaxação do problema da codificação por arestas, com o
+custo, a penalidade de grau e variáveis entre 0 e 1. Essa relaxação é
+convexa, como propõem \citeonline{egger2021warmstart}, e foi resolvida
+com o SciPy. O parâmetro $\varepsilon$, que
+limita o quanto o estado inicial se aproxima dessa solução
+(Seção~\ref{sec:analise-trabalhos}), tem valor base de 0,25,
+intermediário entre partir da relaxação ($\varepsilon = 0$) e partir da
+superposição uniforme ($\varepsilon = 0{,}5$).
 
 Além dos dez modelos, foram testadas variantes do M4 discutidas por
 \citeonline{wang2020xy}. No \mixer, as cidades de cada posição podem ser
@@ -1138,37 +1150,45 @@ adotado foi de 16 \qubits, por causa do tempo de simulação, as
 instâncias de cinco cidades ficam restritas à codificação por arestas e à
 de cidade fixa. As de seis cidades exigem 15 \qubits na codificação por
 arestas e foram usadas no M5, em que a penalidade de subciclo passa a
-atuar.
-
-GILBERTO: existe na estatística um número mínimo de experimentos que é 30.
-GILBERTO: qualquer número abaixo disso é questionável.
-
-GILBERTO: vc definiu 5 ou às vezes 50. Mas não fica claro o número de EXECUÇÕES - está somente no quadro! Não sei de onde vc tirou esse número.
-GILBERTO: a banca vai perguntar do porquê desses números. O texto abaixo não explica isso.
-GILBERTO: é por causa do tempo de execução apenas 5? EXPLIQUE! Por que é 50?
-GILBERTO: também, o número de 8192 shots, o p o A, etc. referencie um artigo que usa isso!
+atuar. Com cinco cidades, foi usada uma única instância, porque os
+modelos de cidade fixa têm 16 \qubits e cada uma das suas execuções leva
+minutos. Com seis cidades, as três instâncias permitem verificar se o
+comportamento do M5 se repete.
 
 Para isolar a influência de cada escolha, foi definida uma configuração
-base: $p = 4$,
-$A = 1{,}5\max(W_{uv})$ e $B = 1$ na Equação~\ref{eq:htsp}, otimizador
-COBYLA de \citeonline{powell1994cobyla} com até 300 avaliações, ângulos iniciais
-sorteados em $[-\pi, \pi]$ e 8192 \textit{shots}. A função de cada
-parâmetro e o motivo do valor escolhido estão no
-Apêndice~\ref{ap:parametros}. Cada configuração foi executada cinco vezes,
-com as sementes 42, 7, 13, 21 e 99, que fixam os ângulos iniciais e a
-amostragem. Nas configurações com 15 ou 16 \qubits, em que cada execução
-leva minutos, foram feitas três execuções, com as sementes 42, 7 e 13. As estratégias de ângulo inicial
-que não usam sorteio (Apêndice~\ref{ap:parametros}) foram executadas uma
-única vez, pois partem sempre dos mesmos ângulos. Os resultados são apresentados pela média dessas execuções e pelo
-desvio-padrão amostral ($s$), calculado sobre as mesmas $n = 3$ ou $n = 5$
-execuções. Como a única diferença entre as execuções de uma mesma configuração é a semente, esse desvio mostra quanto o resultado muda conforme o
-ângulo inicial sorteado. O erro causado pela amostragem é menor: com 8192
-\textit{shots}, o desvio-padrão amostral da probabilidade estimada de uma rota é
-de no máximo 0,55 ponto percentual (p.p.). Para conferir esse erro, os
-ângulos otimizados de M1 e M2 em $W_3$ foram medidos novamente com 1024 a
-16384 \textit{shots}, em 50 reamostragens. Cada experimento tem um objetivo
-e altera, em relação à configuração base, os parâmetros indicados
-no Quadro~\ref{quad:experimentos}.
+base com $p = 4$, valor usado por \citeonline{ruan2020qaoa} no teste com
+cinco cidades; $A = 1{,}5\max(W_{uv})$ e $B = 1$ na
+Equação~\ref{eq:htsp}, acima da condição de \citeonline{lucas2014ising};
+otimizador COBYLA de \citeonline{powell1994cobyla}, com até 300
+avaliações; ângulos iniciais sorteados em $[-\pi, \pi]$; e 8192
+\textit{shots}. A função de cada parâmetro e o motivo do valor escolhido
+estão no Apêndice~\ref{ap:parametros}. A quantidade de \textit{shots}
+segue a ordem de grandeza usada em experimentos com o QAOA, de milhares de
+medições por avaliação \cite{weidenfeller2022scaling}. Com 8192
+\textit{shots}, o desvio-padrão binomial da probabilidade estimada de uma
+rota é de no máximo 0,55 ponto percentual (p.p.).
+
+Cada configuração foi executada cinco vezes, com as sementes 42, 7, 13,
+21 e 99, que fixam os ângulos iniciais sorteados e a amostragem. O número
+de execuções foi limitado pelo tempo de simulação, que dobra a cada
+\qubit acrescentado: uma execução leva menos de um minuto com até 10
+\qubits, mas de dois a três minutos com 16 \qubits
+(Tabela~\ref{tab:comparacao}). Por isso, as configurações com 15 ou 16
+\qubits foram executadas três vezes, com as sementes 42, 7 e 13. As
+estratégias de ângulo inicial que não usam sorteio
+(Apêndice~\ref{ap:parametros}) foram executadas uma única vez, pois partem
+sempre dos mesmos ângulos. Os resultados são apresentados pela média das
+execuções e pelo desvio-padrão amostral ($s$), calculado sobre as mesmas
+$n = 3$ ou $n = 5$ execuções. Como a única diferença entre as execuções de
+uma mesma configuração é a semente, esse desvio mostra quanto o resultado
+muda conforme o ângulo inicial sorteado. Esse número de execuções fica
+abaixo das 30 usuais em análises estatísticas, o que é tratado como
+limitação na Seção~\ref{sec:conclusao}. Para conferir o erro de
+amostragem, os ângulos otimizados das cinco execuções de M1 e de M2 em
+$W_3$ foram medidos novamente com 1024, 2048, 4096, 8192 e 16384
+\textit{shots}, o que resultou em 50 reamostragens (dois modelos, cinco
+execuções e cinco quantidades de \textit{shots}). Cada experimento tem um objetivo e altera, em relação à configuração
+base, os parâmetros indicados no Quadro~\ref{quad:experimentos}.
 
 \begin{quadro}[htb!]
 \caption{Configuração dos experimentos}
@@ -1176,17 +1196,18 @@ no Quadro~\ref{quad:experimentos}.
 \centering
 \footnotesize
 \sbox{\figbox}{%
-\renewcommand{\arraystretch}{1.3}%
-\begin{tabular}{|L{2.1cm}|L{3.2cm}|L{1.4cm}|L{1.9cm}|L{3.0cm}|C{1.7cm}|}
+\renewcommand{\arraystretch}{1.0}%
+\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{|C{0.8cm}|L{4.9cm}|L{1.5cm}|L{1.8cm}|L{3.9cm}|C{1.6cm}|}
 \hline
-\textbf{Experimento} & \textbf{Objetivo} & \textbf{Modelos} & \textbf{Instâncias} & \textbf{Parâmetro variado} & \textbf{Execuções} \\ \hline
-1 & Verificar se o Hamiltoniano, os circuitos e a amostragem seguem a teoria & todos & todas & nenhum & todas, mais 50 reamostragens \\ \hline
-2 & Avaliar a influência do estado inicial, do \mixer e do número de camadas na codificação por posições & M1 e M2 & $W_3$ & combinação de estado inicial e \mixer, feita em M1 e M2, pois nos demais modelos os dois dependem um do outro; $p$ (1 a 8) & 120 \\ \hline
-3 & Avaliar a influência da penalidade, do otimizador, do número de avaliações e dos ângulos iniciais na codificação por posições & M1 a M4 & $W_3$ (M1 e M2) e $W_4$ (M3 e M4) & $A$ (0,5 a 3 vezes $\max(W_{uv})$); otimizador; avaliações (50 a 600); ângulos iniciais & 288 \\ \hline
-4 & Avaliar se preservar as restrições no \mixer melhora o resultado em relação às penalidades & M5 a M9 & $W_4$, $G_{5,1}$ e $G_{6,k}$ (M5) & $p$ (1 a 6) e $A$ (0,5 a 3 vezes $\max(W_{uv})$) em M6 & 370 \\ \hline
+\textbf{Exp.} & \textbf{Objetivo} & \textbf{Modelos} & \textbf{Instâncias} & \textbf{Parâmetro variado} & \textbf{Execuções} \\ \hline
+1 & Verificar se o Hamiltoniano, os circuitos e a amostragem seguem a teoria & todos & todas & nenhum & todas e 50 reamostragens \\ \hline
+2 & Avaliar o estado inicial, o \mixer e o número de camadas na codificação por posições & M1 e M2 & $W_3$ & combinação de estado inicial e \mixer; $p$ (1 a 8) & 120 \\ \hline
+3 & Avaliar a penalidade, o otimizador, as avaliações e os ângulos iniciais na codificação por posições & M1 a M4 & $W_3$ (M1 e M2) e $W_4$ (M3 e M4) & $A$ (0,5 a 3 vezes $\max(W_{uv})$), otimizador, avaliações (50 a 600) e ângulos iniciais & 288 \\ \hline
+4 & Avaliar se preservar as restrições no \mixer supera o uso de penalidades & M5 a M9 & $W_4$, $G_{5,1}$ e $G_{6,k}$ (M5) & $p$ (1 a 6) e $A$ (0,5 a 3 vezes $\max(W_{uv})$) em M6 & 370 \\ \hline
 5 & Avaliar as variantes do XY-QAOA & M4 e variantes & $G_{5,1}$ & \mixer, estado inicial e penalidade de posição & 36 \\ \hline
 6 & Medir quanto o WS-QAOA depende da relaxação contínua & M10 & $W_4$, $G_{5,1}$ & $\varepsilon$ (0 a 0,5) e $p$ & 120 \\ \hline
-7 & Comparar os modelos em uma mesma instância & M3 a M8 e M10 & $G_{5,1}$ & melhor $p$ de cada modelo, com $p$ de 1 a 8 em M3 e M4 & 36, mais as dos anteriores \\ \hline
+7 & Comparar os modelos em uma mesma instância & M3 a M8 e M10 & $G_{5,1}$ & melhor $p$ de cada modelo (de 1 a 8 em M3 e M4) & 36 e as dos anteriores \\ \hline
 \end{tabular}}%
 \begin{minipage}{\wd\figbox}
 \usebox{\figbox}\par\smallskip
@@ -1201,7 +1222,9 @@ Experimentos~2 e 3 avaliam a codificação por posições, os Experimentos~4
 e 5 avaliam variações do \mixer, o Experimento~6, do estado inicial, e o
 Experimento~7 compara os modelos em $G_{5,1}$, a maior instância em que
 quase todos cabem no limite de \qubits. Ficam de fora M1 e M2, que exigiriam 25 \qubits, e M9,
-cuja matriz teria 16 \qubits. O Experimento~3 usa $W_3$ e $W_4$, as
+cuja matriz teria 16 \qubits. No Experimento~2, estado inicial e \mixer foram
+combinados apenas em M1 e M2, porque nos demais modelos os dois dependem
+um do outro. O Experimento~3 usa $W_3$ e $W_4$, as
 instâncias com menos uso de recursos de hardware para simular. Os otimizadores e as estratégias de
 ângulo inicial comparados nesse experimento estão no
 Apêndice~\ref{ap:parametros}. Como algumas
@@ -1209,7 +1232,8 @@ configurações da base aparecem em mais de um experimento, o total de
 execuções distintas foi de 957.
 
 Em cada execução foram registradas métricas da qualidade da solução e do
-custo do circuito, descritas no Apêndice~\ref{ap:metricas}. As duas
+circuito, como o número de CNOTs e a profundidade definida na
+Seção~\ref{sec:cq}, descritas no Apêndice~\ref{ap:metricas}. As duas
 principais são o percentual de rotas válidas e a probabilidade da rota ótima, que é
 a forma como \citeonline{ruan2020qaoa} e \citeonline{gong2022hamilton}
 relatam os seus resultados. Rotas que diferem apenas pelo ponto de partida
@@ -1220,9 +1244,12 @@ linha de base aleatória. Um circuito com $q$ \qubits pode medir $2^q$
 \textit{strings}, e nos modelos com o estado inicial de Hadamard, a
 escolha é feita entre essas $2^q$ \textit{strings}: em $W_3$, com 9
 \qubits, apenas 6 das $2^9 = 512$ \textit{strings} representam uma rota, o que dá
-1,2\%. Nos modelos com o estado de Dicke, a escolha é feita entre as $n^n$
-\textit{strings} com uma cidade por posição, e em $W_3$, 6 das 27
-representam uma rota (22,2\%). Nos modelos em que toda medição é uma rota válida, a linha de base
+1,2\%. Nos modelos com o estado de Dicke, a escolha é feita entre as
+\textit{strings} com uma cidade por posição, $n^n$ na codificação completa
+e $(n-1)^{n-1}$ com a cidade fixa. Em $W_3$, 6 das 27 representam uma
+rota (22,2\%). Para a rota ótima, conta-se da mesma forma a fração das
+\textit{strings} que a representam, como 1 em $2^6 = 64$ (1,6\%) na
+codificação por arestas de $W_4$. Nos modelos em que toda medição é uma rota válida, a linha de base
 é a chance de escolher ao acaso a rota ótima entre todas as rotas, de 1 em 12
 (8,3\%) com cinco cidades.
 
@@ -1232,8 +1259,6 @@ representam uma rota (22,2\%). Nos modelos em que toda medição é uma rota vá
 
 \section{Apresentação e Análise de Resultados}
 \label{sec:resultados}
-
-GILBERTO: 50 reamostragens? falei acima! 
 
 Esta seção apresenta e analisa os resultados dos experimentos descritos
 na Seção~\ref{sec:protocolo}. Os sete experimentos do
@@ -1798,8 +1823,9 @@ Os resultados têm limitações. As instâncias têm no máximo seis cidades,
 a comparação final usou uma única instância de cinco cidades e a
 simulação não inclui ruído. Os \mixers de Grover e de troca de arestas
 foram aplicados como matrizes, sem que o custo dos seus circuitos em
-portas fosse medido. As configurações com 15 ou 16 \qubits usaram três
-sementes, em vez de cinco. O limite de 300 avaliações também pode ser
+portas fosse medido. Cada configuração foi executada cinco vezes, ou três
+com 15 ou 16 \qubits, abaixo das 30 execuções usuais em análises
+estatísticas. O limite de 300 avaliações também pode ser
 baixo para circuitos com muitas camadas. Portanto, as conclusões deste trabalho estão restritas aos
 experimentos apresentados.
 
