@@ -167,7 +167,7 @@ Bacharel em Ciência da Computação, pelo Curso de Ciência da Computação da
 Universidade do Vale do Rio dos Sinos (UNISINOS)}
 
 % Resumo e abstract sem o rótulo "Resumo:"/"Abstract:"
-\renewenvironment{abstract}{\singlespacing\noindent\ignorespaces}{\onehalfspacing}
+\renewenvironment{abstract}{\singlespacing\emergencystretch=2em\noindent\ignorespaces}{\onehalfspacing}
 % Rótulos do resumo em negrito, sem hifenização
 \newcommand{\rotuloresumo}[1]{\mbox{\textbf{#1}}}
 
@@ -257,21 +257,19 @@ fenômenos como superposição e emaranhamento são explorados para
 representar e manipular dados de maneira diferente daquela empregada pela
 computação clássica \cite{nielsen2010quantum}. Enquanto o bit clássico
 armazena um único valor, $0$ ou $1$, o \qubit pode existir em uma
-combinação linear de ambos os estados, o que amplia exponencialmente
-o espaço de estados possíveis a um processador quântico. A ideia de usar
+combinação linear de ambos os estados. Com $n$ \qubits, o estado do
+registro ocupa um espaço de dimensão $2^n$, que cresce exponencialmente
+com $n$ \cite{nielsen2010quantum}. A ideia de usar
 as leis da física quântica para fins computacionais remonta ao início da
 década de 1980 \cite{manin1980computable,benioff1980computer,feynman1982simulating}.
 Desde então, a área avançou de formulações teóricas a processadores com
-centenas de \qubits capazes de demonstrar vantagem computacional sobre
+dezenas de \qubits capazes de demonstrar vantagem computacional sobre
 sistemas clássicos em tarefas específicas
 \cite{arute2019quantum,zhong2020quantum}. Esses processadores, porém, ainda
 têm muito ruído e não corrigem os próprios erros de forma eficiente. Por isso, as pesquisas na área se
 concentram nos algoritmos projetados para a era NISQ (\textit{Noisy
 Intermediate-Scale Quantum}), que podem ser executados no \hardware atual
-\cite{preskill2018quantum}.
-
-GILBERTO: da lista da bibliografia, inclua uma referência mais atual para o item acima! muitos artigos falam sobre NISQ
-
+\cite{preskill2018quantum,bharti2022nisq}.
 
 Uma das áreas em que a Computação Quântica desperta maior expectativa é a
 otimização combinatória, que busca o elemento de melhor valor em um
@@ -285,33 +283,35 @@ roteamento de veículos e a alocação de recursos
 problemas pertencem à classe \NP-difícil, para a qual não se conhece
 algoritmo determinístico polinomial que encontre a solução ótima em todos
 os casos \cite{garey1979computers}. \citeonline{karp1972reducibility}
-mostrou que 21 problemas combinatórios, entre os quais o Problema do Caixeiro
-Viajante (TSP, do inglês \textit{Travelling Salesman Problem}), são
-mutuamente redutíveis em tempo polinomial, de modo que um algoritmo
-eficiente para um desses problemas resolveria também os demais. Essa ligação explica
+mostrou que 21 problemas combinatórios, entre os quais o do circuito
+Hamiltoniano, são mutuamente redutíveis em tempo polinomial, de modo que
+um algoritmo eficiente para um desses problemas resolveria também os
+demais. O Problema do Caixeiro Viajante (TSP, do inglês
+\textit{Travelling Salesman Problem}), que busca o circuito Hamiltoniano
+de menor custo, também é \NP-difícil \cite{garey1979computers}. Essa dificuldade explica
 o interesse permanente por abordagens diferentes das clássicas para tratar
 problemas \NP-difíceis.
 
-A capacidade de um processador quântico de explorar superposições e de
-usar a interferência para amplificar soluções de boa qualidade oferece,
-ao menos em tese, um mecanismo diferente daquele disponível em
-computadores clássicos para navegar em paisagens de otimização. Entre os
+Um processador quântico pode explorar a superposição e usar a
+interferência para amplificar soluções de boa qualidade, o que oferece,
+ao menos em tese, um mecanismo diferente do clássico para percorrer
+paisagens de otimização \cite{nielsen2010quantum}. Entre os
 algoritmos quânticos projetados para a era \NISQ, o \textit{Quantum
 Approximate Optimization Algorithm} (QAOA), proposto por
 \citeonline{farhi2014qaoa}, é um dos mais estudados para essa finalidade
-\cite{preskill2018quantum}. O TSP, por sua vez, tem aplicação em
+\cite{bharti2022nisq}. O TSP, por sua vez, tem aplicação em
 logística, roteamento de veículos e sequenciamento de tarefas industriais
 \cite{dantzig1954solution,lucas2014ising}. Desde a década de 1950, é usado
 como \textit{benchmark} para novas técnicas de resolução
-\cite{dantzig1954solution,karp1972reducibility}. Por isso, é um caso
+\cite{dantzig1954solution,johnson2002experimental}. Assim, é um caso
 adequado para avaliar algoritmos quânticos em um problema de
 otimização com aplicação real.
 
 Embora o QAOA tenha sido proposto como um \textit{framework} genérico, sua
 aplicação ao TSP esbarra em limitações estruturais. A primeira diz respeito
 ao estado inicial: a superposição uniforme não incorpora informação sobre a
-estrutura do problema. A segunda refere-se ao operador de mistura que conduz o sistema para fora do
-subespaço de rotas válidas. A terceira decorre do tratamento das restrições
+estrutura do problema. A segunda refere-se ao operador de mistura padrão, que conduz o sistema
+para fora do subespaço de rotas válidas. A terceira decorre do tratamento das restrições
 por penalidades, que ampliam a complexidade da paisagem de otimização e
 dificultam o ajuste dos parâmetros variacionais
 \cite{bartschi2020grover,wang2020xy,egger2021warmstart}. Essas limitações
