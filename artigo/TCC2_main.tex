@@ -166,6 +166,11 @@ Artigo apresentado como requisito parcial para obtenção do título de
 Bacharel em Ciência da Computação, pelo Curso de Ciência da Computação da
 Universidade do Vale do Rio dos Sinos (UNISINOS)}
 
+% Resumo e abstract sem o rótulo "Resumo:"/"Abstract:"
+\renewenvironment{abstract}{\singlespacing\noindent\ignorespaces}{\onehalfspacing}
+% Rótulos do resumo em negrito, sem hifenização
+\newcommand{\rotuloresumo}[1]{\mbox{\textbf{#1}}}
+
 %=======================================================================
 \begin{document}
 \selectlanguage{brazilian}
@@ -173,9 +178,6 @@ Universidade do Vale do Rio dos Sinos (UNISINOS)}
 \folhaderosto
 
 \tituloArtigo{Análise do Algoritmo QAOA para Resolução do Problema do Caixeiro Viajante}{}
-\vspace{-2ex}
-\noindent\parbox[t]{\textwidth}{\centering\textbf{\MakeUppercase{Analysis of the QAOA Algorithm for Solving the Travelling Salesman Problem}}}\par
-\vspace{4.5ex}
 \autorArtigo{Patrick Borges Wendling\footnote{Graduando em Ciência da Computação pela UNISINOS. E-mail: patrick.bw9@gmail.com}}
 \autorArtigo{Gilberto Irajá Müller\footnote{Professor orientador do Curso de Ciência da Computação da UNISINOS. E-mail: \href{mailto:irajamuller@gmail.com}{irajamuller@gmail.com}}}
 \vspace{2ex}
@@ -183,54 +185,61 @@ Universidade do Vale do Rio dos Sinos (UNISINOS)}
 %=======================================================================
 % Resumo (100 a 250 palavras)
 %=======================================================================
-GILBERTO: retire o título em inglês! 
-GILBERTO: ajustar o resumo e abstract
-GILBERTO: retire do modelo a palavra \"Resumo: \" e \"Abstract: \"
-GILBERTO: coloque em negrito aquelas palavras que havia informado:
-CONTEXTO, PROBLEMA, SOLUÇÃO, METODOLOGIA E CONCLUSÃO.
-GILBERTO: se não lembrar do que se trata, me chame!
-
-GILBERTO: agora que temos folga de página, sugiro que melhore 
-pois ficou simplificado demais! Nem tanto o céu, nem tanto a terra! 
-Podes resgatar parte do texto anterior que pode ser ajustado apenas quanto ao tamanho
-
 \begin{abstract}
-O \textit{Quantum Approximate Optimization Algorithm} (QAOA) é um dos
-algoritmos quânticos mais estudados para problemas de otimização
-combinatória, como o Problema do Caixeiro Viajante (TSP). Aplicado ao TSP,
-porém, o QAOA tem limitações ligadas ao estado inicial, ao operador de
-mistura e ao tratamento das restrições por penalidades, o que motivou
-variações como o GM-QAOA, o XY-QAOA e o WS-QAOA. Este trabalho reuniu
-essas variações por revisão bibliográfica e implementou dez modelos do
-algoritmo no \textit{Qiskit}. Os modelos foram comparados em sete
-experimentos de simulação, com instâncias de três a seis cidades, quanto
-ao percentual de rotas válidas, à rota ótima e ao custo do circuito. Com
-cinco cidades, os modelos que tratam todas as restrições por penalidades
-mediram a rota ótima em menos de 1\% das amostras. Os que preservam todas
-as restrições no operador de mistura chegaram a 66\%, contra 8,3\% de uma
-escolha aleatória entre as rotas, mas, segundo a literatura, exigem
-circuitos mais caros.
+\rotuloresumo{CONTEXTO}: A Computação Quântica tem atraído interesse para
+resolver problemas de otimização combinatória \NP-difíceis, como o
+Problema do Caixeiro Viajante (TSP). Um dos algoritmos mais estudados
+para esses problemas é o \textit{Quantum Approximate Optimization
+Algorithm} (QAOA), que combina um circuito quântico parametrizado com um
+otimizador clássico e é executável nos processadores atuais. \rotuloresumo{PROBLEMA}: No TSP, porém, o QAOA esbarra em
+limitações ligadas ao estado inicial, ao operador de mistura e ao
+tratamento das restrições por penalidades. Diversas variações foram
+propostas para contorná-las, mas costumam ser avaliadas isoladamente. \rotuloresumo{SOLUÇÃO}: Por isso, este trabalho comparou essas
+variações, como o GM-QAOA, o XY-QAOA, o WS-QAOA e a codificação
+por arestas, nas mesmas condições.
+\rotuloresumo{METODOLOGIA}: Para tanto, a pesquisa, aplicada e de
+abordagem mista, identificou as variações por revisão bibliográfica e
+implementou dez modelos do QAOA no \textit{Qiskit}, comparados em sete
+experimentos de simulação com instâncias de três a seis cidades quanto às rotas válidas, à rota ótima e ao número de portas.
+\rotuloresumo{CONCLUSÃO}: Na comparação final, com cinco cidades, os modelos que tratam todas
+as restrições por penalidades e partem da superposição uniforme mediram a
+rota ótima em menos de 1\% das amostras, enquanto os que preservam todas
+as restrições no operador de mistura alcançaram até 66\%, contra 8,3\% de
+uma escolha aleatória. O WS-QAOA superou esse valor porque a
+relaxação já indicava a rota ótima. Assim, preservar todas as restrições no operador de mistura foi a
+técnica mais eficaz nas instâncias avaliadas, embora exija
+mais recursos de \hardware, segundo a literatura.
 
 \palavraschave{Computação Quântica. QAOA. Problema do Caixeiro Viajante. Otimização Combinatória.}
 \end{abstract}
 
 \begin{otherlanguage}{english}
 \begin{abstract}
-The \textit{Quantum Approximate Optimization Algorithm} (QAOA) is one of
-the most studied quantum algorithms for combinatorial optimization
-problems, such as the Travelling Salesman Problem (TSP). When applied to
-the TSP, however, QAOA has limitations related to the initial state, the
-mixing operator and the handling of constraints through penalties, which
-motivated variations such as GM-QAOA, XY-QAOA and WS-QAOA. This work
-gathered these variations through a literature review and implemented
-ten models of the algorithm in \textit{Qiskit}. The models were compared
-in seven simulation experiments, with instances of three to six cities,
-in terms of the percentage of valid routes, the optimal route and the
-circuit cost. With five cities, the models that handle all the constraints
-through penalties measured the optimal route in less than 1\% of the
-samples. Those that preserve all the constraints in the mixing operator
-reached 66\%, against 8.3\% for a random choice among the routes, but,
-according to the literature, require more expensive circuits.
+\rotuloresumo{CONTEXT}: Quantum Computing has attracted interest in tackling
+\NP-hard combinatorial optimization problems, such as the Travelling
+Salesman Problem (TSP). One of the most studied algorithms for these
+problems is the \textit{Quantum Approximate Optimization Algorithm}
+(QAOA), which combines a parameterized quantum circuit with a classical
+optimizer and runs on current processors.
+\rotuloresumo{PROBLEM}: For the TSP, however, QAOA faces limitations
+related to the initial state, the mixing operator and the handling of
+constraints through penalties. Several variations were proposed to
+overcome them, but are usually evaluated in isolation.
+\rotuloresumo{SOLUTION}: Therefore, this work compared these variations,
+such as GM-QAOA, XY-QAOA, WS-QAOA and the edge encoding, under the
+same conditions. \rotuloresumo{METHODOLOGY}: To
+this end, this applied, mixed-approach research identified the variations
+through a literature review and implemented ten QAOA models in
+\textit{Qiskit}, compared in seven simulation experiments with instances
+of three to six cities in terms of valid routes, the optimal route and the number of gates. \rotuloresumo{CONCLUSION}:
+In the final comparison, with five cities, the models that handle all the constraints through
+penalties and start from the uniform superposition measured the optimal
+route in less than 1\% of the samples, while those that preserve all the
+constraints in the mixing operator reached up to 66\%, against 8.3\% for
+a random choice. WS-QAOA exceeded it only because the
+relaxation already pointed to the optimal route. Thus, preserving all the constraints in the mixing operator was the most effective
+technique on the evaluated instances, although, according to
+the literature, it requires more hardware resources.
 
 \palavraschave{Quantum Computing. QAOA. Travelling Salesman Problem. Combinatorial Optimization.}
 \end{abstract}
