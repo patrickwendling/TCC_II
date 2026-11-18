@@ -199,9 +199,9 @@ por arestas, nas mesmas condições. \rotuloresumo{METODOLOGIA}: Para tanto, a p
 abordagem mista, identificou as variações por revisão bibliográfica e
 implementou dez modelos do QAOA no \textit{Qiskit}, comparados em sete
 experimentos de simulação com instâncias de três a seis cidades quanto às rotas válidas, à rota ótima e ao número de portas. \rotuloresumo{CONCLUSÃO}: Ao analisar cinco cidades, os modelos que tratam todas
-as restrições por penalidades e partem da superposição uniforme, mediram a
+as restrições por penalidades e partem da superposição uniforme mediram a
 rota ótima em menos de 1\% das amostras, enquanto os modelos que preservam todas
-as restrições no operador de mistura alcançaram até 66\% de rotas válidas, contra 8,3\% de
+as restrições no operador de mistura alcançaram até 66\% de probabilidade, contra 8,3\% de
 uma escolha aleatória. O WS-QAOA teve melhor desempenho porque a
 relaxação já indicava a rota ótima. Assim, preservar todas as restrições no operador de mistura foi a
 técnica mais eficaz nas instâncias avaliadas, embora exija
@@ -212,33 +212,33 @@ mais recursos de \hardware, segundo a literatura.
 
 \begin{otherlanguage}{english}
 \begin{abstract}
-\rotuloresumo{CONTEXT}: Quantum Computing has attracted interest in tackling
-\NP-hard combinatorial optimization problems, such as the Travelling
+\rotuloresumo{CONTEXT}: Quantum computing has attracted interest for solving
+\NP-hard combinatorial optimization problems, such as the Traveling
 Salesman Problem (TSP). One of the most studied algorithms for these
-problems is the \textit{Quantum Approximate Optimization Algorithm}
+problems in quantum computing is the \textit{Quantum Approximate Optimization Algorithm}
 (QAOA), which combines a parameterized quantum circuit with a classical
 optimizer and runs on current processors.
 \rotuloresumo{PROBLEM}: For the TSP, however, QAOA faces limitations
 related to the initial state, the mixing operator and the handling of
-constraints through penalties. Several variations were proposed to
-overcome them, but are usually evaluated in isolation.
+constraints through penalties. Several variations have been proposed to
+overcome them, but they are usually evaluated in isolation.
 \rotuloresumo{SOLUTION}: Therefore, this work compared these variations,
 such as GM-QAOA, XY-QAOA, WS-QAOA and the edge encoding, under the
 same conditions. \rotuloresumo{METHODOLOGY}: To
-this end, this applied, mixed-approach research identified the variations
+this end, this applied, mixed-methods research identified the variations
 through a literature review and implemented ten QAOA models in
 \textit{Qiskit}, compared in seven simulation experiments with instances
-of three to six cities in terms of valid routes, the optimal route and the number of gates. \rotuloresumo{CONCLUSION}:
-In the final comparison, with five cities, the models that handle all the constraints through
+of three to six cities in terms of valid routes, optimal route and gate count. \rotuloresumo{CONCLUSION}:
+In the five-city analysis, the models that handle all the constraints through
 penalties and start from the uniform superposition measured the optimal
-route in less than 1\% of the samples, while those that preserve all the
-constraints in the mixing operator reached up to 66\%, against 8.3\% for
-a random choice. WS-QAOA exceeded it only because the
+route in less than 1\% of the samples, while the models that preserve all the
+constraints in the mixing operator reached a probability of up to 66\%, compared with 8.3\% for
+a random choice. WS-QAOA performed better because the
 relaxation already pointed to the optimal route. Thus, preserving all the constraints in the mixing operator was the most effective
-technique on the evaluated instances, although, according to
+technique in the evaluated instances, although, according to
 the literature, it requires more hardware resources.
 
-\palavraschave{Quantum Computing. QAOA. Travelling Salesman Problem. Combinatorial Optimization.}
+\palavraschave{Quantum Computing. QAOA. Traveling Salesman Problem. Combinatorial Optimization.}
 \end{abstract}
 \end{otherlanguage}
 
@@ -284,7 +284,7 @@ mostrou que 21 problemas combinatórios, entre os quais o do circuito
 Hamiltoniano, são mutuamente redutíveis em tempo polinomial, de modo que
 um algoritmo eficiente para um desses problemas resolveria também os
 demais. O Problema do Caixeiro Viajante (TSP, do inglês
-\textit{Travelling Salesman Problem}), que busca o circuito Hamiltoniano
+\textit{Traveling Salesman Problem}), que busca o circuito Hamiltoniano
 de menor custo, também é \NP-difícil \cite{garey1979computers}. Essa dificuldade explica
 o interesse permanente por abordagens diferentes das clássicas para tratar
 problemas \NP-difíceis.
